@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.0.0
+Version: 1.1.0
 
 ## Purpose
 
@@ -101,6 +101,8 @@ Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-
 | GZH-DEC-0056 | Mandatory Production Release Gates | APPROVED | Accepted direction; latest short acknowledgment |
 | GZH-DEC-0057 | Product Owner Final Acceptance | APPROVED | Accepted direction; latest short acknowledgment |
 | GZH-DEC-0058 | Evidence-Based Project Success Evaluation | APPROVED | Accepted direction; latest short acknowledgment |
+
+| GZH-DEC-0059 | Iterative and Incremental Development with Continuous Documentation | APPROVED | Just-in-time clarification; existing governance and validation requirements remain mandatory |
 
 ## Status History
 

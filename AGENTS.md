@@ -30,6 +30,37 @@
 Discuss -> Research -> Specify -> Review -> Approve ->
 Implement -> Validate -> Commit -> Push -> Verify.
 
+## Iterative Development
+
+Decision: GZH-DEC-0059
+
+The project follows iterative and incremental development
+with continuous documentation.
+
+Each engineering task shall include:
+
+1. Task definition and applicable requirements.
+2. Research and technical feasibility assessment.
+3. Required specification and design.
+4. Approval of material decisions.
+5. Implementation.
+6. Testing and validation.
+7. Documentation and evidence updates.
+8. Commit, push, review, merge and verification.
+
+Documentation shall evolve alongside implementation.
+
+Unresolved requirements shall be clarified when needed.
+Material decisions require Product Owner approval.
+Routine implementation details may proceed within
+approved requirements and architectural constraints.
+
+Independent tasks may continue while unrelated
+questions remain unresolved.
+
+All existing security, quality, feasibility,
+traceability and change control rules remain mandatory.
+
 ## Commit Convention
 
 Use Conventional Commits.
