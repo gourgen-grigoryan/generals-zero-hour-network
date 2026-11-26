@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 0.1.0
+Version: 1.0.0
 
 ## Purpose
 
@@ -23,7 +23,7 @@ or overwritten.
 | GZH-DEC-0006 | Canonical Windows workspace under the user's Documents directory | APPROVED |
 | GZH-DEC-0007 | Local-first development without unnecessary hosting expenses | APPROVED |
 | GZH-DEC-0008 | Windows and Hyper-V development architecture | PROPOSED |
-| GZH-DEC-0009 | Private GitHub repository | PROPOSED |
+| GZH-DEC-0009 | Private GitHub repository | APPROVED |
 
 ## Workspace History
 
@@ -46,8 +46,73 @@ Decisions may also be DEFERRED or SUPERSEDED.
 Implementation and verification status shall be
 tracked separately from decision approval.
 
+## Charter Decisions
+
+Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-26. Approval is of product intent or policy, not a technical feasibility verdict or a test result. Refer to [GZH-DEC-RECON-001](GZH-DEC-RECON-001.md) for original discussion statuses, qualifications, historical dispositions and open issues. All entries are subject to the controlled Git integration workflow.
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0010 | Preserve PR history with merge commits | APPROVED | Approved direction per prior discussion; local merge commit 0acd35d supports workflow; PR approval evidence to be checked before canonical entry |
+| GZH-DEC-0011 | Professional Native QuickMatch | APPROVED | Approved product intent |
+| GZH-DEC-0012 | Official Discord community | APPROVED | Approved product intent |
+| GZH-DEC-0013 | Proprietary Discord bot | PROPOSED | PROPOSED |
+| GZH-DEC-0014 | Discord account linking | PROPOSED | PROPOSED |
+| GZH-DEC-0015 | Discord optional, not a gameplay dependency | APPROVED | Required product constraint; confirm individual ID |
+| GZH-DEC-0016 | Shared Normal/Ranked queue integration for QuickMatch | PROPOSED | PROPOSED; alternatives open |
+| GZH-DEC-0017 | Preserve native Online integration | APPROVED | Approved product intent |
+| GZH-DEC-0018 | Web-style mockup as the actual Native QuickMatch design | REJECTED | NOT ACCEPTED; preserve rejected concept; confirm disposition wording |
+| GZH-DEC-0019 | Original 2003 EA/GameSpy QuickMatch behavioral reference | APPROVED | Approved product intent; historical evidence pending |
+| GZH-DEC-0020 | Mandatory evidence-based feasibility validation | APPROVED | APPROVED |
+| GZH-DEC-0021 | Independent Hybrid Authentication with Persistent Automatic Login | APPROVED | APPROVED direction |
+| GZH-DEC-0022 | Original Game Modes Preservation & Mandatory Regression Testing | APPROVED | APPROVED |
+| GZH-DEC-0023 | Unified Data Architecture, Entity Identification & Cross-System Synchronization | APPROVED | APPROVED requirement; consolidate with 0024 without erasing history |
+| GZH-DEC-0024 | Flexible, Extensible and Synchronized Database Architecture | APPROVED | APPROVED |
+| GZH-DEC-0025 | Free Online Multiplayer access | APPROVED | APPROVED |
+| GZH-DEC-0026 | Community Donations as primary funding | APPROVED | APPROVED, legal/payment gate applies |
+| GZH-DEC-0027 | No Pay-to-Win and no paid priorities | APPROVED | APPROVED |
+| GZH-DEC-0028 | EUR 350 preliminary monthly Production budget | APPROVED | APPROVED planning baseline |
+| GZH-DEC-0029 | Public financial transparency | APPROVED | APPROVED |
+| GZH-DEC-0030 | Unified Financial Database Integration | APPROVED | APPROVED |
+| GZH-DEC-0031 | ZH Network Plus only after legal review | APPROVED | APPROVED conditional policy; not authorization to sell |
+| GZH-DEC-0032 | Three months of operating reserve target | APPROVED | APPROVED target |
+| GZH-DEC-0033 | Mandatory Legal & Payment Provider Validation | APPROVED | APPROVED |
+| GZH-DEC-0034 | Mandatory Enterprise Risk Management | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0035 | Centralized Master Risk Register | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0036 | 5×5 Risk Assessment Methodology | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0037 | Risk Mitigation Before Critical Implementation | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0038 | Mandatory Risk Ownership & Traceability | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0039 | Business Continuity & Disaster Recovery | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0040 | Continuous Risk Reassessment | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0041 | Unacceptable Critical Risks Block Production Release | APPROVED | Accepted direction; short acknowledgment |
+| GZH-DEC-0042 | Enterprise Project Organization & Professional Roles | APPROVED | APPROVED |
+| GZH-DEC-0043 | Product Owner Final Decision Authority | APPROVED | APPROVED |
+| GZH-DEC-0044 | Explicit Roles & Responsibilities | APPROVED | APPROVED |
+| GZH-DEC-0045 | Mandatory Engineering Workflow | APPROVED | APPROVED |
+| GZH-DEC-0046 | Mandatory Definition of Done | APPROVED | APPROVED |
+| GZH-DEC-0047 | Full Requirements Traceability | APPROVED | APPROVED |
+| GZH-DEC-0048 | Mandatory Change Control | APPROVED | APPROVED |
+| GZH-DEC-0049 | Evidence-Based Acceptance & Verification | APPROVED | APPROVED |
+| GZH-DEC-0050 | Mandatory Multi-Level Acceptance Process | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0051 | System-Specific Acceptance Criteria | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0052 | Measurable Quality Objectives | APPROVED | Accepted direction; exact targets remain proposed |
+| GZH-DEC-0053 | Mandatory Database & Cross-System Validation | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0054 | Comprehensive Testing Strategy | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0055 | Mandatory Test Evidence & Traceability | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0056 | Mandatory Production Release Gates | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0057 | Product Owner Final Acceptance | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0058 | Evidence-Based Project Success Evaluation | APPROVED | Accepted direction; latest short acknowledgment |
+
+## Status History
+
+- Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
+- Version 1.0.0: 0001–0007 retained; 0008 remains PROPOSED. 0009 transitions to APPROVED based on Product Owner authorization and private repository verification, which is a mandatory precondition to applying this file. 0010 records the approved merge-commit workflow; verify PR #1 evidence before applying this file. 0011–0058 added from the approved reconciliation ledger.
+- The rejected disposition for 0018 applies to the web-style mockup as the actual native QuickMatch design, not to web prototypes for the separate website.
+- The approved policies in 0034–0041 and 0050–0058 retain their original short-acknowledgment provenance in the companion ledger. The explicit full-document approval confirms that interpretation. Numerical quality targets remain proposed.
+- This register does not authorize paid services, production release, unverified implementation or changes to approved scope. Historical alternatives without assigned IDs remain in the companion ledger until individually registered.
+
 ## Next Step
 
-Expand each initial decision into a detailed record
+Expand each initial and Charter decision into a detailed record
 with context, rationale, alternatives, dependencies,
-consequences, and related requirements.
+consequences, and related requirements. Maintain technical feasibility,
+implementation and verification status separately.
