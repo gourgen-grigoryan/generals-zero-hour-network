@@ -1,0 +1,49 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+credentials/
+
+# IDE and local settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Build outputs
+build/
+dist/
+out/
+bin/
+obj/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs and temporary files
+*.log
+*.tmp
+*.dmp
+*.bak
+tmp/
+temp/
+
+# Virtualization
+*.iso
+*.vhd
+*.vhdx
+*.avhdx
+*.vmcx
+*.vmrs
+
+# Operating system
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,53 @@
+# Engineering Instructions
+
+## Mandatory Rules
+
+1. Follow approved project requirements and decisions.
+2. Do not silently modify approved requirements.
+3. Document all meaningful engineering decisions.
+4. Record approved, rejected, deferred, removed,
+   and superseded requirements.
+5. Preserve historical decisions and their rationale.
+6. Obtain Product Owner approval for scope changes.
+7. Review every change before committing.
+8. Create atomic, descriptive Git commits.
+9. Push every completed checkpoint to GitHub.
+10. Verify remote synchronization after each push.
+11. Keep documentation synchronized with implementation.
+12. Never commit passwords, tokens, private keys,
+    personal player data, or production secrets.
+13. Never rewrite shared Git history without approval.
+14. Never claim implementation or test success
+    without verifiable evidence.
+15. Do not provision paid infrastructure without approval.
+16. Do not modify unrelated projects or environments.
+17. Stop on unexpected failures and document blockers.
+18. Treat security, privacy, fair play, accessibility,
+    performance, and usability as core requirements.
+
+## Required Workflow
+
+Discuss -> Research -> Specify -> Review -> Approve ->
+Implement -> Validate -> Commit -> Push -> Verify.
+
+## Commit Convention
+
+Use Conventional Commits.
+
+Format:
+
+type(scope): concise description
+
+Include related requirement and decision identifiers
+when available.
+
+## Project Language
+
+Technical documentation and source code: English.
+Project discussions and explanations: Armenian.
+
+## Authority
+
+The Product Owner is the final decision-maker.
+Unapproved proposals must not be treated as
+approved project requirements.
