@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.0.0
+Version: 1.1.0
 
 ## Purpose
 
@@ -101,6 +101,7 @@ Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-
 | GZH-DEC-0056 | Mandatory Production Release Gates | APPROVED | Accepted direction; latest short acknowledgment |
 | GZH-DEC-0057 | Product Owner Final Acceptance | APPROVED | Accepted direction; latest short acknowledgment |
 | GZH-DEC-0058 | Evidence-Based Project Success Evaluation | APPROVED | Accepted direction; latest short acknowledgment |
+| GZH-DEC-0059 | Iterative and Incremental Development with Continuous Documentation | APPROVED | Just-in-time clarification; existing governance and validation requirements remain mandatory |
 
 ## Status History
 
@@ -109,6 +110,8 @@ Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-
 - The rejected disposition for 0018 applies to the web-style mockup as the actual native QuickMatch design, not to web prototypes for the separate website.
 - The approved policies in 0034–0041 and 0050–0058 retain their original short-acknowledgment provenance in the companion ledger. The explicit full-document approval confirms that interpretation. Numerical quality targets remain proposed.
 - This register does not authorize paid services, production release, unverified implementation or changes to approved scope. Historical alternatives without assigned IDs remain in the companion ledger until individually registered.
+
+- Version 1.1.0: added approved GZH-DEC-0059 for iterative development and continuous documentation.
 
 ## Next Step
 
