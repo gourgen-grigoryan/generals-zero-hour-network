@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.1.0
+Version: 1.2.0
 
 ## Purpose
 
@@ -22,7 +22,7 @@ or overwritten.
 | GZH-DEC-0005 | GitHub owner is gourgen-grigoryan | APPROVED |
 | GZH-DEC-0006 | Canonical Windows workspace under the user's Documents directory | APPROVED |
 | GZH-DEC-0007 | Local-first development without unnecessary hosting expenses | APPROVED |
-| GZH-DEC-0008 | Windows and Hyper-V development architecture | PROPOSED |
+| GZH-DEC-0008 | Windows and Hyper-V development architecture | APPROVED |
 | GZH-DEC-0009 | Private GitHub repository | APPROVED |
 
 ## Workspace History
@@ -52,7 +52,7 @@ Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-
 
 | ID | Decision | Status | Qualification |
 |---|---|---|---|
-| GZH-DEC-0010 | Preserve PR history with merge commits | APPROVED | Approved direction per prior discussion; local merge commit 0acd35d supports workflow; PR approval evidence to be checked before canonical entry |
+| GZH-DEC-0010 | Preserve PR history with merge commits | APPROVED | Approved merge-commit workflow; previously verified through merged PRs 1-3; current infrastructure PR remains pending |
 | GZH-DEC-0011 | Professional Native QuickMatch | APPROVED | Approved product intent |
 | GZH-DEC-0012 | Official Discord community | APPROVED | Approved product intent |
 | GZH-DEC-0013 | Proprietary Discord bot | PROPOSED | PROPOSED |
@@ -103,6 +103,33 @@ Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-
 | GZH-DEC-0058 | Evidence-Based Project Success Evaluation | APPROVED | Accepted direction; latest short acknowledgment |
 | GZH-DEC-0059 | Iterative and Incremental Development with Continuous Documentation | APPROVED | Just-in-time clarification; existing governance and validation requirements remain mandatory |
 
+## Development Infrastructure Decisions
+
+Related implementation and validation record:
+[GZH-INF-DEV-001](../14-infrastructure/GZH-INF-DEV-001.md).
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0060 | Dedicated Static Management Network | APPROVED | Separate internal management network; persistent static IPv4; retain Default Switch for outbound internet |
+| GZH-DEC-0061 | SSH Security and Restricted Firewall Policy | APPROVED | ED25519 authentication; password and root SSH login disabled; management-only inbound SSH |
+| GZH-DEC-0062 | Legacy Development Network Removal | APPROVED | Remove LAB07-NAT and obsolete 10.30.0.0/24 and 10.40.0.0/24 routes; preserve unrelated environments |
+| GZH-DEC-0063 | CPU Security Hardening and Residual Risk Acceptance | APPROVED | Trusted local development only; SSBD and BHB enabled; MMIO stale data risk remains open; production requires separate assessment |
+| GZH-DEC-0064 | Local Time Zone and UTC Data Handling | APPROVED | Asia/Yerevan for local server time; synchronized clock; UTC for application timestamps; implementation to be validated during backend development |
+
+### Implementation Status
+
+| Decision | Implementation | Verification |
+|---|---|---|
+| GZH-DEC-0008 | Implemented | Functional PASS |
+| GZH-DEC-0060 | Implemented | Static connectivity and restart persistence PASS |
+| GZH-DEC-0061 | Implemented | SSH authentication and firewall configuration PASS |
+| GZH-DEC-0062 | Implemented | Targeted network removal PASS |
+| GZH-DEC-0063 | Partially remediated | SSBD and BHB enabled; residual CPU risks remain open |
+| GZH-DEC-0064 | Partially implemented | Host time zone and NTP PASS; application-level UTC policy pending |
+
+Decision approval does not imply complete security remediation,
+production readiness or verification of future application behavior.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -112,6 +139,8 @@ Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-
 - This register does not authorize paid services, production release, unverified implementation or changes to approved scope. Historical alternatives without assigned IDs remain in the companion ledger until individually registered.
 
 - Version 1.1.0: added approved GZH-DEC-0059 for iterative development and continuous documentation.
+
+- Version 1.2.0 (2026-11-27): Product Owner approved the implemented local development architecture. Decision 0008 transitions from PROPOSED to APPROVED. Decisions 0060-0064 added. Functional acceptance recorded separately from security remediation. Residual CPU risks remain open. No production release authorized.
 
 ## Next Step
 
