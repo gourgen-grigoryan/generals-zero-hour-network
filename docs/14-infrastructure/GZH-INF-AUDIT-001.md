@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document ID | GZH-INF-AUDIT-001 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Verified - Host Readiness |
 | Classification | Internal |
 | Project | Generals Zero Hour Network |
@@ -56,8 +56,27 @@ SMART diagnostic or storage performance benchmark.
 Storage capacity is sufficient for the proposed
 initial development environment.
 
-Physical device-to-drive mapping must be verified
-before selecting the virtual machine storage location.
+### 4.1. Verified Physical Drive Mapping
+
+| Drive | Disk Number | Physical Device | Bus Type | Health |
+|---|---:|---|---|---|
+| C: | 0 | WDC PC SN530 SDBPNPZ-512G-1002 | RAID | Healthy |
+| E: | 1 | Kingston XS2000 | USB | Healthy |
+
+Physical device-to-drive mapping has been verified
+through Windows PowerShell storage inspection.
+
+The reported RAID bus type does not establish the
+presence of redundant RAID storage.
+
+The E: drive is connected through USB and must not
+be assumed permanently available.
+
+Primary VM storage on C: is recommended.
+External storage on E: is recommended for installation
+media, VM exports, and secondary backup copies.
+
+Final storage allocation requires architecture approval.
 
 ## 5. Hyper-V Configuration
 
@@ -100,6 +119,7 @@ these environments without explicit approval.
 | Logical CPU Availability | PASS |
 | Reported Disk Health | PASS |
 | Available Storage Capacity | PASS |
+| Physical Drive Mapping | PASS |
 | Hyper-V Availability | PASS |
 | Hyper-V Management Module | PASS |
 | Existing VM Inventory | PASS |
@@ -123,7 +143,6 @@ Overall Result: PASS - Initial Host Readiness.
 
 ## 10. Pending Validation
 
-- Physical disk-to-drive mapping.
 - Development environment architecture approval.
 - Virtual machine resource allocation approval.
 - Ubuntu installation media integrity verification.
@@ -154,3 +173,4 @@ remain separate, controlled engineering checkpoints.
 | Version | Date | Description |
 |---|---|---|
 | 1.0.0 | 2026-11-26 | Initial infrastructure readiness audit |
+| 1.0.1 | 2026-11-26 | Verified physical drive mapping and clarified storage constraints |
