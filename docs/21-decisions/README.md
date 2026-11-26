@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.2.0
+Version: 1.3.0
 
 ## Purpose
 
@@ -130,6 +130,34 @@ Related implementation and validation record:
 Decision approval does not imply complete security remediation,
 production readiness or verification of future application behavior.
 
+## Source Engineering Decisions
+
+Product Owner approval: 2026-11-27 (Asia/Yerevan).
+
+Related evidence and qualifications:
+[GZH-DEC-SRC-001](GZH-DEC-SRC-001.md).
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0065 | Original EA / GameSpy First Policy | APPROVED | Preserve original logic and verified behavior to the maximum technically feasible extent |
+| GZH-DEC-0066 | EA Original Primary Development Baseline | APPROVED | Pinned GeneralsMD source; conditional on dependency, build and regression validation |
+| GZH-DEC-0067 | Independent Build System Modernization | APPROVED | Develop an independent build configuration; final toolchain validation pending |
+| GZH-DEC-0068 | Original GameSpy API Compatibility Policy | APPROVED | Preserve original API contracts and behavior where feasible; material deviations require approval |
+| GZH-DEC-0069 | Third-Party Projects - Research Only | APPROVED | SuperHackers and GeneralsOnline are secondary references; no implementation adoption or copying |
+
+### Implementation and Verification Status
+
+| Decision | Implementation | Verification |
+|---|---|---|
+| GZH-DEC-0065 | Policy approved | Static evidence recorded; regression pending |
+| GZH-DEC-0066 | Conditional baseline selected | Build and runtime verification pending |
+| GZH-DEC-0067 | Not implemented | Toolchain and build feasibility pending |
+| GZH-DEC-0068 | Research completed in part | Full SDK contract and integration pending |
+| GZH-DEC-0069 | Research scope established | No third-party implementation adopted |
+
+Approval does not imply successful compilation, dependency
+integration, runtime compatibility or production readiness.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -141,6 +169,8 @@ production readiness or verification of future application behavior.
 - Version 1.1.0: added approved GZH-DEC-0059 for iterative development and continuous documentation.
 
 - Version 1.2.0 (2026-11-27): Product Owner approved the implemented local development architecture. Decision 0008 transitions from PROPOSED to APPROVED. Decisions 0060-0064 added. Functional acceptance recorded separately from security remediation. Residual CPU risks remain open. No production release authorized.
+
+- Version 1.3.0 (2026-11-27): Added Product Owner approved decisions 0065-0069. EA Original selected as conditional development baseline. Static research recorded; build, SDK integration and runtime validation remain pending.
 
 ## Next Step
 
