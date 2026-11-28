@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.1.0 |
-| Status | Development evidence foundation deployed and validated; Git integration pending |
+| Status | Development evidence foundation deployed, validated and merged via PR #9 |
 | Baseline | `eeeaa8ab2928c3ada12be4e807a27c827ec2a53a` (PR #8 merged) |
 | Traceability | GZH-DEC-0075–0081, GZH-MM-001 §§8–9, 15, GZH-ANL-001, AGENTS.md |
 
