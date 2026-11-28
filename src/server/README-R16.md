@@ -1,0 +1,5 @@
+# R16 — Local statistics read model
+
+Requires R1–R15. No previous source files modified. EA source reference: `GeneralsMD/Code/GameEngine/Source/GameNetwork/GameSpy/Thread/PersistentStorageThread.cpp`, PSREQUEST_SENDGAMERESTOGAMESPY (NewGame / SendGameSnapShot / FreeGame) and PSREQUEST_READPLAYERSTATS (GetPersistDataValues). R16 follows the separation of result intake from statistics reads, not the legacy wire format.
+
+`python3 statistics_runtime_lab.py` starts the existing local fixture runtime. Authenticated callers can read their own recorded match counts and review statuses; match-specific review remains participant-only. Neither agreement nor a development result is presented as verified. Official statistics remain unavailable, and no rating, result or account write is added by this increment. No public leaderboard, native stats wire compatibility or retail game integration is claimed. Uses a temporary fixture database and loopback only. The counts include unfinished matches and are not wins/losses.
