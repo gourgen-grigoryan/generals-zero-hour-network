@@ -5,10 +5,10 @@
 | Field | Value |
 |---|---|
 | Document ID | GZH-CHARTER-001 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Approved review | 0.2.0 |
 | Date | 2026-11-26 |
-| Status | APPROVED — Repository integration pending |
+| Status | APPROVED scope change — Git integration pending |
 | Classification | Internal |
 | Checkpoint | GZH-P00-004 |
 | Accountable authority | Product Owner |
@@ -77,11 +77,11 @@ Quality, player experience, fairness, security, privacy, performance, original i
 
 The following logical domains are proposed for requirements ownership, not a mandate for separate services: Native Game Client; Native QuickMatch; Matchmaking; Competitive Progression; Enterprise Anti-Cheat; Advanced Analytics; Web Platform; Social and Community; Discord Ecosystem; Network Services; Identity and Authentication; Player Onboarding; Esports; Financial Sustainability; Infrastructure and Operations. Unified Data Architecture, governance, legal compliance and quality assurance are cross-cutting responsibilities.
 
-Out of scope: a new game engine from scratch; mandatory VPN, virtual adapter, manual server IP, manual region or external launcher for normal play; paid matchmaking priority, rank advantage, improved network quality or differential anti-cheat; compulsory Discord; real-time coaching that provides unfair information; unauthorized redistribution of game assets; paid hosting without justified need; unsupported or unapproved features. Existing LAN prototype work is to remain untouched unless a separate decision authorizes changes.
+Out of scope: a new game engine from scratch; full game engine rebuild under the current increment; mandatory VPN, virtual adapter, manual server IP, manual region or external launcher for normal play; paid matchmaking priority, rank advantage, improved network quality or differential anti-cheat; compulsory Discord; real-time coaching that provides unfair information; unauthorized redistribution of game assets; paid hosting without justified need; unsupported or unapproved features. Existing LAN prototype work is to remain untouched unless a separate decision authorizes changes.
 
 ## 7. Native client and original game preservation
 
-The normal user entry point is the game itself, through Multiplayer → Online. Audit existing EA and candidate upstream code, GUI definitions, assets, dependencies and licensing; pin relevant upstream revisions. Establish a clean reference build and isolated test installation before modifying client behavior. Do not modify the player's active third-party installation during experiments.
+The normal user entry point is the game itself, through Multiplayer → Online. Audit existing EA and candidate upstream code, GUI definitions, assets, dependencies and licensing; pin relevant upstream revisions. Use a lawful, verified existing Zero Hour installation (target 1.04) as the runtime baseline and an isolated test installation before modifying client behavior. A full game engine rebuild is not a prerequisite; any necessary client-side integration is limited to approved requirements and validated feasibility. EA Original remains the primary source research reference. See [GZH-DEC-CLI-001](../21-decisions/GZH-DEC-CLI-001.md) and GZH-DEC-0070–0074. Do not modify the player's active third-party installation during experiments.
 
 Review Main Menu, Multiplayer, Online login and welcome, QuickMatch and setup, Custom Match and Create Game, lobbies, My Persona, Communicator, Options, loading, in-game UI, disconnect/mismatch handling, results and Battle Honors. Changes must be justified by an approved requirement; review does not imply redesign of every screen.
 
@@ -241,3 +241,4 @@ The Product Owner explicitly approved GZH-CHARTER-001 v0.2.0, GZH-DEC-RECON-001 
 | 0.1.0 | 2026-11-26 | Consolidated charter review draft | Pending full-document approval |
 | 0.2.0 | 2026-11-26 | Reconciled with supplied repository baseline; no scope changes | Pending full-document approval |
 | 1.0.0 | 2026-11-26 | Approved v0.2.0 content promoted; approval and integration status recorded | Product Owner approved; Git integration pending |
+| 1.1.0 | 2026-11-28 | Existing-client-first scope and full-game build suspension; product requirements retained | Product Owner approved scope; Git integration pending |
