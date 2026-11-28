@@ -6,3 +6,7 @@ add_library(gzh_identity_client STATIC GzhIdentityClient.cpp)
 target_compile_features(gzh_identity_client PUBLIC cxx_std_14)
 target_include_directories(gzh_identity_client PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(gzh_identity_client PUBLIC CURL::libcurl json-c::json-c)
+
+if(WIN32)
+    target_compile_definitions(gzh_identity_client PRIVATE NOMINMAX)
+endif()
