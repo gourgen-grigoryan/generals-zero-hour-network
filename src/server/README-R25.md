@@ -1,0 +1,7 @@
+# GZH R25 — Master Server encoding-3 TCP fixture
+
+Additive increment over R24. Run `python3 run_gzh_r25.py` in `src/server`. All services remain loopback-only; Master TCP defaults to 18094 (`--master-port` overrides it). A single bounded ServerBrowser list request is accepted per connection, then an encoding-3 response is sent using the existing R21 registry and the live R19 staging room. Unsupported titles, filters/options and malformed requests close without a reply. Uses the synthetic `gzh-lab` title and public fixture key only; never a retail game key or real account. The legacy encoding is for interoperability, not modern encryption/security. No external registration, push updates, actual retail client, or native statistics listener. R17 persistent database is unchanged. R24's temporary fixture database is reused.
+
+Source basis: supplied SDK `serverbrowsing/sb_serverlist.c` (list request, challenge header and InitCryptKey) and `sb_crypt.c` (legacy state machine); Python implementation based on those algorithm semantics. No SDK files are distributed with this increment. SDK-derived implementation licensing must be reviewed before distribution beyond internal development.
+
+Internal checks: 100 synthetic cipher vectors matched the compiled original SDK C oracle; 2/2 new unittest cases passed (known vector, live TCP listing, room integration, rejection, and shutdown). The C oracle is not distributed. No full retail compatibility or production claim.
