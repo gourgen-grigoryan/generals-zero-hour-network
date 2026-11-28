@@ -7,6 +7,7 @@ import urllib.error
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import psycopg2
+import matchmaking
 
 TOKEN = re.compile(r'[A-Za-z0-9_-]{43}')
 IDENTITY_URL = 'http://127.0.0.1:18096/v1/me'
@@ -90,6 +91,9 @@ def membership(cur,pid):
 def dispatch(method,path,pid,data):
     with transaction() as cur:
         maintain(cur,pid)
+        matchmaking.maintain(cur)
+        if path.startswith('/v1/matchmaking/'):
+            return matchmaking.dispatch(cur,method,path,pid,data,ApiError)
         if (method,path)==('POST','/v1/presence'):
             return 200,{'player_id':pid,'lease_seconds':120}
         if (method,path)==('GET','/v1/players'):
@@ -99,6 +103,7 @@ def dispatch(method,path,pid,data):
             cur.execute('SELECT r.room_id::text,r.name,r.capacity,r.host_player_id::text,count(m.player_id) FROM lobby.rooms r LEFT JOIN lobby.room_members m USING(room_id) WHERE r.closed_at IS NULL GROUP BY r.room_id ORDER BY r.created_at,r.room_id LIMIT 1000')
             return 200,{'rooms':[dict(zip(('room_id','name','capacity','host_player_id','member_count'),r)) for r in cur.fetchall()]}
         if (method,path)==('POST','/v1/rooms'):
+            if matchmaking.busy(cur,pid): raise ApiError(409,'matchmaking_busy')
             name=text_field(data,'name',64)
             cap=data.get('capacity')
             if type(cap) is not int or not 2<=cap<=8: raise ApiError(400,'invalid_capacity')
@@ -109,6 +114,7 @@ def dispatch(method,path,pid,data):
             event(cur,'lobby.room_created','room',rid,{'room_id':rid,'host_player_id':pid})
             return 201,{'room_id':rid,'host_player_id':pid,'capacity':cap}
         if (method,path)==('POST','/v1/rooms/join'):
+            if matchmaking.busy(cur,pid): raise ApiError(409,'matchmaking_busy')
             rid=room_id(data)
             old=membership(cur,pid)
             if old==rid: return 200,{'room_id':rid,'joined':True}
@@ -159,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
     def handle_api(self):
         try:
             if self.command=='GET' and self.path=='/health':
-                with transaction() as cur: cur.execute('SELECT 1 FROM lobby.rooms LIMIT 0')
+                with transaction() as cur: cur.execute('SELECT 1 FROM matchmaking.queue LIMIT 0')
                 status,data=200,{'service':'gzh-lobby','status':'ok','environment':'development'}
             else:
                 pid=actor(self.headers.get('Authorization',''))
