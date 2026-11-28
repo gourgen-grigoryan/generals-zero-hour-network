@@ -1,7 +1,7 @@
 # GZH Project Handover
 
 - Checkpoint date: 2026-11-28
-- Last evidenced implementation commit: `5c036c3` on `main` (before this handover update).
+- Last evidenced implementation commit: `c5b9763` on `main` (before this handover update).
 - Repository: `https://github.com/gourgen-grigoryan/generals-zero-hour-network`
 - Windows workspace: `C:\Users\gourg\Documents\Generals Zero Hour Network`
 - Development only; production release not authorized.
@@ -22,15 +22,21 @@ DEC-0021: independent hybrid authentication with persistent automatic login. DEC
 - Identity: `ffbc0f5`, migration 002, `gzh-identity.service`, TCP 18096 localhost, restricted database role via Unix socket; Argon2id, sessions and outbox. User-observed API registration, login, UUID agreement and logout passed. Synchronization consumers, email/phone verification, production TLS, rate limiting policy and production security review remain open. Eight-hour session is a provisional development setting; persistent automatic login is not implemented.
 - Native numeric profile mapping: `29087e8`, migration 003 and updated Identity API deployed. Backfill inserted one row, migration committed, health passed. Actual API mapping exchange after migration 003 not yet verified. `src/client/identity` C++14 adapter uses libcurl/json-c; standalone Linux build previously reported passed, Windows x86 Release static library build succeeded after pinning vcpkg baseline and defining NOMINMAX; output `gzh_identity_client.lib`. Not linked to the game. No actual retail authentication or authenticated Peer lobby.
 
+- Authenticated Lobby: `c5b9763`, migration 004, `gzh-lobby.service`, TCP 18097 local. User-observed functional smoke passed presence, create/join, chat, host transfer, closure and revoked session rejection. Synthetic accounts remain in Development. This is not native game login.
+
 ## Authoritative data and synchronization
 
 PostgreSQL is the source of truth. Preserve account/player UUIDs and map native numeric profile IDs to UUIDs. Do not create duplicate account stores for Game, Website, Statistics, Discord, Plus or Finance. Use versioned additive migrations, constrained service roles, transactionally persisted outbox events and idempotent consumers. Statistics must separate match modes and preserve historical data. Exact telemetry availability, rating/calibration formula, Plus feature/pricing details and Discord integrations remain to be implemented/approved as appropriate.
+
+## Analytics and Plus continuity (mandatory product scope)
+
+See [`GZH-ANL-001`](../08-analytics/GZH-ANL-001.md) for public Dotabuff/TrueSight/Plus research, Zero Hour-specific metric definitions, evidence tiers, schema proposals, synchronization and implementation gates. Rich Dotabuff-style analytics across all 12 armies, separate modes, preserved verified historical match data, lawful replay/telemetry, and future Plus are mandatory product direction. The detailed metrics are feasibility targets, not implemented capture. Plus remains conditional on legal/payment review, with no competitive advantage. Do not collect or publish hidden opponent data during live play. Carry the requirement into the next matchmaking implementation without building unrelated dashboards first.
 
 ## Immediate next work
 
 1. COMPLETE: Windows x86 Release Identity Adapter build. Handover and scoped build decision committed in `7e62e7b`; vcpkg baseline and NOMINMAX fixes committed and pushed in `5c036c3`. Do not repeat this build merely to establish the checkpoint.
 2. Establish a supported, authorized source-level integration target with a legitimate buildable baseline and matching ABI. EA `GeneralsMD/Code/GameEngine/GameEngine.dsp` includes the Online translation units; `GeneralsMD/Code/RTS.dsp` links GameEngine static library and other dependencies. There is no independently loadable auth module evidenced by these project files. Prior core and shader build evidence is partial; no compatible complete GameEngine library or game link is evidenced. Do not expand scope to fix missing multimedia/engine libraries. The user ran a recursive `GameEngine*.lib` search in `Documents/GZH-References` and received no matches. This does not prove absence elsewhere, but no compatible baseline is evidenced. Native client integration is BLOCKED within current approved scope. No more generic searches or full engine work. Resume the source-level integration only when an authorized compatible baseline exists, or the Product Owner explicitly changes the build constraint.
-3. While the native build is blocked, the recommended independent server task is an authenticated, PostgreSQL-backed lobby using the existing GZH Identity API. This is not native client acceptance and is not yet implemented. When the supported integration boundary is available, implement explicit first-party GZH authentication and authenticated Peer/Lobby session at the supported integration boundary. A successful HTTP identity response or synthetic GP reply alone does not satisfy native login. No retail binary patch or third-party credential redirection is part of this checkpoint.
+3. While the native build is blocked, the recommended independent server task is an authenticated, PostgreSQL-backed lobby using the existing GZH Identity API. This lobby service is now implemented and functionally tested as HTTP API (`c5b9763`). Next independent server increment: PostgreSQL-backed matchmaking/match identity with separate Normal/Ranked modes and analytics-ready metadata, consistent with the approved charter and GZH-ANL-001. No synthetic match may count as verified real gameplay. This is not native client acceptance. When the supported integration boundary is available, implement explicit first-party GZH authentication and authenticated Peer/Lobby session at the supported integration boundary. A successful HTTP identity response or synthetic GP reply alone does not satisfy native login. No retail binary patch or third-party credential redirection is part of this checkpoint.
 4. Acceptance: native client uses a GZH-owned account, real authenticated Online Lobby opens, then chat and create/join functionality, then actual match. Keep the project focused; no additional unrelated fixture milestones. Alpha 1 is incomplete.
 
 ## Continuity protocol
