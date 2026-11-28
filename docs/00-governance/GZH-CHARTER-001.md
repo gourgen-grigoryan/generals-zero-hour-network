@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document ID | GZH-CHARTER-001 |
-| Version | 1.1.0 |
+| Version | 1.2.0 |
 | Approved review | 0.2.0 |
 | Date | 2026-11-26 |
 | Status | APPROVED scope change — Git integration pending |
@@ -35,7 +35,7 @@ Generals Zero Hour Network (ZH Network) is an independent community-oriented mul
 | OBJ-001 | Native integration directly through Multiplayer → Online. |
 | OBJ-002 | One global environment without mandatory manual region selection. |
 | OBJ-003 | Preserve original 2003 QuickMatch behavior as an explicit reference. |
-| OBJ-004 | Normal and Ranked matchmaking for 1v1, 2v2, 3v3 and 4v4. |
+| OBJ-004 | Ranked QuickMatch for 1v1–4v4; player-created Normal Custom Match. |
 | OBJ-005 | Reliable competitive progression through MMR, calibration and Military Rank. |
 | OBJ-006 | Defense-in-depth anti-cheat and validated results. |
 | OBJ-007 | Professional, synchronized player, army, map and match analytics. |
@@ -93,13 +93,13 @@ Single Player, Skirmish and LAN must retain their original functionality and mus
 
 Preserve the original 2003 EA/GameSpy QuickMatch user-facing behavior as the reference, including historically documented setup, search and progress semantics where verified. Review the original Generals and Zero Hour manuals, source code and protocol behavior separately. The exact legacy matching algorithm is not yet established. No claim of identical historical implementation shall be made without evidence. Departures from the verified reference require documented approval.
 
-Normal and Ranked matchmaking must support 1v1–4v4 with automatic opponent selection and suitable team balancing; Custom Match is player-created and does not change MMR. Matchmaking must consider measured connection quality and skill according to approved rules, rather than mandatory geographic regions. Party support, match acceptance, map/version compatibility, automatic lobby creation and ready-state rules are requirements candidates to be specified without compromising historical QuickMatch behavior.
+Ranked QuickMatch is the sole automatic competitive matchmaking path and supports 1v1–4v4. Custom Match is the player-created Normal path. Only eligible verified Normal outcomes affect independent private Normal skill rating; Normal never changes official MMR. Matchmaking considers connection quality and skill under approved rules, not mandatory regions. Party support, acceptance, map/version compatibility, lobby creation and ready-state details require validation.
 
-Whether QuickMatch uses shared Normal/Ranked queues, separate queues or an alternative compatible design remains open. Simulate queue population, waiting times and skill/latency tradeoffs before selecting. No global eight-player limit: the ordinary game limit applies per match, with multiple matches concurrently supported. Capacity must be demonstrated.
+Shared Normal/Ranked QuickMatch queues are superseded by GZH-DEC-0075–0081. Simulate Ranked queue quality and waiting times before activation. No global eight-player limit: the game limit applies per match, with concurrent matches supported. Capacity must be demonstrated.
 
 ## 9. Competitive progression
 
-Use MMR (Matchmaking Rating), Military Rank and Rank Medal terminology. RP is excluded. Do not label the public rating 'Ranked MMR' as a separate product term; the UI uses MMR with clear mode context. Normal and Ranked ratings are independent. Normal rating is hidden and Normal has no public military rank or ranked leaderboard. Custom matches do not change ratings. Historical rank names and assets are to be studied; final rank thresholds, medal mapping, rating algorithm, calibration confidence rules, per-format rating pools and seasonal policy remain open.
+Use MMR (Matchmaking Rating), Military Rank and Rank Medal terminology; RP and Elo display are excluded. Official MMR is exclusively Ranked; Normal skill rating is private and independent. Glicko-2 is the approved adaptive direction for both tracks; dynamic calibration and Rank Confidence are mandatory. Team adaptation, numerical parameters, rank thresholds, medal mapping, format pooling and season policy require validation and approval. Statistics and analytics remain independent. Online Lobby and Custom Game Lobby nickname hover and Persona expose permitted Normal statistics and separate Ranked MMR; preserve original UI. No identifiable private Normal rating proxy.
 
 Ranked eligibility requires all of: 50 validated Normal PvP matches; 20 hours of valid playtime; verified email; mandatory phone verification; no active restriction; required anti-cheat and compatible client version. No paid exemptions. Calibration is separate from unlocking Ranked. A minimum of five matches and uncertainty/confidence-based placement were proposed, not accepted as final rules. Store rating changes with match identity, rule/algorithm version and audit evidence. Handle invalidated results under a separately approved correction policy.
 
@@ -203,7 +203,7 @@ Proposed quality targets (measurement windows, percentiles, workload and support
 | Duplicate authoritative matches or rating updates in acceptance tests | 0 |
 | Unauthorized Ranked access in acceptance tests | 0 |
 
-Capacity, latency, FPS, queue time and synchronization freshness targets must be based on evidence. Acceptance must include repeated result submissions, concurrent matches, independent Normal/Ranked ratings, Custom without MMR change, nickname continuity, game/web/Discord consistency, restart/migration/restore, disputed outcomes, persistent authentication after restart and offline/LAN regression. Success also includes community health, financial sustainability, original identity and long-term maintainability.
+Capacity, latency, FPS, queue time and synchronization freshness targets must be based on evidence. Acceptance must include repeated result submissions, concurrent matches, independent Normal/Ranked ratings, Normal Custom without official MMR change, nickname continuity, game/web/Discord consistency, restart/migration/restore, disputed outcomes, persistent authentication after restart and offline/LAN regression. Success also includes community health, financial sustainability, original identity and long-term maintainability.
 
 Release gates: requirements and design approval; verified feasibility; applicable functional/security/network/data/regression tests; recovery evidence; legal review; documentation; operational readiness; Product Owner authorization. Unacceptable critical risks or missing mandatory evidence block release. Alpha/Beta testing is not production acceptance.
 
@@ -242,3 +242,4 @@ The Product Owner explicitly approved GZH-CHARTER-001 v0.2.0, GZH-DEC-RECON-001 
 | 0.2.0 | 2026-11-26 | Reconciled with supplied repository baseline; no scope changes | Pending full-document approval |
 | 1.0.0 | 2026-11-26 | Approved v0.2.0 content promoted; approval and integration status recorded | Product Owner approved; Git integration pending |
 | 1.1.0 | 2026-11-28 | Existing-client-first scope and full-game build suspension; product requirements retained | Product Owner approved scope; Git integration pending |
+| 1.2.0 | 2026-11-29 | GZH-DEC-0075–0081; Dual-Track, Glicko-2 and native statistics requirements | Product Owner approved direction; implementation pending |
