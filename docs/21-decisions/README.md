@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.4.0
+Version: 1.5.0
 
 ## Purpose
 
@@ -58,7 +58,7 @@ Product Owner approval of Charter v0.2.0 and the reconciliation ledger: 2026-11-
 | GZH-DEC-0013 | Proprietary Discord bot | PROPOSED | PROPOSED |
 | GZH-DEC-0014 | Discord account linking | PROPOSED | PROPOSED |
 | GZH-DEC-0015 | Discord optional, not a gameplay dependency | APPROVED | Required product constraint; confirm individual ID |
-| GZH-DEC-0016 | Shared Normal/Ranked queue integration for QuickMatch | PROPOSED | PROPOSED; alternatives open |
+| GZH-DEC-0016 | Shared Normal/Ranked queue integration for QuickMatch | SUPERSEDED | Former proposal; replaced by 0075–0076 on 2026-11-29 |
 | GZH-DEC-0017 | Preserve native Online integration | APPROVED | Approved product intent |
 | GZH-DEC-0018 | Web-style mockup as the actual Native QuickMatch design | REJECTED | NOT ACCEPTED; preserve rejected concept; confirm disposition wording |
 | GZH-DEC-0019 | Original 2003 EA/GameSpy QuickMatch behavioral reference | APPROVED | Approved product intent; historical evidence pending |
@@ -173,6 +173,22 @@ Related record: [GZH-DEC-CLI-001](GZH-DEC-CLI-001.md).
 
 Approval establishes scope, not successful implementation or compatibility.
 
+## Dual-Track Rating and Native Statistics
+
+Product Owner approval in conversation, 2026-11-29. Product direction only; not implementation or release acceptance.
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0075 | QuickMatch-exclusive Ranked Matchmaking | APPROVED | Only eligible verified QuickMatch outcomes affect official MMR |
+| GZH-DEC-0076 | Custom Lobby Normal Match | APPROVED | Player-created Normal; private skill rating for eligible verified outcomes |
+| GZH-DEC-0077 | Independent Dual-Track Rating | APPROVED | No cross-track updates; PostgreSQL authoritative; additive migrations |
+| GZH-DEC-0078 | Glicko-2 Adaptive Rating | APPROVED | Replace Elo with MMR; no fixed K=32; numerical policy remains open |
+| GZH-DEC-0079 | Dynamic Calibration and Rank Confidence | APPROVED | Mandatory; thresholds and presentation require validation |
+| GZH-DEC-0080 | Independent Statistics and Analytics | APPROVED | Normal statistics and separate Ranked MMR in both lobby nickname tooltips and Persona; no Overall/Monthly Elo |
+| GZH-DEC-0081 | Mandatory Team Rating Validation | APPROVED | 2v2–4v4 adaptation requires separate model review and approval |
+
+See [GZH-MM-001](../06-competitive/GZH-MM-001.md). Preserve existing eligibility requirements; no new numerical parameters approved.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -188,6 +204,8 @@ Approval establishes scope, not successful implementation or compatibility.
 - Version 1.3.0 (2026-11-27): Added Product Owner approved decisions 0065-0069. EA Original selected as conditional development baseline. Static research recorded; build, SDK integration and runtime validation remain pending.
 
 - Version 1.4.0 (2026-11-28): Added approved 0070–0074. Decision 0066 superseded and 0067 deferred for the full-game rebuild; historical approvals and evidence retained. No production or distribution approval.
+
+- Version 1.5.0 (2026-11-29): added 0075–0081; superseded proposed 0016; preserve historical decisions. No runtime or release approval.
 
 ## Next Step
 

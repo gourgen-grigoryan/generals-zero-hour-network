@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | GZH-DEC-RECON-001 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Date | 2026-11-26 |
 | Status | Product Owner approved — repository integration pending; companion to canonical Decision Register |
 | Companion | GZH-CHARTER-001 |
@@ -159,3 +159,8 @@ The proposed Charter path is `docs/00-governance/GZH-CHARTER-001.md`. The Produc
 | 0.1.0 | 2026-11-26 | Initial discussion reconciliation |
 | 0.2.0 | 2026-11-26 | Reconciled with supplied repository transcript |
 | 1.0.0 | 2026-11-26 | Explicit Product Owner approval recorded; historical ledger retained; Git integration pending |
+| 1.1.0 | 2026-11-29 | Dual-Track approval recorded; historical entries retained |
+
+## 7. Subsequent decision reconciliation
+
+Historical 0016 was a proposal; current canonical disposition is SUPERSEDED under GZH-DEC-0075–0081. QuickMatch is Ranked only; Custom Match is Normal. Glicko-2 direction, dynamic calibration, confidence and independent statistics approved; team formula, rating periods, pooling, thresholds and eligibility details beyond existing rules remain open. Native tooltip and Persona show permitted Normal statistics plus separate Ranked MMR, no Elo. See current register and [GZH-MM-001](../06-competitive/GZH-MM-001.md).

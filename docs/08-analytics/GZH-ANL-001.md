@@ -1,6 +1,6 @@
 # GZH-ANL-001 — Advanced Statistics and Plus: Product Research and Architecture Baseline
 
-Date: 2026-11-28 | Version: 0.1 | Status: research and proposed implementation specification; core analytics requirement approved, detailed definitions and Plus scope subject to Product Owner review.
+Date: 2026-11-28 | Version: 0.2 | Status: research and proposed implementation specification; core analytics requirement approved, detailed definitions and Plus scope subject to Product Owner review.
 
 ## 1. Authority and boundaries
 
@@ -39,7 +39,7 @@ References:
 | Competitive | Ranked leaderboards, seasons, military ranks, calibration status, verified tournament results, records |
 | Community | Public profiles, friends/teammates, opt-in activity feeds and Discord summaries; no private data in public endpoints |
 
-Global filter contract: mode (normal/ranked/custom), format (1v1/2v2/3v3/4v4; custom uneven/FFA separate), date range UTC, version/ruleset, map revision, army selection and resolved army, season, rating band (pre-match, ranked/public only), integrity status and sample count. Do not publish hidden Normal MMR or derive an identifiable proxy from it. Default competitive aggregation uses verified outcomes only. Keep tournament/imported matches distinct unless explicitly eligible. No manual region selection requirement. No cross-mode pooling without explicit label.
+Global filter contract: product mode (normal/ranked); preserve historical storage modes normal/ranked/custom and provenance until approved mapping, format (1v1/2v2/3v3/4v4; custom uneven/FFA separate), date range UTC, version/ruleset, map revision, army selection and resolved army, season, rating band (pre-match, ranked/public only), integrity status and sample count. Do not publish private Normal skill rating or derive an identifiable proxy from it. Default competitive aggregation uses verified outcomes only. Keep tournament/imported matches distinct unless explicitly eligible. No manual region selection requirement. No cross-mode pooling without explicit label.
 
 ## 4. Metric catalogue and evidence tiers
 
@@ -103,7 +103,7 @@ Dotabuff Plus offers expanded replay analysis, hero mastery, personal dashboards
 
 ## 9. Prioritized implementation and acceptance
 
-P0 (now): use existing UUIDs and match/participant tables; next PostgreSQL matchmaking increment records mode/format/map/version/selection and planned match identity, preserves historical facts and separates rating pools. Do not simulate verified match outcomes or issue ranked MMR for synthetic fixtures. Ranked unlock remains 50 validated Normal PvP, 20 valid hours, verified email and phone, no active restriction, required anti-cheat and compatible version. Calibration algorithm, rank thresholds, rating pools and formula are still open. Fail closed on missing eligibility evidence.
+P0 (now): preserve existing UUIDs and match/participant tables; next server increment is Migration 008 trusted lifecycle, adjudication and replay foundation for both entry paths. Preserve historical facts and separate rating pools. Do not simulate verified match outcomes or issue ranked MMR for synthetic fixtures. Ranked unlock remains 50 validated Normal PvP, 20 valid hours, verified email and phone, no active restriction, required anti-cheat and compatible version. Calibration algorithm, rank thresholds, rating pools and formula are still open. Fail closed on missing eligibility evidence.
 
 P1 (after real match path available): integrate supported native client/lobby boundary, collect actual matches, reconcile reported results, record result revisions and outbox. Demonstrate real two-player match, not just HTTP test. Validate duplicate/reordered reports, concurrent matches, invalidation and modes.
 
@@ -116,3 +116,7 @@ P4: advanced comparison and personal reports; Plus after legal/product/pricing/s
 ## 10. Status and unresolved decisions
 
 Research complete for listed public sources; no Plus account was purchased, no gated dashboard was inspected, and internal Dotabuff architecture/formulas are not asserted. The metric dictionary, entity names, thresholds, sampling intervals and Free/Plus feature allocation are proposals. No migrations, parser, analytics service, payments or production infrastructure are deployed by this document. Actual replay compatibility and telemetry coverage, capacity and retention policy require evidence and approval. This is a durable handover reference, not a substitute for canonical decisions.
+
+## 11. Dual-Track alignment (2026-11-29)
+
+GZH-DEC-0075–0081 supersede the former three-product-mode proposal. Ranked QuickMatch and Normal Custom Match have separate verified statistics, analytics and rating state. Normal may include statistics-only formats subject to eligibility policy. Do not silently relabel historical queue or custom records. Public native lobby nickname hover (including inside Custom Lobby) and Persona expose Normal statistics with separate Ranked MMR; omit Elo and Monthly Elo. No private Normal rating or identifiable proxy. See [GZH-MM-001](../06-competitive/GZH-MM-001.md). Metrics and replay availability remain feasibility targets, not live capture.
