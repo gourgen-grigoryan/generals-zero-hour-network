@@ -10,6 +10,8 @@
 | Integration status | Prepared for controlled Git integration |
 | Technical status | CONDITIONALLY FEASIBLE — static research only |
 
+> **Historical baseline notice (2026-11-28):** This record preserves TASK 004 as originally approved. Under [GZH-DEC-CLI-001](GZH-DEC-CLI-001.md), DEC-0066 is superseded and DEC-0067 is deferred for the full game rebuild. DEC-0065, 0068 and 0069 remain in force. TASK 006 and its full-game dependency gates are suspended; the historical next increment below is not the active roadmap. EA Original remains the primary research reference.
+
 ## 1. Decision and scope
 
 On 2026-11-27 the Product Owner explicitly approved the five principles: EA Original as the conditional primary C++ development baseline; SuperHackers and GeneralsOnline as research references only; independent build-system development; maximum preservation of original GameSpy logic and APIs; prior discussion and approval of material changes. The approval is not a build acceptance, SDK integration approval, distribution clearance or production release authorization.

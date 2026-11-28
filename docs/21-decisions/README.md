@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.3.0
+Version: 1.4.0
 
 ## Purpose
 
@@ -140,8 +140,8 @@ Related evidence and qualifications:
 | ID | Decision | Status | Qualification |
 |---|---|---|---|
 | GZH-DEC-0065 | Original EA / GameSpy First Policy | APPROVED | Preserve original logic and verified behavior to the maximum technically feasible extent |
-| GZH-DEC-0066 | EA Original Primary Development Baseline | APPROVED | Pinned GeneralsMD source; conditional on dependency, build and regression validation |
-| GZH-DEC-0067 | Independent Build System Modernization | APPROVED | Develop an independent build configuration; final toolchain validation pending |
+| GZH-DEC-0066 | EA Original Primary Development Baseline | SUPERSEDED | Former conditional full-client development baseline; EA source remains the primary research reference under 0070 and 0073 |
+| GZH-DEC-0067 | Independent Build System Modernization | DEFERRED | Full game rebuild suspended under 0072; reproducible builds of new GZH components remain required |
 | GZH-DEC-0068 | Original GameSpy API Compatibility Policy | APPROVED | Preserve original API contracts and behavior where feasible; material deviations require approval |
 | GZH-DEC-0069 | Third-Party Projects - Research Only | APPROVED | SuperHackers and GeneralsOnline are secondary references; no implementation adoption or copying |
 
@@ -150,13 +150,28 @@ Related evidence and qualifications:
 | Decision | Implementation | Verification |
 |---|---|---|
 | GZH-DEC-0065 | Policy approved | Static evidence recorded; regression pending |
-| GZH-DEC-0066 | Conditional baseline selected | Build and runtime verification pending |
-| GZH-DEC-0067 | Not implemented | Toolchain and build feasibility pending |
+| GZH-DEC-0066 | Historical conditional baseline; superseded | Prior diagnostic results retained; complete game build not accepted |
+| GZH-DEC-0067 | Full-game build work deferred | Prior toolchain and diagnostic build evidence retained |
 | GZH-DEC-0068 | Research completed in part | Full SDK contract and integration pending |
 | GZH-DEC-0069 | Research scope established | No third-party implementation adopted |
 
 Approval does not imply successful compilation, dependency
 integration, runtime compatibility or production readiness.
+
+## Existing Client and Independent Server Decisions
+
+Product Owner approval: 2026-11-28 (Asia/Yerevan).
+Related record: [GZH-DEC-CLI-001](GZH-DEC-CLI-001.md).
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0070 | Existing Game Client First | APPROVED | Use a lawful existing installation; target Zero Hour 1.04, subject to verification |
+| GZH-DEC-0071 | Independent Multiplayer Server Development | APPROVED | Prioritize own backend; protocol and technology choices require feasibility review |
+| GZH-DEC-0072 | Full Game Engine Build Suspension | APPROVED | Suspend TASK 006 and full-client-only dependency work; preserve all evidence |
+| GZH-DEC-0073 | Minimum Necessary Client Integration | APPROVED | No full rebuild; determine minimum lawful integration changes through controlled validation |
+| GZH-DEC-0074 | Original Gameplay & Multimedia Preservation | APPROVED | Preserve existing gameplay, graphics, audio, video and offline modes; regression required |
+
+Approval establishes scope, not successful implementation or compatibility.
 
 ## Status History
 
@@ -171,6 +186,8 @@ integration, runtime compatibility or production readiness.
 - Version 1.2.0 (2026-11-27): Product Owner approved the implemented local development architecture. Decision 0008 transitions from PROPOSED to APPROVED. Decisions 0060-0064 added. Functional acceptance recorded separately from security remediation. Residual CPU risks remain open. No production release authorized.
 
 - Version 1.3.0 (2026-11-27): Added Product Owner approved decisions 0065-0069. EA Original selected as conditional development baseline. Static research recorded; build, SDK integration and runtime validation remain pending.
+
+- Version 1.4.0 (2026-11-28): Added approved 0070–0074. Decision 0066 superseded and 0067 deferred for the full-game rebuild; historical approvals and evidence retained. No production or distribution approval.
 
 ## Next Step
 
