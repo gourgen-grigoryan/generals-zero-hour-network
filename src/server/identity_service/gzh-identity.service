@@ -1,0 +1,18 @@
+[Unit]
+Description=GZH Central Identity API (Development)
+After=postgresql.service
+Requires=postgresql.service
+[Service]
+Type=simple
+User=gzh_identity
+Group=gzh_identity
+ExecStart=/usr/bin/python3 /opt/gzh/identity/service.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+[Install]
+WantedBy=multi-user.target
