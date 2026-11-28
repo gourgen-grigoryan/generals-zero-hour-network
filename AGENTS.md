@@ -86,3 +86,7 @@ approved project requirements.
 ## Mandatory Chat Handover
 
 At every substantive change, checkpoint and blocker, update `docs/00-governance/GZH-PROJECT-HANDOVER.md` with verified baseline, branch and push status, approvals, completed/pending work, changed files, migration/service state, validation evidence, blockers, scope restrictions and next exact step. Commit the handover with the checkpoint whenever practical and verify synchronization; no checkpoint is closed without an up-to-date handover. At the start of every new chat read this file, the handover and canonical decision register and verify the live Git baseline before resuming. Do not rely on chat memory alone. No secrets, private player data or fabricated test/commit claims.
+
+## GitHub CLI workflow
+
+Use PowerShell with Git and authenticated GitHub CLI (`gh`) for PR creation, inspection, diff review, recording Product Owner approval, and merge. Verify repository, active account, base/head and reviewed head SHA before merge. Use `gh pr merge --merge --match-head-commit <reviewed-sha>` only after approval; fast-forward local main and compare remote SHA. No force push or web UI unless needed. A PR comment records approval but does not replace any required GitHub review.

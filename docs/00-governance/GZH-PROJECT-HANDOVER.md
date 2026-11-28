@@ -26,7 +26,7 @@ DEC-0021: independent hybrid authentication with persistent automatic login. DEC
 
 - Matchmaking: `a18c824`, migration 005 deployed. User-observed Normal 1v1 assignment, shared UUID, army metadata, room exclusion, cancellation and Ranked gate passed. FIFO only, 2v2–4v4 not individually verified. Analytics research/Plus document committed in `9d18312`.
 - Match lifecycle: migration 006 deployed and committed in `49b9819`; user-observed smoke passed acceptance, participant isolation, immutable claims, agreement/conflict detection, cancellation and official result unchanged. No trusted start/end, verified match results, replay upload, MMR or Ranked activation.
-- Competitive rating: migration 007 contains six competitive tables, private mode/season/pool state, calibration storage, policy versions, ledger and correction links, rank definitions and a ranked-only ungranted view. Offline draft Elo preview tests passed; deployment previously reported 7/7 PASS by operator; current runtime not rechecked. No live writer, no approved rating policy, no seed ratings and no Ranked activation. See `../../src/server/rating_service/README.md`.
+- Competitive rating: migration 007 contains six competitive tables, private mode/season/pool state, calibration storage, policy versions, ledger and correction links, rank definitions and a ranked-only ungranted view. Offline draft Elo preview tests passed; deployment 001–007 and competitive foundation reverified by operator (exit 0); PostgreSQL 16.15 and Identity/Lobby/PostgreSQL services active. No live writer, no approved rating policy, no seed ratings and no Ranked activation. See `../../src/server/rating_service/README.md`.
 
 ## Authoritative data and synchronization
 
@@ -40,7 +40,7 @@ See [`GZH-ANL-001`](../08-analytics/GZH-ANL-001.md) for public Dotabuff/TrueSigh
 
 1. COMPLETE: Windows x86 Release Identity Adapter build. Handover and scoped build decision committed in `7e62e7b`; vcpkg baseline and NOMINMAX fixes committed and pushed in `5c036c3`. Do not repeat this build merely to establish the checkpoint.
 2. Establish a supported, authorized source-level integration target with a legitimate buildable baseline and matching ABI. EA `GeneralsMD/Code/GameEngine/GameEngine.dsp` includes the Online translation units; `GeneralsMD/Code/RTS.dsp` links GameEngine static library and other dependencies. There is no independently loadable auth module evidenced by these project files. Prior core and shader build evidence is partial; no compatible complete GameEngine library or game link is evidenced. Do not expand scope to fix missing multimedia/engine libraries. The user ran a recursive `GameEngine*.lib` search in `Documents/GZH-References` and received no matches. This does not prove absence elsewhere, but no compatible baseline is evidenced. Native client integration is BLOCKED within current approved scope. No more generic searches or full engine work. Resume the source-level integration only when an authorized compatible baseline exists, or the Product Owner explicitly changes the build constraint.
-3. While the native build is blocked, the recommended independent server task is an authenticated, PostgreSQL-backed lobby using the existing GZH Identity API. This lobby service is now implemented and functionally tested as HTTP API (`c5b9763`). Matchmaking migration 005 is now deployed and Normal 1v1 tested. Migration 006 readiness and unverified result intake deployed. Migration 007 rating foundation committed; deployment previously reported 7/7 PASS, current runtime not rechecked. Next independent server work after 007: trusted game lifecycle evidence, adjudication and replay capture when supported; then approved rating policy, atomic rating writer, outbox consumers and eligibility. Do not build further artificial result fixtures as a substitute for actual gameplay. Keep Ranked locked; preserve GZH-ANL-001. No synthetic match may count as verified real gameplay. This is not native client acceptance. When the supported integration boundary is available, implement explicit first-party GZH authentication and authenticated Peer/Lobby session at the supported integration boundary. A successful HTTP identity response or synthetic GP reply alone does not satisfy native login. No retail binary patch or third-party credential redirection is part of this checkpoint.
+3. While the native build is blocked, the recommended independent server task is an authenticated, PostgreSQL-backed lobby using the existing GZH Identity API. This lobby service is now implemented and functionally tested as HTTP API (`c5b9763`). Matchmaking migration 005 is now deployed and Normal 1v1 tested. Migration 006 readiness and unverified result intake deployed. Migration 007 rating foundation committed; deployment 001–007 and competitive foundation reverified by operator (exit 0). Next independent server work after 007: trusted game lifecycle evidence, adjudication and replay capture when supported; then approved rating policy, atomic rating writer, outbox consumers and eligibility. Do not build further artificial result fixtures as a substitute for actual gameplay. Keep Ranked locked; preserve GZH-ANL-001. No synthetic match may count as verified real gameplay. This is not native client acceptance. When the supported integration boundary is available, implement explicit first-party GZH authentication and authenticated Peer/Lobby session at the supported integration boundary. A successful HTTP identity response or synthetic GP reply alone does not satisfy native login. No retail binary patch or third-party credential redirection is part of this checkpoint.
 4. Acceptance: native client uses a GZH-owned account, real authenticated Online Lobby opens, then chat and create/join functionality, then actual match. Keep the project focused; no additional unrelated fixture milestones. Alpha 1 is incomplete.
 
 ## Continuity protocol
@@ -58,3 +58,41 @@ When chat context is exhausted or a new chat starts, use this file plus current 
 ## Mandatory checkpoint handover (Product Owner requirement)
 
 At every substantive change, completed checkpoint or blocker, refresh this canonical file with the last verified revision, branch/push status, approved decisions, completed/pending work, changed paths, database migration/deployment status, service state, evidence and test outcomes, scope restrictions, blockers and the next exact action. Include it in the same checkpoint commit when practical; verify remote synchronization and do not call a checkpoint closed without an up-to-date handover. On a new chat read AGENTS.md, this file and the canonical decision register, then verify Git baseline before resuming. No secrets or private player data. Record pre-commit status truthfully; obtain the resulting commit hash from Git after commit rather than embedding a self-referential hash.
+
+## TASK 028 candidate — evidence foundation
+
+- PR #8 merged; local and remote main verified equal `eeeaa8ab2928c3ada12be4e807a27c827ec2a53a`. Last implementation remains `5566313`.
+- Operator verified GZH-DEV-01, PostgreSQL 16.15, active PostgreSQL/Identity/Lobby, migrations 001–007, empty competitive state and restricted lobby access. Initial `psql -f` permission failure resolved with stdin redirection; no permission changes.
+- GitHub CLI 2.102.0 authenticated under canonical account; mandatory CLI workflow recorded in AGENTS.md.
+- Candidate branch `feat/trusted-match-evidence-008`: AGENTS.md, this handover, GZH-MATCH-001.md, additive 008 SQL, match_evidence verification and isolated test scripts. No existing migration edits, no service changes, no actual replay collection or result adjudication. No new runtime privileges.
+- Next exact step: inspect staged diff, then run isolated PostgreSQL scratch validation using only schema and migration history. No application to live development DB until validation and approval. Record actual test results and deployment status in this handover before checkpoint closure. Ranked locked; no official MMR writer. Native trusted start/end and replay source remain unproven.
+
+## TASK 028 deployment evidence ? 2026-11-29
+
+- Migration 008 isolated PostgreSQL validation: PASS, exit code 0.
+- Initial execution, idempotency, checksum rejection, origin/mode
+  constraints, participant FK, duplicate claim protection, artifact
+  size, review chain and unchanged official results verified.
+- Scratch transaction rolled back; scratch database cleanup verified.
+- Pre-deployment backup created and SHA-256 verified.
+  Full backup restoration test has not been performed.
+- Migration 008 applied to gzh_network_dev.
+- Applied UTC: 2026-11-28 22:07:25.672069.
+- Migration SHA-256:
+  7fcd4b2de70ed8cc64fb4671763b540e5e7fef6b364094ccc56de935df60db02
+- Database migrations 001-008 verified.
+- Four evidence tables verified empty.
+- Lobby and Identity schema access restrictions verified.
+- Official rating state remains empty.
+- PostgreSQL, Identity and Lobby services active.
+- Deployment exit code: 0.
+- No service restart, live rating writer or Ranked activation.
+- Actual replay upload, trusted gameplay evidence ingestion and
+  authoritative result adjudication remain unimplemented.
+- This evidence supersedes the earlier candidate deployment status.
+- Current branch: feat/trusted-match-evidence-008.
+- Baseline: eeeaa8ab2928c3ada12be4e807a27c827ec2a53a.
+- Next: review final documentation, commit, push, GitHub CLI PR,
+  Product Owner merge approval and remote synchronization.
+- Next engineering gate: general server-side match lifecycle and
+  authenticated evidence ingestion across both match origins.
