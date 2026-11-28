@@ -63,15 +63,17 @@ def register(data):
             player = cur.fetchone()[0]
             cur.execute('INSERT INTO identity.nickname_history(player_id,nickname) VALUES (%s,%s)',(player,data['nickname']))
             cur.execute('INSERT INTO identity.password_credentials(account_id,password_hash) VALUES (%s,%s)',(account,encoded))
+            cur.execute('SELECT native_profile_id FROM identity.native_profiles WHERE player_id=%s',(player,))
+            native_profile_id = cur.fetchone()[0]
             event(cur,'identity.player_registered',player)
     except UniqueViolation:
         raise ApiError(409,'account_or_nickname_unavailable') from None
-    return {'player_id':player,'nickname':data['nickname'],'email_verified':False}
+    return {'player_id':player,'nickname':data['nickname'],'email_verified':False,'native_profile_id':native_profile_id}
 
 def login(data):
     email,password = credentials(data)
     with transaction() as cur:
-        cur.execute('SELECT a.account_id::text,p.player_id::text,p.nickname,a.status,c.password_hash FROM identity.accounts a JOIN identity.players p USING(account_id) JOIN identity.password_credentials c USING(account_id) WHERE lower(a.email)=%s',(email,))
+        cur.execute('SELECT a.account_id::text,p.player_id::text,p.nickname,a.status,c.password_hash,n.native_profile_id FROM identity.accounts a JOIN identity.players p USING(account_id) JOIN identity.password_credentials c USING(account_id) JOIN identity.native_profiles n USING(player_id) WHERE lower(a.email)=%s',(email,))
         row=cur.fetchone()
         try:
             valid=HASHER.verify(row[4] if row else DUMMY_HASH,password)
@@ -84,10 +86,10 @@ def login(data):
         token=secrets.token_urlsafe(32)
         cur.execute("INSERT INTO identity.sessions(account_id,token_digest,expires_at) VALUES (%s,%s,now()+interval '8 hours') RETURNING expires_at",(row[0],digest(token)))
         expiry=cur.fetchone()[0]
-    return {'access_token':token,'token_type':'Bearer','expires_at':expiry.isoformat(),'player_id':row[1],'nickname':row[2]}
+    return {'access_token':token,'token_type':'Bearer','expires_at':expiry.isoformat(),'player_id':row[1],'nickname':row[2],'native_profile_id':row[5]}
 
 def session(cur,token):
-    cur.execute('SELECT s.session_id::text,p.player_id::text,p.nickname,a.email_verified_at IS NOT NULL FROM identity.sessions s JOIN identity.accounts a USING(account_id) JOIN identity.players p USING(account_id) WHERE s.token_digest=%s AND s.revoked_at IS NULL AND s.expires_at>now() AND a.status=%s',(digest(token),'active'))
+    cur.execute('SELECT s.session_id::text,p.player_id::text,p.nickname,a.email_verified_at IS NOT NULL,n.native_profile_id FROM identity.sessions s JOIN identity.accounts a USING(account_id) JOIN identity.players p USING(account_id) JOIN identity.native_profiles n USING(player_id) WHERE s.token_digest=%s AND s.revoked_at IS NULL AND s.expires_at>now() AND a.status=%s',(digest(token),'active'))
     row=cur.fetchone()
     if not row: raise ApiError(401,'invalid_session')
     return row
@@ -95,7 +97,7 @@ def session(cur,token):
 def me(token):
     with transaction() as cur:
         row=session(cur,token)
-        return {'player_id':row[1],'nickname':row[2],'email_verified':row[3]}
+        return {'player_id':row[1],'nickname':row[2],'email_verified':row[3],'native_profile_id':row[4]}
 
 def logout(token):
     with transaction() as cur:
@@ -143,7 +145,7 @@ class Handler(BaseHTTPRequestHandler):
     def dispatch(self):
         if self.command=='GET' and self.path=='/health':
             with transaction() as cur:
-                cur.execute('SELECT 1 FROM identity.sessions LIMIT 0')
+                cur.execute('SELECT 1 FROM identity.native_profiles LIMIT 0')
             return 200,{'service':'gzh-identity','status':'ok','environment':'development'}
         if self.command=='POST' and self.path=='/v1/accounts':
             throttle(); return 201,register(self.body())

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(gzh_identity_client LANGUAGES CXX)
+find_package(CURL REQUIRED)
+find_package(json-c CONFIG REQUIRED)
+add_library(gzh_identity_client STATIC GzhIdentityClient.cpp)
+target_compile_features(gzh_identity_client PUBLIC cxx_std_14)
+target_include_directories(gzh_identity_client PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(gzh_identity_client PUBLIC CURL::libcurl json-c::json-c)
