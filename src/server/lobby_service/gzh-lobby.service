@@ -1,0 +1,18 @@
+[Unit]
+Description=GZH Authenticated Online Lobby API (Development)
+After=postgresql.service gzh-identity.service
+Requires=postgresql.service gzh-identity.service
+[Service]
+Type=simple
+User=gzh_lobby
+Group=gzh_lobby
+ExecStart=/usr/bin/python3 /opt/gzh/lobby/service.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+[Install]
+WantedBy=multi-user.target
