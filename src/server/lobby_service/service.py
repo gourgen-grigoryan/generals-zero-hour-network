@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import psycopg2
 import matchmaking
+import lifecycle
 
 TOKEN = re.compile(r'[A-Za-z0-9_-]{43}')
 IDENTITY_URL = 'http://127.0.0.1:18096/v1/me'
@@ -92,6 +93,8 @@ def dispatch(method,path,pid,data):
     with transaction() as cur:
         maintain(cur,pid)
         matchmaking.maintain(cur)
+        if path.startswith('/v1/matches/'):
+            return lifecycle.dispatch(cur,method,path,pid,data,ApiError)
         if path.startswith('/v1/matchmaking/'):
             return matchmaking.dispatch(cur,method,path,pid,data,ApiError)
         if (method,path)==('POST','/v1/presence'):
@@ -165,7 +168,11 @@ class Handler(BaseHTTPRequestHandler):
     def handle_api(self):
         try:
             if self.command=='GET' and self.path=='/health':
-                with transaction() as cur: cur.execute('SELECT 1 FROM matchmaking.queue LIMIT 0')
+                with transaction() as cur:
+                    cur.execute('SELECT 1 FROM matchmaking.queue LIMIT 0')
+                    cur.execute('SELECT 1 FROM matches.result_reports LIMIT 0')
+                    cur.execute('SELECT 1 FROM matches.match_acceptances LIMIT 0')
+                    cur.execute('SELECT 1 FROM matches.result_evidence LIMIT 0')
                 status,data=200,{'service':'gzh-lobby','status':'ok','environment':'development'}
             else:
                 pid=actor(self.headers.get('Authorization',''))

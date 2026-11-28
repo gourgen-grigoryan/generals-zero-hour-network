@@ -1,7 +1,7 @@
 # GZH Project Handover
 
 - Checkpoint date: 2026-11-28
-- Last evidenced implementation commit: `c5b9763` on `main` (before this handover update).
+- Last evidenced implementation commit: `a18c824` on `main` (before this handover update).
 - Repository: `https://github.com/gourgen-grigoryan/generals-zero-hour-network`
 - Windows workspace: `C:\Users\gourg\Documents\Generals Zero Hour Network`
 - Development only; production release not authorized.
@@ -24,6 +24,9 @@ DEC-0021: independent hybrid authentication with persistent automatic login. DEC
 
 - Authenticated Lobby: `c5b9763`, migration 004, `gzh-lobby.service`, TCP 18097 local. User-observed functional smoke passed presence, create/join, chat, host transfer, closure and revoked session rejection. Synthetic accounts remain in Development. This is not native game login.
 
+- Matchmaking: `a18c824`, migration 005 deployed. User-observed Normal 1v1 assignment, shared UUID, army metadata, room exclusion, cancellation and Ranked gate passed. FIFO only, 2v2–4v4 not individually verified. Analytics research/Plus document committed in `9d18312`.
+- Match lifecycle: migration 006 candidate provides participant readiness and immutable unverified result claims; deployment and smoke evidence pending. No trusted start/end, verified match results, replay upload, MMR or Ranked activation.
+
 ## Authoritative data and synchronization
 
 PostgreSQL is the source of truth. Preserve account/player UUIDs and map native numeric profile IDs to UUIDs. Do not create duplicate account stores for Game, Website, Statistics, Discord, Plus or Finance. Use versioned additive migrations, constrained service roles, transactionally persisted outbox events and idempotent consumers. Statistics must separate match modes and preserve historical data. Exact telemetry availability, rating/calibration formula, Plus feature/pricing details and Discord integrations remain to be implemented/approved as appropriate.
@@ -36,7 +39,7 @@ See [`GZH-ANL-001`](../08-analytics/GZH-ANL-001.md) for public Dotabuff/TrueSigh
 
 1. COMPLETE: Windows x86 Release Identity Adapter build. Handover and scoped build decision committed in `7e62e7b`; vcpkg baseline and NOMINMAX fixes committed and pushed in `5c036c3`. Do not repeat this build merely to establish the checkpoint.
 2. Establish a supported, authorized source-level integration target with a legitimate buildable baseline and matching ABI. EA `GeneralsMD/Code/GameEngine/GameEngine.dsp` includes the Online translation units; `GeneralsMD/Code/RTS.dsp` links GameEngine static library and other dependencies. There is no independently loadable auth module evidenced by these project files. Prior core and shader build evidence is partial; no compatible complete GameEngine library or game link is evidenced. Do not expand scope to fix missing multimedia/engine libraries. The user ran a recursive `GameEngine*.lib` search in `Documents/GZH-References` and received no matches. This does not prove absence elsewhere, but no compatible baseline is evidenced. Native client integration is BLOCKED within current approved scope. No more generic searches or full engine work. Resume the source-level integration only when an authorized compatible baseline exists, or the Product Owner explicitly changes the build constraint.
-3. While the native build is blocked, the recommended independent server task is an authenticated, PostgreSQL-backed lobby using the existing GZH Identity API. This lobby service is now implemented and functionally tested as HTTP API (`c5b9763`). Next independent server increment: PostgreSQL-backed matchmaking/match identity with separate Normal/Ranked modes and analytics-ready metadata, consistent with the approved charter and GZH-ANL-001. No synthetic match may count as verified real gameplay. This is not native client acceptance. When the supported integration boundary is available, implement explicit first-party GZH authentication and authenticated Peer/Lobby session at the supported integration boundary. A successful HTTP identity response or synthetic GP reply alone does not satisfy native login. No retail binary patch or third-party credential redirection is part of this checkpoint.
+3. While the native build is blocked, the recommended independent server task is an authenticated, PostgreSQL-backed lobby using the existing GZH Identity API. This lobby service is now implemented and functionally tested as HTTP API (`c5b9763`). Matchmaking migration 005 is now deployed and Normal 1v1 tested. Next independent server increment: migration 006 readiness and unverified result intake, followed by trusted game lifecycle evidence, adjudication and replay capture when supported. Keep Ranked locked; preserve GZH-ANL-001. No synthetic match may count as verified real gameplay. This is not native client acceptance. When the supported integration boundary is available, implement explicit first-party GZH authentication and authenticated Peer/Lobby session at the supported integration boundary. A successful HTTP identity response or synthetic GP reply alone does not satisfy native login. No retail binary patch or third-party credential redirection is part of this checkpoint.
 4. Acceptance: native client uses a GZH-owned account, real authenticated Online Lobby opens, then chat and create/join functionality, then actual match. Keep the project focused; no additional unrelated fixture milestones. Alpha 1 is incomplete.
 
 ## Continuity protocol
