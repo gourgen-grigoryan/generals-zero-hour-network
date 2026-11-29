@@ -1,8 +1,8 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.3.0 | Date: 2026-11-29 | TASK 030
+Version: 1.4.0 | Date: 2026-11-29 | TASK 030
 
-Status: Profile A1 selected; static selected-branch review complete with conditions; owner rights attestation recorded. Configuration and compilation HOLD pending DEC-0092 gate acceptance and execution guards. Canonical adoption and runtime execution not authorized.
+Status: Profile A1 isolated build and static artifact feasibility PASS. Runtime, installation, adoption, legal release and production acceptance remain gated.
 
 ## Scope and authority
 
@@ -109,7 +109,7 @@ Under E:\GZH-BuildLab\TASK-030\evidence:
 - Build and artifact directories remain empty at last evidence; no CMake configuration, compiler/linker build, installation, game execution or external Online service use. No new backend/database or production change.
 - Next permitted work: documentation integration, read-only preparation and resolution of remaining pre-configuration prerequisites. Do not open TASK 030.09A until the DEC-0092 gate is satisfied. No source adoption or distribution authorized.
 
-## TASK 030.08F - Static review and pre-configuration preparation (2026-11-29)
+## TASK 030.08F - Historical pre-configuration preparation (2026-11-29; see TASK 030.09 below)
 
 See [GZH-TASK-030.08F-R3-Review](GZH-TASK-030.08F-R3-Review.md) for the preserved review candidate and rights attestation. SHA256: B8E6BE1DF7CF780947C5B89C78C1C4CF5BD93FDA9AB48947C5116CB88D581F34.
 
@@ -120,6 +120,16 @@ See [GZH-TASK-030.08F-R3-Review](GZH-TASK-030.08F-R3-Review.md) for the preserve
 - Proposed internal local-use basis: owner attestation, subject to acceptance under DEC-0092. This is a record of the assertion, not legal clearance or approval to disregard material restrictions. If permission does not cover the exact components or material restrictions remain, stop. DEC-0092 and DEC-0093 remain unchanged.
 - Configuration HOLD: accept the documented review and confirm applicable local-use basis and controlled execution/isolation guards before TASK 030.09A. No engine changes, installation, game execution, external Online access, canonical adoption, distribution or production changes.
 
+## TASK 030.09 - Build and static artifact feasibility (2026-11-29)
+
+See [GZH-TASK-030-BUILD-001](GZH-TASK-030-BUILD-001.md) for consolidated evidence, exact artifact hashes, dependency trees, warnings and acceptance boundaries.
+
+- Profile A1 isolated configuration and incremental Windows x86 Release build passed. R1 install-script validation HOLD resolved in R3; R1 compilation failed on missing afxres.h, official v14.44 MFC recovery passed, R4 exit 0. Static PE and EXE/PDB identity validation passed. Earlier pre-build status statements are historical. Owner attestation was applied for local use; independent rights clearance remains unverified. Host-offline checks are not a sandbox.
+- Final native executable naming candidate requested by Product Owner: generals.exe only if compatible with final native architecture and compatibility requirements. No final name approval; current generalszh.exe remains unchanged.
+- Installer/updater must account for original EA retail CD/DVD base Generals installation prerequisite, edition-specific behavior, distinct registry/installation paths, shared and separate assets/runtime requirements and preservation of both games. Do not infer universal runtime dependency; verify legitimate installation scenarios. Compatible Microsoft Visual C++ x86 runtime detection required for current build. Final supported editions and installation design remain open.
+- x64 migration is a future candidate only, not an approved architecture change. Preserve Profile A1 x86.
+- Runtime, installation, external Online access, adoption and distribution remain prohibited until separately authorized. Next gate is an approved isolated runtime regression plan, not immediate execution.
+
 ## Gates and acceptance
 
 1. Static research: TASK 030.07 evidence collected; verdict CONDITIONAL. Dependency licensing and transitive closure remain open and gate the isolated configure/build.
@@ -128,4 +138,4 @@ See [GZH-TASK-030.08F-R3-Review](GZH-TASK-030.08F-R3-Review.md) for the preserve
 4. Demonstrate deterministic multiplayer synchronization across real clients; distinguish same-build GZH compatibility from retail 1.04 interoperability. No official ratings or production deployment.
 5. Only after baseline acceptance, separately approve a minimal native GUI extension POC (one tab and one real harmless local setting), then decide source adoption and integration architecture. No unrelated engine modernization.
 
-No gate is passed merely by a static source observation. No successful compilation, runtime, multiplayer, legal clearance or release claimed. Any scope expansion requires Product Owner approval and a recorded decision. Preserve earlier evidence and use the canonical handover.
+No gate is passed merely by a static source observation. The isolated compilation and static artifact checks passed as documented above; runtime, multiplayer, legal clearance and release are not established. Any scope expansion requires Product Owner approval and a recorded decision. Preserve earlier evidence and use the canonical handover.
