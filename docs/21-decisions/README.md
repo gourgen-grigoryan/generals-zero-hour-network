@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.5.0
+Version: 1.6.0
 
 ## Purpose
 
@@ -189,6 +189,25 @@ Product Owner approval in conversation, 2026-11-29. Product direction only; not 
 
 See [GZH-MM-001](../06-competitive/GZH-MM-001.md). Preserve existing eligibility requirements; no new numerical parameters approved.
 
+## Unified Native Game and Controlled Engine Feasibility
+
+Product Owner explicitly approved GZH-DEC-0082 through 0090 and a limited feasibility assessment in conversation on 2026-11-29 (Asia/Yerevan). Product approval is not implementation or release acceptance. See [GZH-ENG-001](../00-governance/GZH-ENG-001.md).
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0082 | Unified Native Game Architecture | APPROVED | Game itself is the primary interface for GZH services; feasibility remains conditional |
+| GZH-DEC-0083 | Original Game Title Preservation | APPROVED | Command & Conquer: Generals Zero Hour is the original game identity; no rebranding; public use and distribution subject to rights clearance and accurate modification labeling |
+| GZH-DEC-0084 | Original EA Visual Identity Preservation | APPROVED | Preserve original design and authorized assets; no implied EA endorsement; legal gate applies |
+| GZH-DEC-0085 | Native GUI Extensions | APPROVED | Add project-required tabs and options in the original visual language; no unrelated redesign |
+| GZH-DEC-0086 | No Standalone Launcher GUI | APPROVED | Supersedes the optional standalone launcher GUI direction in the Charter |
+| GZH-DEC-0087 | Integrated Extended Game Options | APPROVED | Feature details require feasibility, fairness and regression validation |
+| GZH-DEC-0088 | Independent Installer and Updater | APPROVED | No separate launcher GUI; installer and updater architecture and release require separate validation |
+| GZH-DEC-0089 | Controlled GameEngine Build Feasibility | APPROVED | Source research, dependency and licensing audit only; no adoption, checkout, configure, compile, full reconstruction or distribution authorization |
+| GZH-DEC-0090 | Mandatory Original Game Regression | APPROVED | Preserve original gameplay, balance, 12 armies, GUI, audio, video, offline/LAN, save/load and replay; prove synchronization before multiplayer acceptance |
+| GZH-DEC-0091 | Primary Modern Development Build Candidate | APPROVED | VS2022, C++20, Windows x86, Release is the primary candidate; VC6 SP6 is a retail compatibility research reference only. Final acceptance requires build and regression validation; no build execution or adoption authorized |
+
+Product Owner separately approved the candidate build strategy (DEC-0091) in conversation on 2026-11-29. The next available ID is assigned here to that approval. CMake and Ninja Multi-Config are candidate tooling from the pinned upstream presets. No decision to abandon retail interoperability or acquire VC6 is implied. DEC-0069 remains research-only. DEC-0072 and 0073 remain in force for implementation; DEC-0089 permits read-only feasibility reassessment, not resumption of the suspended engine build. DEC-0074 remains in force. DEC-0075–0081 and current Ranked eligibility remain unchanged; Normal QuickMatch and any eligibility changes require separate approval. TASK 029 increment 02 is deferred in the proposed engineering sequence, without changing runtime state. No production or third-party adoption approval.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -206,6 +225,8 @@ See [GZH-MM-001](../06-competitive/GZH-MM-001.md). Preserve existing eligibility
 - Version 1.4.0 (2026-11-28): Added approved 0070–0074. Decision 0066 superseded and 0067 deferred for the full-game rebuild; historical approvals and evidence retained. No production or distribution approval.
 
 - Version 1.5.0 (2026-11-29): added 0075–0081; superseded proposed 0016; preserve historical decisions. No runtime or release approval.
+
+- Version 1.6.0 (2026-11-29): records 0082–0091, restricted research scope, approved candidate build strategy and release gates. Prior engineering restrictions remain in force.
 
 ## Next Step
 
