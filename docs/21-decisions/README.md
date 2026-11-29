@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.8.0
+Version: 1.9.0
 
 ## Purpose
 
@@ -229,6 +229,8 @@ Configuration and compilation remain gated on completion of the dependency and l
 
 Product Owner explicitly approved DEC-0093 on 2026-11-29. Profile A1 is selected; Profile A2 (local SDK integration) is deferred. Unresolved DirectX licensing/provenance and transitive build review must be documented and resolved under DEC-0092 before configuration. This selection is not legal clearance, build acceptance or permission to execute, install, adopt or distribute the game.
 
+TASK 030.08F records the Product Owner's local-use rights attestation and selected-branch static review; see [R3 review](../00-governance/GZH-TASK-030.08F-R3-Review.md). Owner confirmation is not independent legal clearance, proof of Microsoft rights or a waiver of DEC-0092. The proposed internal basis and execution guards require acceptance before configuration. No new decision ID or scope expansion.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -252,6 +254,8 @@ Product Owner explicitly approved DEC-0093 on 2026-11-29. Profile A1 is selected
 - Version 1.7.0 (2026-11-29): added approved DEC-0092 and the limited isolated build experiment authorization. No adoption, runtime or release approval.
 
 - Version 1.8.0 (2026-11-29): added approved DEC-0093, retaining DEC-0092 restrictions and unresolved pre-configuration gate.
+
+- Version 1.9.0 (2026-11-29): record TASK 030.08F static review and owner attestation; DEC-0092/0093 unchanged; configuration gate retained.
 
 ## Next Step
 

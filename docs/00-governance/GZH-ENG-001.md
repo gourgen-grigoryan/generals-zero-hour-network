@@ -1,8 +1,8 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.2.0 | Date: 2026-11-29 | TASK 030
+Version: 1.3.0 | Date: 2026-11-29 | TASK 030
 
-Status: Profile A1 selected (DEC-0093); isolated source and dependency acquisition completed; configuration and compilation HOLD pending DEC-0092 review gate. Canonical implementation and runtime execution not authorized.
+Status: Profile A1 selected; static selected-branch review complete with conditions; owner rights attestation recorded. Configuration and compilation HOLD pending DEC-0092 gate acceptance and execution guards. Canonical adoption and runtime execution not authorized.
 
 ## Scope and authority
 
@@ -102,12 +102,23 @@ Under E:\GZH-BuildLab\TASK-030\evidence:
 | dependency-review-r1.zip | CE4CD7AE084CDAD606A3D58EACDD946E9CAAF959D383158C4DF766CC96154D6B |
 | manifest.json inside R1 ZIP | 7B2E11014227D5A76B40BEE974FF930673957E3595CB68291A9321E99341A068 |
 
-### Remaining gate
+### Remaining gate (historical TASK 030.08E assessment; see 030.08F below)
 
 - Exact DirectX component provenance and lawful local-use basis remain unresolved. Product Owner considers licensing not an obstacle and selects A1; this is not independent rights verification or a waiver of DEC-0092. Age of the game is not license clearance.
 - Complete static transitive build and executable build-script review before configuration. Determine deterministic local dependency selection, including system package discovery; do not substitute dependencies. Record residual security concerns from legacy compression and linker settings separately from license identification.
 - Build and artifact directories remain empty at last evidence; no CMake configuration, compiler/linker build, installation, game execution or external Online service use. No new backend/database or production change.
 - Next permitted work: documentation integration, read-only preparation and resolution of remaining pre-configuration prerequisites. Do not open TASK 030.09A until the DEC-0092 gate is satisfied. No source adoption or distribution authorized.
+
+## TASK 030.08F - Static review and pre-configuration preparation (2026-11-29)
+
+See [GZH-TASK-030.08F-R3-Review](GZH-TASK-030.08F-R3-Review.md) for the preserved review candidate and rights attestation. SHA256: B8E6BE1DF7CF780947C5B89C78C1C4CF5BD93FDA9AB48947C5116CB88D581F34.
+
+- R1: operator verified local file-only Git resolution for all six pinned dependencies; this does not establish clone, checkout or full offline CMake operation.
+- R2: operator verified VS2022 x64 host/x86 target, toolset 14.44.35207, SDK 10.0.26100.0, bundled CMake 3.31.6-msvc6 and Ninja 1.12.1. Build and artifact directories empty at last probe.
+- R3: selected-branch static dependency review complete with conditions. Generated graph, effective flags, actual dependency selection and executable build behavior remain unverified. Preserve pinned inputs; no substitutions. Local Git mapping is not comprehensive network isolation. Configuration can execute compiler probes and helper processes.
+- Product Owner stated on 2026-11-29 that EA granted permission and confirmed local DirectX use. Status: OWNER CONFIRMED - INDEPENDENT VERIFICATION NOT PERFORMED. No permission document or component-specific grant supplied. EA permission does not establish Microsoft SDK rights; exact upstream component provenance and scope of authorization remain independently unverified. Prior findings above are retained as historical evidence. No distribution rights established.
+- Proposed internal local-use basis: owner attestation, subject to acceptance under DEC-0092. This is a record of the assertion, not legal clearance or approval to disregard material restrictions. If permission does not cover the exact components or material restrictions remain, stop. DEC-0092 and DEC-0093 remain unchanged.
+- Configuration HOLD: accept the documented review and confirm applicable local-use basis and controlled execution/isolation guards before TASK 030.09A. No engine changes, installation, game execution, external Online access, canonical adoption, distribution or production changes.
 
 ## Gates and acceptance
 
