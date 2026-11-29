@@ -1,8 +1,8 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.4.0 | Date: 2026-11-29 | TASK 030
+Version: 1.5.0 | Date: 2026-11-30 | TASK 030
 
-Status: Profile A1 isolated build and static artifact feasibility PASS. Runtime, installation, adoption, legal release and production acceptance remain gated.
+Status: Profile A1 isolated build/static feasibility and read-only runtime prerequisite inventory PASS. Runtime readiness not established; environment preparation, launch, installation, adoption, legal release and production acceptance remain gated.
 
 ## Scope and authority
 
@@ -129,6 +129,18 @@ See [GZH-TASK-030-BUILD-001](GZH-TASK-030-BUILD-001.md) for consolidated evidenc
 - Installer/updater must account for original EA retail CD/DVD base Generals installation prerequisite, edition-specific behavior, distinct registry/installation paths, shared and separate assets/runtime requirements and preservation of both games. Do not infer universal runtime dependency; verify legitimate installation scenarios. Compatible Microsoft Visual C++ x86 runtime detection required for current build. Final supported editions and installation design remain open.
 - x64 migration is a future candidate only, not an approved architecture change. Preserve Profile A1 x86.
 - Runtime, installation, external Online access, adoption and distribution remain prohibited until separately authorized. Next gate is an approved isolated runtime regression plan, not immediate execution.
+
+## TASK 030.10A - Read-only runtime prerequisite audit (evidence 2026-11-29)
+
+See [GZH-TASK-030-AUDIT-001](GZH-TASK-030-AUDIT-001.md), preserved review candidate v0.1.0, SHA256 F429C87BB0358E2E611F19156A7B3B97D1513623386B5C483FE9FDAB8065B04A. Product Owner separately approved read-only audit and TASK 030.10A-R7 documentation integration in conversation; the report's pending integration authorization language is historical. No environment preparation or launch approved.
+
+- PR #16 merged at 2026-11-29T19:34:47Z; canonical main 7f38bd644062f757f6e8deaafcf61c969a4a7a82. Operator verified both parents, three document blobs and synchronized clean main. TASK 030.09D CLOSED.
+- Both installed games discovered; HKLM 32-bit metadata consistent with Generals 1.08 and Zero Hour 1.04, not proof of pristine retail binaries or assets. Exact base key is SOFTWARE\Electronic Arts\EA Games\Generals; Zero Hour key ends in Command and Conquer Generals Zero Hour. HKCU queried first per value then HKLM on read failure; blank HKCU outputs do not distinguish missing and empty values. Preserve both installations and profiles.
+- Pinned BIGFileSystem::init loads current-directory archives then original Generals archives via registered InstallPath under RTS_ZEROHOUR. This establishes source-level base-game asset loading, not a mandatory Release crash or universal edition dependency. Both loads use overwrite=FALSE; mod loading uses TRUE. Archive insertion logic supports intended precedence; effective lookup, loose-file priority and actual asset resolution remain untested.
+- User data resolves via Windows Documents APIs and Registry UserDataLeafName, with Zero Hour default on failed value read. Separate executable folder alone is insufficient isolation. Registry setters exist; complete startup write-path analysis not established. Dynamic Miles/Bink/D3D8 loading and silent multimedia fallback require real regression checks.
+- Host x86 VC runtime v14.51.36247.00 and sampled DLL inventory present except d3dx8.dll in SysWOW64; absence is not an established blocker. Actual DLL resolution and ABI untested. Host Hyper-V indicators collected; guest graphics/audio and rollback not tested. Existing game provenance remains unverified; do not alter or bypass existing protections.
+- Read-only inventory and selected source review PASS; runtime readiness NOT ESTABLISHED. Prefer evaluating dedicated isolated Windows VM, not a final architecture decision. Physical host option requires separately reviewed isolation/protection plan. No repeated general inventory unless evidence changes.
+- Next: close this documentation-only checkpoint via reviewed commit/push/PR and separate merge approval. Propose TASK 030.10B environment selection/preparation for separate authorization. Before 030.10C, verify isolation, lawful installations, protection manifest, rollback, and remaining environment-specific dependencies. No game execution, installation, Registry changes, renaming, external Online access, source adoption or distribution authorized.
 
 ## Gates and acceptance
 
