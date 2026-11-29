@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.1.0 |
-| Status | Development increment 01 deployed and validated; Git integration pending |
+| Status | Development increment 01 deployed, validated and merged via PR #10 |
 | Baseline | `28b9143465122c7cb5afd3dc12c5330813f70709` |
 | Traceability | GZH-DEC-0023–0024, 0045–0049, 0053–0059, 0071, 0075–0081; GZH-MATCH-001 |
 
