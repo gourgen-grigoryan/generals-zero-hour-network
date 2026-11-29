@@ -1,8 +1,8 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.1.0 | Date: 2026-11-29 | TASK 030
+Version: 1.2.0 | Date: 2026-11-29 | TASK 030
 
-Status: Static feasibility CONDITIONAL; DEC-0092 isolated build experiment approved; configuration and compilation gated on dependency and licensing review. Canonical implementation and runtime execution not authorized.
+Status: Profile A1 selected (DEC-0093); isolated source and dependency acquisition completed; configuration and compilation HOLD pending DEC-0092 review gate. Canonical implementation and runtime execution not authorized.
 
 ## Scope and authority
 
@@ -76,6 +76,38 @@ Before configuration, inspect actual dependency license notices, transitive buil
 The upstream source contains an external Online service default and automatic installation-path discovery. Do not run the game or install build artifacts. Do not access external Online services.
 
 Retain exact source/dependency revisions, toolchain inventory, configuration logs, compiler/linker logs, exit codes, artifact hashes and static PE inspection evidence. No build success or executable compatibility is claimed yet.
+
+## TASK 030.08B-E - Profile A1 checkpoint (2026-11-29)
+
+Product Owner explicitly selected and approved Profile A1 (DEC-0093): preserve the pinned upstream engine and dependencies without substitution or modification. Profile A2 (local SDK adapter) is deferred. DEC-0092 and its pre-configuration review gate remain in force.
+
+### Verified and reported evidence
+
+- PR #13 merged at 2026-11-29T14:49:48Z: 8713067007f053bfd4c4974ccbea888baef87a45; reviewed head c24079be23051fb7527a6f72718894490c24777d. Operator verified both parents, complete remote diff, three merged blobs and clean synchronized main.
+- TASK 030.08B R2: six isolated directories initialized; 860.01 GiB free before initialization. Original reference physical index absent, logical index empty, 4389 staged deletions retained. Four sampled installed game file hashes unchanged.
+- TASK 030.08C: independent shallow clone; detached pinned HEAD 967a361d7b4b89a13df4bcc058edfe444f1a89bb, tree a67e53dc95adb97298de9a5f75560691f600bb0a, 4389 index entries, fsck 4648/4648 objects, clean checkout reported. GeneralsReplays not initialized.
+- TASK 030.08D R1: six pinned dependency bare object stores acquired, fsck passed per operator log, no checkout. 1451 dependency tree entries total. STLport, vcpkg and GeneralsReplays excluded from this acquisition. Archive integrity and all 46 recorded internal evidence hashes independently matched.
+- R2: seven sampled LZHL source headers contain permissive custom terms allowing use, modification and distribution subject to retaining notices and marking altered versions. ZLib 1.1.4 contains Zlib license terms. Preserve all required notices. These observations are not full component-wide legal clearance.
+- R1/R2 preliminary license identification: GameSpy BSD-3-Clause; GameMath mixed permissive notices; STB MIT/public-domain alternatives; ZLib Zlib; LZHL custom permissive. Further component-specific and production review remains required.
+- R3: DirectX 9.0 SDK Update (October 2004) EULA section 1.1 permits licensed development/testing subject to its conditions; sections 2 and 3 constrain redistribution and excluded-license combinations. The EULA alone does not establish rights to the exact upstream DirectX 8 files. Local d3d8.lib matches the upstream blob; local d3dx8.lib differs; Windows SDK 10.0.26100.0 supplies x86 dinput8.lib and dxguid.lib candidates. No substitutions accepted; no ABI equivalence claimed.
+
+### Immutable evidence chain (SHA256)
+
+Under E:\GZH-BuildLab\TASK-030\evidence:
+
+| Evidence | SHA256 |
+|---|---|
+| lab-baseline.json | D34BB86B662488B6D8F16DC901F5E8F60219B9813A0D3FB8E87B4926892D733B |
+| source-materialization.json | 99EB6D85516EBE33EF13B978AC883D6B7F452C5BABF79BD4FFC8469EE21D9FD5 |
+| dependency-review-r1.zip | CE4CD7AE084CDAD606A3D58EACDD946E9CAAF959D383158C4DF766CC96154D6B |
+| manifest.json inside R1 ZIP | 7B2E11014227D5A76B40BEE974FF930673957E3595CB68291A9321E99341A068 |
+
+### Remaining gate
+
+- Exact DirectX component provenance and lawful local-use basis remain unresolved. Product Owner considers licensing not an obstacle and selects A1; this is not independent rights verification or a waiver of DEC-0092. Age of the game is not license clearance.
+- Complete static transitive build and executable build-script review before configuration. Determine deterministic local dependency selection, including system package discovery; do not substitute dependencies. Record residual security concerns from legacy compression and linker settings separately from license identification.
+- Build and artifact directories remain empty at last evidence; no CMake configuration, compiler/linker build, installation, game execution or external Online service use. No new backend/database or production change.
+- Next permitted work: documentation integration, read-only preparation and resolution of remaining pre-configuration prerequisites. Do not open TASK 030.09A until the DEC-0092 gate is satisfied. No source adoption or distribution authorized.
 
 ## Gates and acceptance
 

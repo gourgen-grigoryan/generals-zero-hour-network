@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.7.0
+Version: 1.8.0
 
 ## Purpose
 
@@ -213,6 +213,7 @@ Product Owner separately approved the candidate build strategy (DEC-0091) in con
 | ID | Decision | Status | Qualification |
 |---|---|---|---|
 | GZH-DEC-0092 | Controlled Isolated GameEngine Build Experiment | APPROVED | Profile A; isolated pinned source and dependencies; dependency and licensing review required before configuration and Windows x86 Release compilation |
+| GZH-DEC-0093 | Unmodified Upstream Build Profile | APPROVED | Profile A1; pinned upstream source and dependencies unchanged; no substitution; DEC-0092 gates and restrictions retained |
 
 Product Owner explicitly approved DEC-0092 on 2026-11-29.
 
@@ -225,6 +226,8 @@ Authorized scope includes isolated source materialization, pinned dependency acq
 Prohibited: modification of the installed game, installation, execution of the resulting game executable, external Online service access, canonical source adoption, backend/database changes, distribution and production deployment.
 
 Configuration and compilation remain gated on completion of the dependency and licensing review. Product Owner approval is not evidence of build success or runtime compatibility.
+
+Product Owner explicitly approved DEC-0093 on 2026-11-29. Profile A1 is selected; Profile A2 (local SDK integration) is deferred. Unresolved DirectX licensing/provenance and transitive build review must be documented and resolved under DEC-0092 before configuration. This selection is not legal clearance, build acceptance or permission to execute, install, adopt or distribute the game.
 
 ## Status History
 
@@ -247,6 +250,8 @@ Configuration and compilation remain gated on completion of the dependency and l
 - Version 1.6.0 (2026-11-29): records 0082–0091, restricted research scope, approved candidate build strategy and release gates. Prior engineering restrictions remain in force.
 
 - Version 1.7.0 (2026-11-29): added approved DEC-0092 and the limited isolated build experiment authorization. No adoption, runtime or release approval.
+
+- Version 1.8.0 (2026-11-29): added approved DEC-0093, retaining DEC-0092 restrictions and unresolved pre-configuration gate.
 
 ## Next Step
 
