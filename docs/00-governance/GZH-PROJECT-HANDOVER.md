@@ -163,3 +163,34 @@ At every substantive change, completed checkpoint or blocker, refresh this canon
 - Next engineering gate: complete the lifecycle contract,
   establish supported native gameplay provenance and replay
   capture boundaries before authoritative result processing.
+
+## TASK 029 increment 01 - final merge evidence
+
+- Product Owner decision: APPROVED.
+- Pull Request: #10.
+- Approval record:
+  https://github.com/gourgen-grigoryan/generals-zero-hour-network/pull/10#issuecomment-7247840906
+- Reviewed implementation commit:
+  29d7ee58b164251bdf79317656e99140e6a796a1
+- Verified implementation merge commit:
+  60ffff397d56da826f0b1621381503be6aa549cc
+- Merged UTC: 2026-11-29T00:03:18Z.
+- Merge strategy: merge commit; both parents verified.
+- Operator verified matching local and remote main revisions
+  and a clean working tree after synchronization.
+- Previous Git integration pending status is historical.
+- Development runtime acceptance passed.
+- Database migration baseline: 009.
+- PostgreSQL, Identity and Lobby were active at the last
+  runtime validation. No new service probe in this checkpoint.
+- Recovery backup directory:
+  /home/gzhdev/gzh-backup-008.9HXzvk6r
+- Full backup restore verification remains open.
+- No native gameplay, trusted results or official ratings.
+- Ranked remains locked.
+- No database or runtime changes in this documentation closure.
+- Next engineering gate: TASK 029 increment 02 requirements
+  and architecture review for complete match lifecycle,
+  gameplay configuration and evidence provenance.
+- Documentation closure requires its own review and Git
+  integration before final checkpoint closure.
