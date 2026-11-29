@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.6.0
+Version: 1.7.0
 
 ## Purpose
 
@@ -208,6 +208,24 @@ Product Owner explicitly approved GZH-DEC-0082 through 0090 and a limited feasib
 
 Product Owner separately approved the candidate build strategy (DEC-0091) in conversation on 2026-11-29. The next available ID is assigned here to that approval. CMake and Ninja Multi-Config are candidate tooling from the pinned upstream presets. No decision to abandon retail interoperability or acquire VC6 is implied. DEC-0069 remains research-only. DEC-0072 and 0073 remain in force for implementation; DEC-0089 permits read-only feasibility reassessment, not resumption of the suspended engine build. DEC-0074 remains in force. DEC-0075–0081 and current Ranked eligibility remain unchanged; Normal QuickMatch and any eligibility changes require separate approval. TASK 029 increment 02 is deferred in the proposed engineering sequence, without changing runtime state. No production or third-party adoption approval.
 
+## Controlled Isolated GameEngine Build Experiment
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0092 | Controlled Isolated GameEngine Build Experiment | APPROVED | Profile A; isolated pinned source and dependencies; dependency and licensing review required before configuration and Windows x86 Release compilation |
+
+Product Owner explicitly approved DEC-0092 on 2026-11-29.
+
+Authorized workspace: `E:\GZH-BuildLab\TASK-030`.
+
+This decision establishes a narrow exception to the read-only restrictions of DEC-0089 and DEC-0091 solely for the isolated experiment. It does not authorize canonical third-party source adoption or general engine reconstruction.
+
+Authorized scope includes isolated source materialization, pinned dependency acquisition, source and licensing review, controlled configuration, unmodified source compilation and static build artifact inspection.
+
+Prohibited: modification of the installed game, installation, execution of the resulting game executable, external Online service access, canonical source adoption, backend/database changes, distribution and production deployment.
+
+Configuration and compilation remain gated on completion of the dependency and licensing review. Product Owner approval is not evidence of build success or runtime compatibility.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -227,6 +245,8 @@ Product Owner separately approved the candidate build strategy (DEC-0091) in con
 - Version 1.5.0 (2026-11-29): added 0075–0081; superseded proposed 0016; preserve historical decisions. No runtime or release approval.
 
 - Version 1.6.0 (2026-11-29): records 0082–0091, restricted research scope, approved candidate build strategy and release gates. Prior engineering restrictions remain in force.
+
+- Version 1.7.0 (2026-11-29): added approved DEC-0092 and the limited isolated build experiment authorization. No adoption, runtime or release approval.
 
 ## Next Step
 

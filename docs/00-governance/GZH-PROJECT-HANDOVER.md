@@ -1,7 +1,7 @@
 # GZH Project Handover
 
 - Checkpoint date: 2026-11-29
-- Last evidenced implementation commit: `5566313` (Migration 007 foundation); this update is documentation-only.
+- Last evidenced implementation integration: `60ffff397d56da826f0b1621381503be6aa549cc` (TASK 029 Increment 01, PR #10, Migration 009); this update is documentation-only.
 - Repository: `https://github.com/gourgen-grigoryan/generals-zero-hour-network`
 - Windows workspace: `C:\Users\gourg\Documents\Generals Zero Hour Network`
 - Development only; production release not authorized.
@@ -9,7 +9,7 @@
 
 ## Approved direction and scope
 
-Current scope clarification: see the TASK 030 checkpoint below for DEC-0082–0091. Earlier records are retained as historical evidence. Full engine reconstruction and third-party adoption remain suspended; only read-only feasibility research is authorized.
+Current scope clarification: DEC-0082–0092 apply. DEC-0092 authorizes a gated isolated build experiment only. Full engine reconstruction and canonical third-party adoption remain suspended. Earlier records are retained as historical evidence.
 
 Preserve native Zero Hour 1.04 gameplay, original Online UI and EA/GameSpy behavioral contracts where feasible. Independent first-party service; existing game client first. No copying third-party server implementations. One global multiplayer environment; direct P2P and relay fallback; 1v1–4v4, 12 armies plus Random, Normal Custom Match and Ranked QuickMatch, official MMR (Ranked only), private independent Normal skill rating, military ranks, calibration, competitive integrity, anti-cheat, mismatch handling. Preserve offline modes, audio and graphics. Unified website, account, profiles, social, professional Dotabuff-style statistics, replays and analytics. Official Discord community is optional for gameplay; bot and account-linking particulars remain proposals. Plus only after legal/payment review; no pay-to-win, free core Online, donation-supported, EUR 350 initial monthly production budget; no new paid infrastructure without authorization.
 
@@ -209,3 +209,18 @@ At every substantive change, completed checkpoint or blocker, refresh this canon
 - Development DB migration 009; Identity, Lobby and PostgreSQL active at last TASK 029 runtime acceptance; no new probe, no database/service changes. Full restore test remains open; no native gameplay or official rating acceptance.
 - Documentation review branch: docs/task-030-native-game-feasibility; commit, push and PR review pending at preparation. Changed paths: Charter, Decision Register, this handover and GZH-ENG-001 only. Do not mark this checkpoint closed until reviewed, merged and verified.
 - Next exact step: review documentation diff, commit, push, verify and open PR through GitHub CLI; record Product Owner merge approval, merge with matched head, verify main. Then continue focused read-only dependency closure and toolchain/DLL inventory. Any isolated configure/build or third-party adoption requires a separate decision. No production or paid infrastructure authorization.
+
+## TASK 030.08 - isolated build authorization checkpoint (2026-11-29)
+
+- Canonical baseline: 36e4f7a6a9f7efdf48ee8ab1d579c8f62a318b67.
+- PR #12 merged 2026-11-29T14:09:12Z; reviewed head d7a5c3f0868cddff60db0d921b77b6bd086ac2ba; approval https://github.com/gourgen-grigoryan/generals-zero-hour-network/pull/12#issuecomment-7257080285.
+- Operator verified merge parents, four document blobs, matching local/remote main and clean working tree. TASK 030.06 CLOSED.
+- TASK 030.07A-D: static inventory and provenance inspection completed. VS2022 x86 tools found; Miles/Bink 103/103 required exports matched; nine dependency commit references verified. See GZH-ENG-001 v1.1.0.
+- Dependency license metadata remains incomplete for six audited repositories. Full dependency closure, actual compilation, ABI/runtime and synchronization are unverified.
+- Product Owner approved GZH-DEC-0092 in conversation on 2026-11-29. Authorized isolated workspace: E:\GZH-BuildLab\TASK-030.
+- No installation, game execution, external Online service access, canonical source adoption or public distribution authorized.
+- Reference HEAD remains 967a361d7b4b89a13df4bcc058edfe444f1a89bb. Preserve the existing shallow reference and staged deletions.
+- Development database remains at last verified Migration 009. No service/database changes or new runtime health probe in TASK 030.
+- TASK 029 Increment 02 remains unimplemented; Ranked policy and lock unchanged.
+- Documentation branch: docs/task-030-isolated-build-authorization. Commit, push, PR review and merge pending.
+- Next exact step: review staged documentation, commit, push, verify, open PR and obtain merge approval. After verified integration, prepare the isolated Build Lab and pinned dependency/license review. Do not configure or compile before the review gate is satisfied.
