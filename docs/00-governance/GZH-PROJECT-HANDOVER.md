@@ -96,3 +96,70 @@ At every substantive change, completed checkpoint or blocker, refresh this canon
   Product Owner merge approval and remote synchronization.
 - Next engineering gate: general server-side match lifecycle and
   authenticated evidence ingestion across both match origins.
+
+## TASK 029 increment 01 - candidate registration and claim intake
+
+- TASK 028 completed: PR #9 merged at 2026-11-28T22:24:05Z with Product Owner approval comment 7246708849. Operator verified clean local and remote main at `28b9143465122c7cb5afd3dc12c5330813f70709`; implementation commit `6fa59825aa9de66ba5c513fadd66ed5ab5f8ebba`. Earlier pre-merge handover status is historical.
+- Migration 008 deployed and verified on GZH-DEV-01, PostgreSQL 16.15; PostgreSQL/Identity/Lobby active at last deployment. Backup hash verified, full restore test not performed. No new server probe in this stage.
+- Candidate branch `feat/unified-match-lifecycle-009`: additive 009, unified_lifecycle.py, service.py integration, verify/test/isolated runner, GZH-MATCH-002 and this handover, plus status correction in GZH-MATCH-001. No deployment or service restart; no changes to applied 001-008.
+- Scope: Custom Normal registration, human membership snapshot (not actual game slots), provisional registration lease, readiness, opaque authenticated claim intake; new shared tables, no Ranked registration. No native launch, trusted gameplay, replay upload, official rating or verified outcome. Existing historical FIFO preserved. Product format and native source blockers remain.
+- Next exact step: inspect staged diff, verify transfer digests, run isolated PostgreSQL migration and real dispatch tests; then obtain separate development deployment approval and validate live HTTP Identity integration and legacy regressions. No commit/push until evidence reviewed. Full backup restore test remains open.
+
+## TASK 029 increment 01 - deployment evidence
+
+- Canonical baseline: 28b9143465122c7cb5afd3dc12c5330813f70709.
+- Branch: feat/unified-match-lifecycle-009.
+- Nine candidate files staged and reviewed. Git integration pending.
+- Isolated PostgreSQL migration and service-dispatch tests passed.
+- Migration idempotency and incorrect checksum rejection verified.
+- Scratch database cleanup verified; live database remained at 008
+  before authorized development deployment.
+- Pre-deployment activity: zero active queue entries, reservations,
+  running matches and open rooms.
+- Database, Lobby source and systemd configuration backed up.
+  Backup checksums passed 5/5. Full restore test remains open.
+- Migration 009 deployed on GZH-DEV-01, PostgreSQL 16.15.
+- Applied UTC: 2026-11-28 23:38:03.576040.
+- Migration SHA-256:
+  2bc8d8564d3ea0bda5b41ee655f39230fd67e0bf3832328545b7603b52d593cc
+- Migrations 001-009 verified. Previous migrations unchanged.
+- Lobby Service upgraded and restarted. PostgreSQL and Identity
+  were not restarted by the deployment procedure.
+- Initial Lobby health connection failed during startup;
+  subsequent health check succeeded. No rollback required.
+- Deployed source integrity verified. Legacy matchmaking.py
+  and lifecycle.py remain unchanged.
+- Deployment exit code: 0.
+- Authenticated HTTP integration exit code: 0.
+- Real Identity account registration, bearer authentication,
+  missing/revoked session rejection, host authorization,
+  participant authorization, readiness, registration and
+  observation idempotency, conflicting request rejection,
+  active registration exclusion and cancellation verified.
+- Legacy room creation, join, host transfer, closure and
+  matchmaking state verified. Ranked remains locked.
+- Test match UUID: 53a9460a-7864-4961-9f01-2322d45da9dc.
+- Database post-validation exit code: 0.
+- Test match: custom_lobby / normal / cancelled / pending.
+- Two participants, two readiness records, one unverified
+  start_claim observation and one associated payload.
+- No trusted start/end, participant result, actual army,
+  replay artifact or official rating was recorded.
+- Test match reservations released and room closed.
+- Test sessions revoked. Three synthetic development accounts
+  and cancelled registration evidence remain as test history.
+- PostgreSQL, Identity and Lobby services active.
+- HTTP tests exercised sequential requests; parallel load,
+  production security and complete legacy regressions remain open.
+- HTTP smoke and post-validation evidence are operator-observed;
+  the inline scripts are not yet versioned in the repository.
+- No native gameplay acceptance, actual game launch,
+  complete roster/ruleset, Ranked activation, replay upload,
+  trusted adjudication or Glicko-2 calculation.
+- Native integration blocker and full restore-test gap remain.
+- Next exact step: review final documentation and staged diff,
+  commit, push, create PR using GitHub CLI, obtain Product Owner
+  merge approval, merge and verify local/remote main.
+- Next engineering gate: complete the lifecycle contract,
+  establish supported native gameplay provenance and replay
+  capture boundaries before authoritative result processing.

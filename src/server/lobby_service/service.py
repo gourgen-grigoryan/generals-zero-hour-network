@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import psycopg2
 import matchmaking
 import lifecycle
+import unified_lifecycle
 
 TOKEN = re.compile(r'[A-Za-z0-9_-]{43}')
 IDENTITY_URL = 'http://127.0.0.1:18096/v1/me'
@@ -93,6 +94,12 @@ def dispatch(method,path,pid,data):
     with transaction() as cur:
         maintain(cur,pid)
         matchmaking.maintain(cur)
+        unified_lifecycle.maintain(cur)
+        if path in unified_lifecycle.PATHS:
+            return unified_lifecycle.dispatch(cur,method,path,pid,data,ApiError)
+        if method=='POST' and path in ('/v1/rooms','/v1/rooms/join','/v1/matchmaking/join'):
+            if unified_lifecycle.busy(cur,pid):
+                raise ApiError(409,'active_match_registration')
         if path.startswith('/v1/matches/'):
             return lifecycle.dispatch(cur,method,path,pid,data,ApiError)
         if path.startswith('/v1/matchmaking/'):
@@ -173,6 +180,8 @@ class Handler(BaseHTTPRequestHandler):
                     cur.execute('SELECT 1 FROM matches.result_reports LIMIT 0')
                     cur.execute('SELECT 1 FROM matches.match_acceptances LIMIT 0')
                     cur.execute('SELECT 1 FROM matches.result_evidence LIMIT 0')
+                    cur.execute('SELECT 1 FROM match_lifecycle.registrations LIMIT 0')
+                    cur.execute('SELECT 1 FROM match_evidence.observations LIMIT 0')
                 status,data=200,{'service':'gzh-lobby','status':'ok','environment':'development'}
             else:
                 pid=actor(self.headers.get('Authorization',''))
