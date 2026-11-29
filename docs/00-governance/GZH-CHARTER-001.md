@@ -5,15 +5,15 @@
 | Field | Value |
 |---|---|
 | Document ID | GZH-CHARTER-001 |
-| Version | 1.2.0 |
+| Version | 1.3.0 |
 | Approved review | 0.2.0 |
-| Date | 2026-11-26 |
-| Status | APPROVED scope change — Git integration pending |
+| Date | 2026-11-29 |
+| Status | APPROVED product direction — Git integration pending |
 | Classification | Internal |
 | Checkpoint | GZH-P00-004 |
 | Accountable authority | Product Owner |
 | Repository | gourgen-grigoryan/generals-zero-hour-network |
-| Integration branch | docs/project-charter |
+| Integration branch | docs/task-030-native-game-feasibility |
 | Companion document | GZH-DEC-RECON-001 — Decision Reconciliation |
 
 This document consolidates the product direction discussed to date. Approval of an objective or requirement is not evidence that its implementation is feasible, complete, legally authorized or tested. Detailed requirements, decisions, risk records, architecture and acceptance evidence shall be maintained separately and linked to this charter. Numerical targets are planning candidates unless explicitly identified as approved budgets or eligibility rules.
@@ -49,7 +49,7 @@ Generals Zero Hour Network (ZH Network) is an independent community-oriented mul
 
 ## 4. Product identity and guiding principles
 
-Project name: Generals Zero Hour Network. Short name: ZH Network. Native online welcome title: **GENERALS ZERO HOUR ONLINE**. The project must not imply EA affiliation or endorsement. Branding and distribution are subject to legal review.
+Original game title: Command & Conquer: Generals Zero Hour. Project and independent service name: Generals Zero Hour Network. No game rebranding. Preservation of the original identity does not grant trademark rights or authorize distribution of a modified program under EA marks; modified origin must be accurately disclosed and public presentation requires legal clearance. Short name: ZH Network. Native online welcome title: **GENERALS ZERO HOUR ONLINE**. The project must not imply EA affiliation or endorsement. Branding and distribution are subject to legal review.
 
 Quality, player experience, fairness, security, privacy, performance, original identity, maintainability, evidence-based feasibility, documentation, change traceability and financial sustainability guide every decision. The Product Owner retains final decision authority. English is the working language for code and repository documentation; Armenian is used for project discussions. Initial UI language is proposed as English; localization scope remains open.
 
@@ -81,7 +81,7 @@ Out of scope: a new game engine from scratch; full game engine rebuild under the
 
 ## 7. Native client and original game preservation
 
-The normal user entry point is the game itself, through Multiplayer → Online. Audit existing EA and candidate upstream code, GUI definitions, assets, dependencies and licensing; pin relevant upstream revisions. Use a lawful, verified existing Zero Hour installation (target 1.04) as the runtime baseline and an isolated test installation before modifying client behavior. A full game engine rebuild is not a prerequisite; any necessary client-side integration is limited to approved requirements and validated feasibility. EA Original remains the primary source research reference. See [GZH-DEC-CLI-001](../21-decisions/GZH-DEC-CLI-001.md) and GZH-DEC-0070–0074. Do not modify the player's active third-party installation during experiments.
+The normal user entry point is the game itself, through Multiplayer → Online. Audit existing EA and candidate upstream code, GUI definitions, assets, dependencies and licensing; pin relevant upstream revisions. Use a lawful, verified existing Zero Hour installation (target 1.04) as the runtime baseline and an isolated test installation before modifying client behavior. The target is a unified native game experience with original visual identity and gameplay, including project-required tabs and extended options. DEC-0091 selects Visual Studio 2022, C++20, Windows x86, Release as the primary candidate build profile and VC6 SP6 as a retail compatibility research reference; final acceptance requires build and regression validation. Under DEC-0089, read-only engine feasibility research is authorized; a full game engine rebuild and third-party adoption remain suspended pending separate approval. Any implementation must follow approved requirements and validated feasibility. EA Original remains the primary source research reference. See [GZH-DEC-CLI-001](../21-decisions/GZH-DEC-CLI-001.md) and GZH-DEC-0070–0074. Do not modify the player's active third-party installation during experiments.
 
 Review Main Menu, Multiplayer, Online login and welcome, QuickMatch and setup, Custom Match and Create Game, lobbies, My Persona, Communicator, Options, loading, in-game UI, disconnect/mismatch handling, results and Battle Honors. Changes must be justified by an approved requirement; review does not imply redesign of every screen.
 
@@ -121,7 +121,7 @@ OAuth/OIDC, Authorization Code with PKCE, TLS, protected Windows token storage, 
 
 Proposed journey: official website → installer → detect/select legitimate existing Zero Hour installation → validate and configure authorized components → launch game → native Online authentication → first match → validated stats → Ranked eligibility and calibration. Offer official acquisition guidance for players without a licensed copy; never imply that the project supplies unauthorized game data.
 
-Assess Steam and EA installations; automatic detection and manual fallback; signed packages, integrity verification, backup, repair, safe uninstall and rollback. Preserve original installation and offline functionality. An optional launcher may assist with updates and repair but must not become a required extra step in normal play. Updates must not interrupt ongoing multiplayer matches. Assess resume, atomic update and compatibility checks. Diagnostic messages must be actionable; collection of crash or network diagnostics must be privacy-conscious and appropriately consented. Installer, update and recovery behavior require practical tests.
+Assess Steam and EA installations; automatic detection and manual fallback; signed packages, integrity verification, backup, repair, safe uninstall and rollback. Preserve original installation and offline functionality. No standalone launcher GUI is part of the target product. Independent installer and updater components handle installation and maintenance; in-game options and status provide the normal user interface, subject to technical and legal validation. Updates must not interrupt ongoing multiplayer matches. Assess resume, atomic update and compatibility checks. Diagnostic messages must be actionable; collection of crash or network diagnostics must be privacy-conscious and appropriately consented. Installer, update and recovery behavior require practical tests.
 
 ## 13. Network optimization
 
@@ -243,3 +243,4 @@ The Product Owner explicitly approved GZH-CHARTER-001 v0.2.0, GZH-DEC-RECON-001 
 | 1.0.0 | 2026-11-26 | Approved v0.2.0 content promoted; approval and integration status recorded | Product Owner approved; Git integration pending |
 | 1.1.0 | 2026-11-28 | Existing-client-first scope and full-game build suspension; product requirements retained | Product Owner approved scope; Git integration pending |
 | 1.2.0 | 2026-11-29 | GZH-DEC-0075–0081; Dual-Track, Glicko-2 and native statistics requirements | Product Owner approved direction; implementation pending |
+| 1.3.0 | 2026-11-29 | GZH-DEC-0082–0091; unified native experience, original title and visual identity, no standalone launcher GUI, controlled feasibility, candidate build strategy and legal gates | Product Owner approved direction; Git integration pending |
