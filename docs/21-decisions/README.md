@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.9.0
+Version: 1.10.0
 
 ## Purpose
 
@@ -231,6 +231,14 @@ Product Owner explicitly approved DEC-0093 on 2026-11-29. Profile A1 is selected
 
 TASK 030.08F records the Product Owner's local-use rights attestation and selected-branch static review; see [R3 review](../00-governance/GZH-TASK-030.08F-R3-Review.md). Owner confirmation is not independent legal clearance, proof of Microsoft rights or a waiver of DEC-0092. The proposed internal basis and execution guards require acceptance before configuration. No new decision ID or scope expansion.
 
+## Independent EA GameEngine Foundation
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0094 | Independent EA GameEngine Foundation | APPROVED | EA official GPL source; independently authored build system and technical improvements; exclude The Super Hackers code and modifications from the new foundation; preserve applicable license notices |
+
+Product Owner explicitly approved DEC-0094 on 2026-11-30, including creation of `E:/GZH-BuildLab/TASK-031` and acquisition of the official EA source. The former Profile A1 experiment (DEC-0092/0093) is retained as historical POC evidence, not the future foundation; its historical approvals and attribution are preserved. DEC-0094 supersedes that source selection for future development, not the native gameplay, regression, security and licensing requirements. VS2022/C++20/x86 remains the initial candidate, subject to feasibility. No third-party copying, blanket dependency approval, protection bypass, public distribution or production authorization. See GZH-ENG-001 and Project Handover for evidence and next steps.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -256,6 +264,8 @@ TASK 030.08F records the Product Owner's local-use rights attestation and select
 - Version 1.8.0 (2026-11-29): added approved DEC-0093, retaining DEC-0092 restrictions and unresolved pre-configuration gate.
 
 - Version 1.9.0 (2026-11-29): record TASK 030.08F static review and owner attestation; DEC-0092/0093 unchanged; configuration gate retained.
+
+- Version 1.10.0 (2026-11-30): DEC-0094 approved; independent EA foundation, prior POC preserved. No release acceptance.
 
 ## Next Step
 
