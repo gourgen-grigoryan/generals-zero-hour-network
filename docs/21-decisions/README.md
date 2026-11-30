@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.10.0
+Version: 1.11.0
 
 ## Purpose
 
@@ -239,6 +239,58 @@ TASK 030.08F records the Product Owner's local-use rights attestation and select
 
 Product Owner explicitly approved DEC-0094 on 2026-11-30, including creation of `E:/GZH-BuildLab/TASK-031` and acquisition of the official EA source. The former Profile A1 experiment (DEC-0092/0093) is retained as historical POC evidence, not the future foundation; its historical approvals and attribution are preserved. DEC-0094 supersedes that source selection for future development, not the native gameplay, regression, security and licensing requirements. VS2022/C++20/x86 remains the initial candidate, subject to feasibility. No third-party copying, blanket dependency approval, protection bypass, public distribution or production authorization. See GZH-ENG-001 and Project Handover for evidence and next steps.
 
+
+## Controlled Miles Runtime Dependency Exception
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0095 | Controlled Miles Runtime Dependency Exception | APPROVED | Selectively adopt only the Miles runtime loader and indispensable audio compatibility changes; preserve the independent EA foundation and original visual identity |
+
+Product Owner approval: 2026-12-01 (Asia/Yerevan).
+
+DEC-0095 establishes a narrowly scoped exception to
+DEC-0069 and DEC-0094 exclusively for Miles runtime
+dependency resolution under TASK 031.
+
+Authorized reference:
+
+- https://github.com/TheSuperHackers/GeneralsGameCode/pull/3272
+- MilesLoader.cpp, MilesLoader.h and mss/mss.h.
+- Indispensable Miles-specific integration changes only,
+  subject to exact dependency and source review.
+- Original Miles Sound System 6.5c runtime from a lawful
+  local game installation, subject to licensing validation.
+
+The independent official EA source remains the primary
+GameEngine foundation. The GZH build system, networking,
+native Online, identity, backend, matchmaking and
+competitive systems remain independently developed.
+
+Prohibited under this exception:
+
+- Wholesale upstream engine adoption or cherry-pick.
+- Upstream CMake build system adoption.
+- TheSuperHackers intro, logos or loading-screen assets.
+- Unrelated gameplay, rendering or GUI modifications.
+- Bink loader adoption without separate approval.
+- Silent audio fallback as successful runtime acceptance.
+- Unauthorized SDK or proprietary binary redistribution.
+
+Preserve original EA intro, title, visual identity,
+music, sound effects and all DEC-0090 regression
+requirements, subject to applicable rights.
+
+Preserve copyright, license and attribution notices.
+Record exact upstream revision, file hashes, adopted
+changes and local adaptations.
+
+Dependency closure, license review, ABI validation,
+safe DLL resolution and build verification are mandatory
+before accepting the integration.
+
+Approval is not implementation acceptance, legal
+clearance, runtime acceptance or production authorization.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -266,6 +318,8 @@ Product Owner explicitly approved DEC-0094 on 2026-11-30, including creation of 
 - Version 1.9.0 (2026-11-29): record TASK 030.08F static review and owner attestation; DEC-0092/0093 unchanged; configuration gate retained.
 
 - Version 1.10.0 (2026-11-30): DEC-0094 approved; independent EA foundation, prior POC preserved. No release acceptance.
+
+- Version 1.11.0 (2026-12-01): DEC-0095 approved; narrowly scoped Miles runtime exception. DEC-0094 otherwise retained. Implementation and release acceptance pending.
 
 ## Next Step
 

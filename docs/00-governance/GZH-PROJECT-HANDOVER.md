@@ -320,3 +320,68 @@ Authority: DEC-0094; PR #18 merged.
   and licensing obligations.
 - Earlier TASK 031.04 current/pending statements are
   historical and superseded by this checkpoint.
+
+## TASK 031.05F - R5.3A Miles Exception Checkpoint
+
+Date: 2026-12-01.
+
+Current canonical baseline before documentation commit:
+
+- b00d47b891c1aaeb5d4762dd3149f41ed57ed505
+
+Current engine workspace:
+
+- E:/GZH-BuildLab/TASK-031/source
+- Branch: gzh/task-031-wwdebug-compatibility
+- HEAD: ec3af9b0d8d288a9672cac59f62dbb504cf8995a
+- 39 modified source/header files, uncommitted.
+- R4I3 cumulative compilation: 108/109.
+- WW3D2 blocked by missing Mss.H.
+- Westwood clean-build acceptance remains 5/9.
+- CP002 not accepted.
+
+Completed evidence stages:
+
+- R5 Miles dependency audit.
+- R5.1 original runtime discovery.
+- R5.2 PE and export inventory.
+- R5.2A local game binary import audit.
+- R5.3 Product Owner architecture approval.
+
+DEC-0095 approved on 2026-12-01:
+
+Selectively integrate the Miles runtime loader from
+TheSuperHackers PR 3272 and indispensable audio
+compatibility changes only.
+
+DEC-0094 independent EA foundation remains authoritative
+outside this narrow exception.
+
+No TheSuperHackers intro, branding, loading screens,
+Bink loader or upstream build system adoption.
+
+No third-party implementation has yet been integrated
+into TASK 031 under this exception.
+
+No new engine build, runtime test, service, database,
+infrastructure or VM changes.
+
+Migration 009 remains the last evidenced DB baseline.
+Increment 02 deferred; Ranked remains locked.
+No new live service health verification.
+
+Documentation branch:
+
+- docs/task-031-miles-runtime-exception
+- Decision register
+- GZH-ENG-001.md
+- GZH-PROJECT-HANDOVER.md
+
+Documentation commit, push, PR review, separate merge
+approval and remote verification remain pending.
+
+Next exact step after documentation integration:
+
+R5.3B selective Miles dependency and license audit.
+Produce a pinned inclusion/exclusion manifest before
+any source extraction. Preserve CP001 and R4I3 evidence.
