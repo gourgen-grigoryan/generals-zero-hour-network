@@ -1,6 +1,6 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.6.0 | Date: 2026-11-30 | TASK 030–031
+Version: 1.7.0 | Date: 2026-12-01 | TASK 030–031
 
 Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 independent EA source acquired; dependency review current under DEC-0094.
 
@@ -165,3 +165,96 @@ No gate is passed merely by a static source observation. The isolated compilatio
 - DB last verified Migration 009; GZH-DEV-01 OFF at last host isolation check, services last active at TASK029 acceptance; no new health probe or DB/service changes. Inc02 deferred, Ranked locked; full restore open.
 
 Earlier gates and status statements above describe historical TASK 030 stages; current TASK 031 scope is the transition section.
+
+## TASK 031.05A-E - Independent Westwood Foundation CP001
+
+Checkpoint date: 2026-12-01
+
+Authority: GZH-DEC-0094.
+Scope: independent official EA source modernization.
+Development build acceptance only.
+
+### Source and build baseline
+
+- Official EA base: 0a05454d8574207440a5fb15241b98ad0b435590
+- Local branch: gzh/task-031-wwdebug-compatibility
+- Local HEAD: ec3af9b0d8d288a9672cac59f62dbb504cf8995a
+- Working tree: clean per captured operator status.
+- Build Lab: E:/GZH-BuildLab/TASK-031
+- Toolchain: MSVC 19.44.35228.0, CMake, Ninja.
+- Configuration: Windows x86 Release, C++20, /MD.
+- Five independent compatibility commits.
+- 19 modified source/header files, 108 insertions, 101 deletions.
+- No community implementation or build system adopted in this increment.
+- Local source commits have not been pushed to EA upstream.
+
+### Clean build evidence
+
+| Library | Sources | Errors | Warnings | Local commit |
+|---|---:|---:|---:|---|
+| WWDebug | 3 | 0 | 3 | 69442be8587ada56a800bc3f09bf8a2129c927ae |
+| WWLib | 80 | 0 | 170 | 9c8202f338a6be9fcefcc05c988f542574e4e0c5 |
+| WWMath | 35 | 0 | 1 | 15d13c18a0016806052ffcd5e4fb019b1639c109 |
+| WWUtil | 2 | 0 | 5 | 02840f7908fc4076df5dbbcce5cba39e171e86a2 |
+| WWSaveLoad | 12 | 0 | 10 | ec3af9b0d8d288a9672cac59f62dbb504cf8995a |
+
+Total: 5/9 libraries, 132/287 inventoried source entries.
+The denominator represents the initial Westwood inventory,
+not the entire engine or an accepted Release build graph.
+
+### Artifact manifest
+
+| Artifact | Bytes | Operator SHA256 |
+|---|---:|---|
+| WWDebug.lib | 176462 | C9036D5AFF97BEC37E82E39B95C8449644B21EA66906843F4FCBD2B28876EE6F |
+| WWLib.lib | 1306226 | B16497DCFD49CF0274C8401BF21D34220C0D2355711A5986F5C06866CF1251EF |
+| WWMath.lib | 1139542 | B47BFD7FA2509B10C4CFBC9480665B551A3B8478B108F2CF1AF7C1887855DDBA |
+| WWUtil.lib | 21092 | 182C787F718B60DBAF1F08E1281DD6283E9D3C76D7256434702F93316160A64C |
+| WWSaveLoad.lib | 594830 | E296B30BC40B3E094A05B240C4421E59AED519E06B25521B38FF6001E5BD2944 |
+
+### Recovery checkpoint
+
+- Archive: checkpoints/GZH-TASK031-CP001.zip
+- Size: 61799 bytes.
+- SHA256: 8832CF2E9F39DCD2D68DBBB5654859022757273E6E3D98258EAADE8B914E382F
+- Archive CRC and 26/26 manifest entries independently verified.
+- 27 archived files, including the manifest itself.
+- Five individual patches match the cumulative patch sections.
+- Cumulative patch SHA256: 44F1BE9AAE5C1B113DE8E0CBD711D5EA155FFB97F27B4A2637F2076BB0E60E7A
+- CMakeLists.txt SHA256: 89FC83DE738CEFD7621779C8A3D1059C5D3A89F883F1BF78FE4EC3DDC8413C0A
+- DirectX dependency manifest SHA256: 8A13C024DE7E52D3FBA0846D565D36FDB15ED6E9D0861666CCD5073F2B4D3B9A
+- All five clean build logs reviewed: 132 compiled units,
+  189 warnings and no compiler errors.
+- Compiled libraries and SDK binaries are not archived.
+  Artifact hashes are operator evidence, not independently
+  recomputed from binaries.
+- Patch application on a fresh checkout and full recovery
+  execution have not yet been validated.
+- Raw recovery archive retained locally; this checkpoint
+  does not establish off-host recovery or public distribution rights.
+
+### Open engineering obligations
+
+- Warning inventory: 165 C4996, 20 C4838, 4 C4477.
+- Prioritize WWLib ini.cpp:1566 format/type mismatch before
+  runtime acceptance; review Except.cpp pointer formatting.
+- Validate random.cpp narrowing and simulation determinism.
+- Review timer arithmetic, argv ABI and diagnostic changes.
+- Review WWUtil ctime failure handling and legacy CRT usage.
+- Preserve existing notices and complete modification/date
+  marking and licensing review before distribution.
+- DirectX 8 headers enabled for WWMath; final D3DX linkage,
+  SDK licensing and redistribution remain open.
+- Review existing collision assertions and TGA conversion.
+- Rebuild integrated libraries from a consistent source baseline.
+- Serialization, ABI, gameplay, graphics, LAN and synchronization
+  regression remain unverified.
+- No independent final executable or production acceptance.
+- No new infrastructure, database, service or VM changes.
+
+### Next engineering step
+
+TASK 031.05F: review official WW3D2 Release DSP manifest,
+actual source exclusions, defines and graphics SDK dependencies.
+Implement the independent WW3D2 CMake target.
+Do not repeat completed library builds without cause.

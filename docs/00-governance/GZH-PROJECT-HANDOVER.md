@@ -1,6 +1,6 @@
 # GZH Project Handover
 
-- Checkpoint date: 2026-11-30
+- Checkpoint date: 2026-12-01
 - Last evidenced implementation integration: `60ffff397d56da826f0b1621381503be6aa549cc` (TASK 029 Increment 01, PR #10, Migration 009); this update is documentation-only.
 - Repository: `https://github.com/gourgen-grigoryan/generals-zero-hour-network`
 - Windows workspace: `C:\Users\gourg\Documents\Generals Zero Hour Network`
@@ -282,3 +282,41 @@ At every substantive change, completed checkpoint or blocker, refresh this canon
 - DB last verified Migration 009; GZH-DEV-01 OFF at last host isolation check, services last active at TASK029 acceptance; no new health probe or DB/service changes. Inc02 deferred, Ranked locked; full restore open.
 
 - Documentation candidate: docs/task-031-independent-ea-foundation; three documents only; review staged diff, commit/push/verify, create PR, obtain separate merge approval, merge and verify local/remote main. Earlier pending entries are historical. Next exact action after verified merge: resume TASK 031.04, derive minimal independent CMake target from EA Release DSP definitions; no repeat general inventory.
+
+## TASK 031 CP001 - Current continuation checkpoint
+
+Date: 2026-12-01.
+Authority: DEC-0094; PR #18 merged.
+
+- Canonical main baseline before this documentation update:
+  6f16ef6ac238474317afb72623d8063128f37838.
+- Independent source base:
+  0a05454d8574207440a5fb15241b98ad0b435590.
+- Local engine branch: gzh/task-031-wwdebug-compatibility.
+- Local engine HEAD:
+  ec3af9b0d8d288a9672cac59f62dbb504cf8995a.
+- Five local compatibility commits; 19 modified files.
+- Local source status captured as clean.
+- TASK 031.05A-E clean builds PASS:
+  WWDebug, WWLib, WWMath, WWUtil, WWSaveLoad.
+- 132 compiled units, zero errors, 189 warnings.
+- CP001 ZIP integrity and internal manifest verified.
+- Recovery archive retained at:
+  E:/GZH-BuildLab/TASK-031/checkpoints/GZH-TASK031-CP001.zip
+- Archive SHA256:
+  8832CF2E9F39DCD2D68DBBB5654859022757273E6E3D98258EAADE8B914E382F
+- Detailed artifact hashes, evidence and open obligations:
+  GZH-ENG-001.md, TASK 031.05A-E CP001 section.
+- Source patches, CMake and build logs remain local.
+  No source upstream push or public distribution authorized.
+- Canonical documentation integration pending PR review,
+  approval, merge and remote verification.
+- Migration 009 remains the last evidenced DB baseline.
+  No new service/VM/database changes or health probes.
+  Increment 02 deferred; Ranked remains locked.
+- Next: TASK 031.05F WW3D2 official Release DSP review
+  and independent graphics-library build.
+- Preserve all existing requirements, scope restrictions
+  and licensing obligations.
+- Earlier TASK 031.04 current/pending statements are
+  historical and superseded by this checkpoint.
