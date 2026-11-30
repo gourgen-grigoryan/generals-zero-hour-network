@@ -1,6 +1,6 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.7.0 | Date: 2026-12-01 | TASK 030–031
+Version: 1.8.0 | Date: 2026-12-01 | TASK 030–031
 
 Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 independent EA source acquired; dependency review current under DEC-0094.
 
@@ -258,3 +258,92 @@ TASK 031.05F: review official WW3D2 Release DSP manifest,
 actual source exclusions, defines and graphics SDK dependencies.
 Implement the independent WW3D2 CMake target.
 Do not repeat completed library builds without cause.
+
+## TASK 031.05F - WW3D2 and Miles Dependency Recovery
+
+Date: 2026-12-01.
+
+Authority: GZH-DEC-0094 and GZH-DEC-0095.
+
+### R4I3 compilation checkpoint
+
+- Independent EA base:
+  0a05454d8574207440a5fb15241b98ad0b435590.
+- Engine branch: gzh/task-031-wwdebug-compatibility.
+- Engine HEAD:
+  ec3af9b0d8d288a9672cac59f62dbb504cf8995a.
+- 39 modified source/header files, uncommitted.
+- R4I3 cumulative compilation coverage: 108/109.
+- animatedsoundmgr.cpp remains blocked by missing Mss.H.
+- No completed WW3D2 static library.
+- Incremental compilation is not final clean-build
+  acceptance.
+- R4A upstream-guided compatibility changes were
+  rejected and rolled back before independent recovery.
+  Preserve historical rejected evidence.
+
+### Miles runtime evidence
+
+- Miles SDK header and import library missing from
+  the scoped local inventory.
+- Two local mss32.dll candidates identified with
+  identical operator-reported SHA256 hashes.
+- Runtime version: 6.5c.
+- Runtime size: 349696 bytes.
+- Runtime SHA256:
+  441B290E7DC6334EB5023CD9B7937739298FDD66C104D4C96E5EDCF642AE912D.
+- PE32 / x86 architecture.
+- 363 named exports; 329 normalized AIL export names.
+- EA lexical inventory: 106 names, 93 direct matches,
+  13 unmatched names.
+- Lexical matching does not establish full ABI.
+- Local game.dat: 60/60 decorated Miles imports match.
+- Local WorldBuilder.exe: 63/63 match.
+- Installed game provenance remains unverified.
+- Third-party executable imports are not authoritative
+  evidence for the independent EA implementation.
+
+Evidence archives retained locally:
+
+- ww3d2-r5-miles-audit.zip
+  SHA256:
+  57779dd7cf0464bf96f8a9721a6dc0c1b8194287c55dd093c4799beeb55bba56
+- ww3d2-r5.2-miles-abi.zip
+  SHA256:
+  9f7abe4d542039a79239398b0b1e504adb478637be7ca6ead1b1dd87daf4c945
+- ww3d2-r5.2a-original-imports.zip
+  SHA256:
+  c5d86f004313919f99e4d0de65fab587cf755db90c02d0b534561baaf371d6e1
+
+### Selected architecture
+
+DEC-0095 authorizes a controlled Miles-only dependency
+exception. Upstream PR 3272 introduces explicit runtime
+loading and API forwarding with a local compatibility
+header and decorated x86 export resolution.
+
+The source review identified three primary Miles files
+and associated Miles-specific audio integration changes.
+
+Exact transitive dependency closure remains pending.
+Do not adopt the entire PR, its Bink implementation,
+upstream build system or unrelated engine changes.
+
+Original EA branding, intro, loading screens, GUI,
+audio and gameplay must remain unchanged.
+
+The upstream neutral fallback for missing exports or
+missing DLLs must not count as successful audio
+regression acceptance.
+
+### Next step
+
+R5.3B: review the pinned PR revision, exact Miles-only
+source files, license provenance, core_utility dependency,
+call-site adaptations and DLL resolution behavior.
+
+Prepare an explicit inclusion/exclusion manifest before
+copying any external source.
+
+No runtime loader integration, build or runtime test
+has been completed under DEC-0095.
