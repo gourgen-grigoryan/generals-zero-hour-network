@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.11.0
+Version: 1.12.0
 
 ## Purpose
 
@@ -291,6 +291,26 @@ before accepting the integration.
 Approval is not implementation acceptance, legal
 clearance, runtime acceptance or production authorization.
 
+## Independent GZH Benchmark Architecture
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0096 | Independent GZH Benchmark Architecture | APPROVED | Independently authored C++20 real hardware measurements; preserve EA RunBenchmark C ABI; mandatory legacy calibration and regression |
+
+Product Owner approved TASK-031.11D Variant B on 2026-12-01. No NBench or SuperHackers benchmark implementation adoption. No hardcoded scores or fabricated normalization. Measurement development may proceed separately from calibration; uncalibrated measurements are not accepted legacy indices. DEC-0094/0095 and DEC-0090 remain in force. Final Benchmark.lib integration and behavioral acceptance require calibration evidence. No release authorization.
+
+## Accelerated Engineering Workflow
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0097 | Accelerated Engineering Workflow | APPROVED | Batch related actions and evidence; parallelize independent targets; preserve all mandatory validation and governance |
+
+Product Owner explicitly approved the accelerated workflow in conversation on 2026-12-01 (project checkpoint date). Combine related implementation and validation steps in automated scripts; update documentation at coherent checkpoints; continue independent work while unrelated dependencies are blocked. Routine implementation within approved scope does not require repeated approval. Material architecture or scope changes and PR merge approval remain mandatory. Preserve AGENTS.md, DEC-0059, atomic commits, push and verification, evidence, failure isolation, security and licensing gates. No relaxation of acceptance criteria or authorization of paid infrastructure.
+
+Product Owner additionally approved the optional Hybrid Accelerated Engineering Workflow in conversation. Codex may execute bounded, independently reviewable engineering tasks after the current documentation checkpoint closes. It is not a mandatory dependency or the approval authority. Each task must identify the exact baseline, permitted paths, scope, expected outputs, validation commands, stop conditions and recovery instructions. Use isolated branches or worktrees; do not concurrently modify the same checkout. Persist incremental source changes, task state, changed-path inventory, diffs and test/build logs before relying on a final response. Record interrupted or failed work as incomplete; preserve it and resume from actual evidence through ChatGPT and operator-run tools without waiting for a usage-limit reset. Do not assume task completion before a usage limit, or rely on a final handover being written after interruption. Independently review and validate results; no automatic merge, unapproved scope expansion, unauthorized uploads, or weakening of existing security, licensing and distribution restrictions. Canonical documentation, approved material decisions and review/merge controls remain authoritative.
+
+Mandatory Independent Codex Quality Gate: ChatGPT specifies and independently reviews every delegated task; Codex may not approve its own work. Review the actual complete diff, baseline, permitted paths, architecture, security, dependencies and licenses, tests, build logs, artifacts and applicable regression evidence. Run independent validation through available tools or operator-executed commands; a Codex completion or PASS claim alone is never acceptance. Missing, failed or inconsistent evidence blocks integration. Record findings and acceptance against the exact reviewed commit or artifact hashes. Preserve Product Owner authority over material decisions and merges. No claim of continuous monitoring or validation without evidence. Each Codex session must first read the canonical AGENTS.md, Charter, Decision Register, Engineering Register, Project Handover and relevant approved specifications at the verified revision, distinguish historical and current scope, and receive a bounded task brief with project context. The operator forwards the actual completion or interruption evidence to ChatGPT for independent review; ChatGPT specifies the next task only after review, with the Product Owner retaining approval authority. Do not begin a subsequent task independently.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -320,6 +340,8 @@ clearance, runtime acceptance or production authorization.
 - Version 1.10.0 (2026-11-30): DEC-0094 approved; independent EA foundation, prior POC preserved. No release acceptance.
 
 - Version 1.11.0 (2026-12-01): DEC-0095 approved; narrowly scoped Miles runtime exception. DEC-0094 otherwise retained. Implementation and release acceptance pending.
+
+- Version 1.12.0: records approved DEC-0096 and DEC-0097; implementation and calibration acceptance pending.
 
 ## Next Step
 
