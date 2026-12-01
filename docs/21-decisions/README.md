@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.13.0
+Version: 1.14.0
 
 ## Purpose
 
@@ -331,6 +331,39 @@ This clarification delegates responsibility; it does not waive any mandatory eng
 
 Product Owner explicitly approved TASK-031.12B.03 on 2026-12-01. This authorizes the controlled ZLib 1.4 dependency candidate, not final game integration or production acceptance. ZLib 1.1.4 remains a historical research reference only. Preserve DEC-0090 and DEC-0094. No blanket third-party adoption.
 
+## Independent Legacy Hash Container Compatibility
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0099 | Independent Legacy Hash Container Compatibility Architecture | APPROVED | Variant A: project-owned C++20 adapter preserving required STLport 4.5.3 semantics |
+
+Product Owner explicitly approved Variant A on 2026-12-02.
+
+Implement a controlled independent compatibility layer for
+the 14 active Zero Hour legacy hash map aliases.
+
+Preserve required historical content and integral hashing,
+key equality, allocator ownership, iterator behavior,
+reference stability, prime bucket growth and traversal order.
+
+Preserve snapshot and savegame formats. Replay compatibility,
+multiplayer synchronization and ABI validation are mandatory.
+
+Do not blindly substitute std::unordered_map, inject
+unauthorized definitions into namespace std, or adopt an
+external STLport implementation without separate approval.
+
+All affected engine, device and tool consumers must use
+compatible container definitions and build configurations.
+
+The historical STLport 4.5.3 reference contract and golden
+fixtures require independent validation. The approval
+authorizes architecture and controlled implementation,
+not final integration, binary compatibility or production
+release acceptance.
+
+DEC-0090, DEC-0091, DEC-0094 and DEC-0097 remain mandatory.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -366,6 +399,8 @@ Product Owner explicitly approved TASK-031.12B.03 on 2026-12-01. This authorizes
 - Version 1.12.1: Product Owner approved DEC-0097 responsibility clarification; no governance rule waived.
 
 - Version 1.13.0: added approved DEC-0098; final integration pending.
+
+- Version 1.14.0: added approved DEC-0099; controlled adapter implementation and compatibility validation pending.
 
 ## Next Step
 
