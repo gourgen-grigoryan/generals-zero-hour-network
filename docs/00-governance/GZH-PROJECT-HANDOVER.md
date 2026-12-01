@@ -498,3 +498,21 @@ Engine workspace E:/GZH-BuildLab/TASK-031/source; branch gzh/task-031-wwdebug-co
 DEC-0096: Variant B independently authored Benchmark approved; original C ABI, real measurements and mandatory calibration. Legacy calibration probe no fresh result; original installed binary provenance unverified. No Benchmark implementation yet; no fabricated scores. DEC-0097: accelerated workflow approved; batch related actions and documentation, parallelize independent work within approved scope; preserve all mandatory rules and material approval gates.
 
 Next exact step after documentation merge verification: isolated measurement-engine specification, implementation and tests without publishing uncalibrated scores as legacy indices; independent Compression dependency/provenance review may proceed in parallel. Revalidate engine/configuration pins before changes. Product Owner approved optional bounded Codex execution within DEC-0097 after this documentation checkpoint closes; this supersedes the earlier no-Codex instruction only within this approved scope. First proposed Codex task: isolated Benchmark raw measurement engine and tests, not legacy normalization or integration. Require a pinned baseline, disjoint worktree, incremental on-disk task state/diffs/logs, explicit acceptance and interruption recovery; no automatic merge. If usage is exhausted, continue through ChatGPT and operator tools using preserved evidence without waiting for reset. Compression review remains independent. Preserve CP003/09B/10F/11A/11C evidence. Full linkage, off-host recovery, runtime and DEC-0090 regression gates open. No engine code, binaries, SDKs or recovery archives in canonical PR. Migration 009 last evidenced; GZH-DEV-01 last evidenced OFF, no fresh health check; TASK 029 Increment 02 deferred, Ranked locked. No service, database, paid infrastructure or production change.
+
+## TASK 031.12 - Parallel Engineering Continuation
+
+Date: 2026-12-01. Authority: DEC-0094/0095/0096/0097.
+
+PR #23 merged and verified. Canonical base before this clarification: e4cf281257aebb2855b72a7283a65d91ac5c0fb0.
+
+Engine HEAD remains last evidenced at 9f2fa28bce5cab9317172137e9c740647cc259d9; tree 71cb6183a295571f72dc401ff3dadc438fbca5f4.
+
+Track A: TASK 031.12A Codex onboarding stopped at a governance responsibility conflict. No worktree, implementation, build or measurements created. Blocker archive GZH-TASK031-12A-BLOCKED.zip SHA256 323f91ac899339c0d4ba72d607387e628aefb45f36b892a78180e540f1f51ccc. Archive CRC and six manifest hashes independently verified; separate TASK_STATE.md matches archived state.
+
+Product Owner approved DEC-0097 responsibility clarification. ChatGPT and Operator handle canonical documentation synchronization and publishing; Codex handles local candidate implementation and evidence. No mandatory AGENTS.md rule waived. Resume the existing assignment only after clarification merge and verification, baseline revalidation and completion of onboarding.
+
+Track B: TASK 031.12B.01 Compression source audit completed. Evidence SHA256 742e99dbdc40ddd37dd88d02227b50ac5624c665cb50d70ee0d9256e64b245eb. TASK 031.12B.02 isolated EAC configure and build exit codes were zero per operator evidence; nine source units compiled. Artifact validation remains pending due to a compiler flag spelling check defect. Evidence SHA256 e67b94f3f2df42ab4b20b68e2c56c14f2d2fc21926d688d6b3d9e0cd368bd236. Next step: existing artifact verification using TASK 031.12B.02-R2; no unnecessary rebuild.
+
+Benchmark legacy calibration remains blocked. No uncalibrated legacy scores, game integration, runtime acceptance, production release, external dependency adoption or engine publishing authorized.
+
+Migration 009 remains last evidenced. GZH-DEV-01 last evidenced OFF; no fresh health check. Ranked remains locked. No service, database or infrastructure changes.

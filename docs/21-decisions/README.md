@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.12.0
+Version: 1.12.1
 
 ## Purpose
 
@@ -311,6 +311,18 @@ Product Owner additionally approved the optional Hybrid Accelerated Engineering 
 
 Mandatory Independent Codex Quality Gate: ChatGPT specifies and independently reviews every delegated task; Codex may not approve its own work. Review the actual complete diff, baseline, permitted paths, architecture, security, dependencies and licenses, tests, build logs, artifacts and applicable regression evidence. Run independent validation through available tools or operator-executed commands; a Codex completion or PASS claim alone is never acceptance. Missing, failed or inconsistent evidence blocks integration. Record findings and acceptance against the exact reviewed commit or artifact hashes. Preserve Product Owner authority over material decisions and merges. No claim of continuous monitoring or validation without evidence. Each Codex session must first read the canonical AGENTS.md, Charter, Decision Register, Engineering Register, Project Handover and relevant approved specifications at the verified revision, distinguish historical and current scope, and receive a bounded task brief with project context. The operator forwards the actual completion or interruption evidence to ChatGPT for independent review; ChatGPT specifies the next task only after review, with the Product Owner retaining approval authority. Do not begin a subsequent task independently.
 
+### DEC-0097 — Hybrid Execution Responsibility Clarification
+
+Product Owner explicitly approved the responsibility clarification on 2026-12-01 (Asia/Yerevan).
+
+Codex is responsible for bounded local implementation, local validation, incremental task state, candidate commits and recoverable evidence. ChatGPT is responsible for engineering specifications, independent review and preparing canonical documentation updates. The Operator executes canonical commits, pushes and synchronization verification under ChatGPT coordination.
+
+Every substantive change and blocker must be transferred to ChatGPT for canonical handover synchronization. Local evidence is not a replacement for the canonical handover. An unaccepted local candidate is not a closed project checkpoint. Completed checkpoints must satisfy all AGENTS.md documentation, commit, push and verification requirements.
+
+Do not publish isolated engine source, proprietary binaries, SDKs or recovery archives to the canonical repository. Canonical documentation records evidence identifiers, reviewed changes and validation status without unauthorized distribution.
+
+This clarification delegates responsibility; it does not waive any mandatory engineering rule. Independent quality review, material decision approval and separate merge authorization remain mandatory.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -342,6 +354,8 @@ Mandatory Independent Codex Quality Gate: ChatGPT specifies and independently re
 - Version 1.11.0 (2026-12-01): DEC-0095 approved; narrowly scoped Miles runtime exception. DEC-0094 otherwise retained. Implementation and release acceptance pending.
 
 - Version 1.12.0: records approved DEC-0096 and DEC-0097; implementation and calibration acceptance pending.
+
+- Version 1.12.1: Product Owner approved DEC-0097 responsibility clarification; no governance rule waived.
 
 ## Next Step
 
