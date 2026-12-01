@@ -1,6 +1,6 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.13.0 | Date: 2026-12-01 | TASK 030–031
+Version: 1.14.0 | Date: 2026-12-02 | TASK 030–031
 
 Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 CP003 complete Westwood local static build and recovery accepted under DEC-0094/0095; executable linkage, runtime and release acceptance pending.
 
@@ -750,3 +750,111 @@ Historical research and test helper units are excluded.
 
 No combined engine build, legacy calibration, final
 integration, runtime acceptance or production release.
+
+## TASK 031.13A - GameEngine Compilation Diagnostics
+
+Date: 2026-12-02 (Asia/Yerevan).
+Authority: DEC-0091/0094/0095/0096/0097/0098/0099.
+
+PR #26 merged and independently verified.
+Canonical base:
+e35033d499da2c444110e8f2e9936d437c302413
+
+### Early compilation probe
+
+Original EA DSP inventory: 583 entries, five explicit
+Release exclusions, 578 required translation units.
+
+Windows x86 C++20 Release configuration: PASS.
+MSVC 19.44.35228.0, dynamic CRT /MD.
+
+Actual compile-only results:
+- Attempted: 578/578.
+- Successfully compiled: 0.
+- Failed: 578.
+- Unattempted: 0.
+- Error lines including cascades: 35258.
+- Warning lines: 1734.
+- Usable GameEngine objects: 0.
+
+Shared blocking diagnostics:
+- C2084 placement array allocation conflict.
+- C2039 legacy hash_map template incompatibility.
+- C1003 compiler diagnostic termination.
+
+The BitTest macro collision and TerrainLOD declaration
+remain separately scoped issues.
+
+Four missing GameSpy public headers were witnessed.
+The 34 potentially affected units are lexical findings,
+not a verified full compilation failure count.
+
+PreRTS.h candidate uses standard fstream and removes
+the scoped-unused mapicode.h include.
+
+Local diagnostic candidate:
+d119e973e4b123040c5850531cb46ba2600b230e
+
+Probe evidence SHA256:
+30631abd90aea7bde42a36b147ae9b9a2fa3c13c1104e8ecffbc1cd67d84649e
+
+### TASK 031.13A-R2 - Placement Allocation
+
+Local candidate:
+00cf63c602ba46178cf4d5179a690fb758e0affd
+
+Candidate tree:
+acfd0f4e05be37855f3c5ee9456d381ead766d92
+
+Source patch SHA256:
+909a2d67a84aa8b323fddd35d2cf21aea1a3c5bc8492a1c9cb21a201bbda6fc9
+
+The narrow GameMemory.h correction guards duplicate
+non-allocating array placement overloads when supplied
+by the installed MSVC CRT.
+
+Reported Windows x86 isolated test results:
+- Release: 6/6 PASS.
+- Release with debug allocation macro: 6/6 PASS.
+
+Four representative GameEngine units emitted zero
+C2084 and zero C5043 diagnostics after the correction.
+
+All four remain blocked by C2039.
+No usable GameEngine objects were produced.
+
+Accept the placement correction as a local candidate
+within the tested toolchain and isolated test scope.
+
+The actual linked engine allocator has not been tested.
+Architecture and execution evidence relies on the
+preserved dumpbin and execution logs.
+
+R2 evidence SHA256:
+59c3beb2208b09eb656ccffd048b1bfae5462dbb62805f27066f0a0f83dda731
+
+### GZH-DEC-0099 - Hash Container Architecture
+
+Product Owner explicitly approved Variant A:
+GZH Internal Compatibility Adapter.
+
+Fourteen active Zero Hour hash map aliases were identified.
+Four snapshot payloads emit entries in traversal order.
+No direct hash traversal dependency on multiplayer CRC
+was established by the inspected source paths.
+
+Preserve historical content hashing, integral conversion,
+allocator ownership, iterator behavior, node/reference
+stability, growth and traversal semantics.
+
+Historical reference fixtures and mandatory runtime
+savegame, replay, synchronization and ABI gates remain.
+
+Do not modify the sibling Generals tree as part of this
+Zero Hour compatibility assignment.
+
+No external STLport adoption, final container acceptance,
+GameEngine static library creation or executable linkage.
+
+Aggregate accepted foundation inventory remains:
+14 isolated static candidates, 318 library units.
