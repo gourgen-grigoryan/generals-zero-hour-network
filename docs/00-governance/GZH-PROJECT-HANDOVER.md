@@ -596,3 +596,94 @@ Current continuation:
 - Migration 009 last evidenced; GZH-DEV-01 last evidenced OFF.
 - TASK 029 Increment 02 deferred; Ranked remains locked.
 - No VM, service, database or infrastructure changes.
+
+## TASK 031.12 - Repeatability and Windows Interoperability
+
+Authority: DEC-0094/0096/0097/0098.
+Date: 2026-12-01 (Asia/Yerevan).
+
+PR #25 merged and independently verified.
+Canonical base:
+e82614f233fe8a8e37833082cac228bc4bef31e9
+
+### TASK 031.12A.02 - Memory Repeatability
+
+Controlled investigation accepted.
+30 measured launches, 750 raw samples and 90 workload
+summaries. No failed or excluded measured launches.
+
+Memory cross-run population CV:
+- Default 24 MiB initial: 18.65 percent.
+- Default 24 MiB interleaved: 22.13 percent.
+- 48 passes: 11.65 percent.
+- 15 samples: 11.19 percent.
+- 2 MiB buffers: 1.87 percent.
+- 32 MiB buffers: 15.37 percent.
+
+The 2 MiB workload is cache-sensitive and not equivalent
+to the 24 MiB default. One 2 MiB run reached 15.63 percent
+within-run CV. Ten pooled default runs reached 21.04 percent
+cross-run CV.
+
+Retain the accepted implementation and default configuration.
+The proposed 5 percent target is not a production threshold.
+Further repeatability optimization is deferred.
+
+Legacy calibration remains blocked.
+No fabricated legacy scores or RunBenchmark integration.
+
+Evidence SHA256:
+b333714d501492a6628d207a91a697b9cafd1f99e7173e98f7277ae08abcff09
+
+### TASK 031.12B.04-R2 - Windows ZLib Interoperability
+
+Accepted within the tested synthetic data scope.
+
+Windows x86/MSVC:
+- ZLib 1.1.4 to 1.4: 81/81 PASS.
+- ZLib 1.4 to 1.1.4: 81/81 PASS.
+- Independent archived fixture verification: 162/162 PASS.
+- Compression levels 1 through 9.
+- Three payload sizes and three data patterns.
+- R2 manifest: 517/517 verified.
+- Nested R1 manifest: 36/36 verified.
+- Artifact hashes: 19/19 verified.
+- Recorded process exit codes: 330/330 successful.
+
+Both static libraries were reused without rebuilding.
+Historical library: 13 x86 COFF members.
+Modern library: 15 x86 COFF members.
+Both test executables verified as PE32 x86.
+
+R1 failed because the compiler language override was
+incorrectly applied to a static library input.
+R2 separated compilation and explicit linking.
+
+R2 evidence SHA256:
+bfdf6d7aaa6897e262858701c97989672aba3bdd70deedc12313d93a544b4c68
+
+Historical ZLib 1.1.4 remains research-only.
+Modern ZLib 1.4 historical interoperability gate accepted.
+CompressionManager integration remains pending.
+
+No change to the aggregate inventory:
+14 isolated static candidates and 318 library units.
+Historical research and test helper units are excluded.
+
+No combined engine build, legacy calibration, final
+integration, runtime acceptance or production release.
+
+Current continuation:
+- Prioritize the first independent GameEngine executable.
+- Prepare an isolated early GameEngine compilation probe.
+- Audit the 578-unit GameEngine Release source inventory.
+- Identify and group compiler and dependency blockers.
+- Preserve all accepted engine and library baselines.
+- Continue LZHL and remaining dependency recovery separately.
+- No fake headers, fabricated implementations or skipped
+  required source units to obtain a misleading build PASS.
+- GameEngineDevice, final linkage and runtime regression
+  remain separate mandatory stages.
+- Migration 009 last evidenced.
+- GZH-DEV-01 last evidenced OFF.
+- TASK 029 Increment 02 deferred; Ranked remains locked.
