@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.12.1
+Version: 1.13.0
 
 ## Purpose
 
@@ -323,6 +323,14 @@ Do not publish isolated engine source, proprietary binaries, SDKs or recovery ar
 
 This clarification delegates responsibility; it does not waive any mandatory engineering rule. Independent quality review, material decision approval and separate merge authorization remain mandatory.
 
+## Controlled ZLib Dependency Candidate
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0098 | Official ZLib 1.4 Candidate | APPROVED | Controlled Windows x86 static dependency; preserve Z_PREFIX, licensing, original data formats and mandatory compatibility validation |
+
+Product Owner explicitly approved TASK-031.12B.03 on 2026-12-01. This authorizes the controlled ZLib 1.4 dependency candidate, not final game integration or production acceptance. ZLib 1.1.4 remains a historical research reference only. Preserve DEC-0090 and DEC-0094. No blanket third-party adoption.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -356,6 +364,8 @@ This clarification delegates responsibility; it does not waive any mandatory eng
 - Version 1.12.0: records approved DEC-0096 and DEC-0097; implementation and calibration acceptance pending.
 
 - Version 1.12.1: Product Owner approved DEC-0097 responsibility clarification; no governance rule waived.
+
+- Version 1.13.0: added approved DEC-0098; final integration pending.
 
 ## Next Step
 
