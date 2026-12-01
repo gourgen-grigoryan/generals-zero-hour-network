@@ -1,8 +1,8 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.8.0 | Date: 2026-12-01 | TASK 030–031
+Version: 1.9.0 | Date: 2026-12-01 | TASK 030–031
 
-Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 independent EA source acquired; dependency review current under DEC-0094.
+Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 CP002 local static build and recovery accepted under DEC-0094/0095; runtime and release acceptance pending.
 
 ## Scope and authority
 
@@ -347,3 +347,162 @@ copying any external source.
 
 No runtime loader integration, build or runtime test
 has been completed under DEC-0095.
+
+## TASK 031.05F - CP002 Static Build and Recovery Acceptance
+
+Date: 2026-12-01.
+Authority: GZH-DEC-0094 and GZH-DEC-0095.
+
+Status: local static compilation and recovery accepted.
+Runtime, release and distribution acceptance remain open.
+
+### Source baseline
+
+- Official EA base: 0a05454d8574207440a5fb15241b98ad0b435590.
+- CP001 parent: ec3af9b0d8d288a9672cac59f62dbb504cf8995a.
+- CP002 local commit: 3693718242a26afde0af02c7e6265e6d3d896ff9.
+- CP002 tree: dd59ecf8e32dbf515c4a043cf20860e7b25dd00f.
+- Branch: gzh/task-031-wwdebug-compatibility.
+- Six local compatibility commits since the EA baseline.
+- CP002 increment: 42 paths, 116 insertions, 100 deletions.
+- Cumulative modified paths: 61.
+- Live engine working tree clean per operator evidence.
+- No EA upstream push.
+
+### Controlled Miles dependency
+
+- Upstream reference: TheSuperHackers/GeneralsGameCode PR 3272.
+- Pinned revision: fd5caf0e9dfc48075c7964608c0643220185eb1b.
+- MilesLoader.cpp: 035633c732c62e01ad4fdf101ff24c9024387d6c.
+- MilesLoader.h: 4029ea35f48e22a7a39e60fa829260053c2341f9.
+- mss/mss.h: 1203a40e91a7850ff5b71d36c982c4e277d6e947.
+- LICENSE.md: 8c13acc1961a5c8c65769d392afc901c0366a4c6.
+- All four preserved files independently matched the
+  selected reference archive and provenance hashes.
+- Independent gzh_miles_runtime static target integrated
+  into the GZH CMake configuration.
+- Integrated CMake SHA256:
+  f1bf56cb53ff8e86c79e6644752f6b4be91eaef8e743df399ba69963d94a8a32.
+- No upstream CMake, core_utility, Bink implementation,
+  branding, intro or loading-screen assets adopted.
+- Miles runtime execution and audio acceptance pending.
+
+### Recovered clean build
+
+Toolchain: MSVC 19.44.35228.0, CMake, Ninja.
+Configuration: Windows x86 Release, C++20, /MD.
+
+| Library | Objects | Errors | Warnings |
+|---|---:|---:|---:|
+| WWDebug | 3 | 0 | 3 |
+| WWLib | 80 | 0 | 170 |
+| WWMath | 35 | 0 | 1 |
+| WWUtil | 2 | 0 | 5 |
+| WWSaveLoad | 12 | 0 | 10 |
+| WW3D2 | 109 | 0 | 207 |
+| GZH_MilesLoader | 1 | 0 | 0 |
+| Total | 242 | 0 | 396 |
+
+Westwood inventory coverage: 241/287 (83.97%), 6/9 libraries.
+Miles is an additional dependency and excluded from that denominator.
+This is not whole-engine or executable completion.
+
+### Independently verified recovered artifacts
+
+| Artifact | Bytes | SHA256 |
+|---|---:|---|
+| GZH_MilesLoader.lib | 73428 | 868fb7fb31ad9cd5bcfc309301473e781afde08908df0395026841f405681d15 |
+| WWDebug.lib | 176640 | b8e6925d9de9a1050b90e4e4df29164f3cb3ec7a0568fff9cd76bcd1a8c3e25e |
+| WWLib.lib | 1311106 | 6e6f4eebaca8c971760a8da06a40a59ea946ddc49cda9fb81c778582246ece6b |
+| WWMath.lib | 1141644 | c60b4b0efe852dcf53ab3450448d7a2771802309e0c26ac122781b042624810e |
+| WWUtil.lib | 21206 | 5f05f15e72724c68d9673163ac90a9913e3dd647d7da7cea46a56f7c0efff33d |
+| WWSaveLoad.lib | 595498 | 40bacad33a451392e3ad1874494cfad004bc4d7f9ba6958811742004094babb5 |
+| WW3D2.lib | 8911832 | bb0bb69eba5fdc56ff1c42c71fc04a1147b70a31aeb6b72d7ab482d45c45d192 |
+
+All seven recovered library hashes independently recomputed.
+All 242 recovered COFF object headers are x86 (0x014C).
+Both original R5.4E integrated archives also inspected:
+110/110 object headers are x86.
+Total: nine archived libraries and 352 object members.
+Archive member names match the captured inventory logs.
+
+### Recovery evidence
+
+- Dual-baseline source restoration tested locally:
+  EA-to-CP002 and CP001-to-CP002 produce the same tree.
+- All 61 source postimages verified.
+- Git blob hashes match patch index values after
+  CRLF-to-LF normalization.
+- Fresh recovered static build: 242/242 units, seven libraries.
+- R2 evidence ZIP: 18056 bytes.
+- R2 evidence SHA256:
+  cdb09bc491f6f4dcdee634449436c79b3c3329887e322feda1f6b31e0398be93.
+- R2 report SHA256:
+  47c1496e0945081f780ef3c1d46092f8e36438901e37084fec4ed4407069b425.
+- All 15 R2 report log hashes independently verified.
+- Eleven historical R5 logs match previously uploaded evidence.
+
+Final archive:
+
+- E:/GZH-BuildLab/TASK-031/checkpoints/GZH-TASK031-CP002.zip
+- 5981642 bytes, 23 entries.
+- SHA256:
+  38c7a2fcc5bc20f840b0d07829c60d30eb07d7aa5f9f68af7f7c426d8d5c4bd5.
+- Final manifest: 22/22 verified.
+- Nested CP002 candidate: 86/86 manifest hashes verified.
+- Nested CP001: 26/26 manifest hashes verified.
+- All four ZIP CRC checks passed.
+
+Incremental Git bundle:
+
+- 12190 bytes.
+- SHA256:
+  bfe5edfedbd0d1ab9df8e9c16044f02282605fb11d479e9548d41b263ccdbd1a.
+- Advertised commit and prerequisite verified.
+- Internal Git pack SHA1 checksum verified.
+- Local isolated import succeeded after explicit shallow
+  baseline handling, per operator evidence.
+- Requires exact EA baseline and its reachable objects.
+- No independent off-host import or build performed.
+
+### Recorded execution blockers and corrections
+
+- CP002-R1: Windows PowerShell stderr handling interrupted
+  the initial clone wrapper. Separate retry passed.
+- CP002-R2: log redirection conflict interrupted execution.
+  Single-redirection command wrapper passed.
+- CP002-C2: isolated baseline fetch rejected shallow roots.
+  Shallow-aware baseline import passed; original bundle reused.
+- Failed attempts and original finalization evidence preserved.
+- No source changes were required to correct these wrappers.
+
+### Outstanding engineering obligations
+
+- 396 warnings retained: C4996=294, C4005=53,
+  C4731=20, C4838=20, C4477=4, C4018=3,
+  C4474=1, C5033=1.
+- Review inline assembly frame-pointer/register warnings,
+  narrowing and format mismatches before runtime acceptance.
+- Miles DLL trusted-path resolution, mandatory export
+  validation, ABI, callbacks, stream ownership, lifecycle
+  and real audio regression remain open.
+- No silent missing-audio fallback may count as acceptance.
+- DirectX final linkage and licensing obligations remain open.
+- No executable linkage, runtime or gameplay regression
+  acceptance; binary reproducibility not established.
+- No proprietary DLL or game assets distributed.
+- No public archive distribution or production authorization.
+- Preserve original EA identity and DEC-0090 regression scope.
+
+### Next engineering step
+
+TASK 031.06: review the official EA WWShade Release DSP,
+23 inventoried source entries, actual exclusions and
+dependencies. Implement an independent static target
+after review. Do not repeat accepted CP002 builds without cause.
+
+Remaining Westwood inventory:
+WWShade 23, WWAudio 19, WWDownload 4.
+
+Earlier pending TASK 031.05F statements are historical
+and superseded by this CP002 checkpoint.

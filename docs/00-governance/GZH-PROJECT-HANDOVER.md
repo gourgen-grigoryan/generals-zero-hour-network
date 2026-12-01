@@ -385,3 +385,75 @@ Next exact step after documentation integration:
 R5.3B selective Miles dependency and license audit.
 Produce a pinned inclusion/exclusion manifest before
 any source extraction. Preserve CP001 and R4I3 evidence.
+
+## TASK 031 CP002 - Current Continuation Checkpoint
+
+Date: 2026-12-01.
+Authority: DEC-0094 and DEC-0095; Miles exception PR #20.
+
+- Canonical main before this documentation update:
+  ed809a14febb175761f2e4b712f23b4ead5b13cf.
+- Canonical documentation only; no engine source or binaries
+  included in this change.
+- Local engine workspace: E:/GZH-BuildLab/TASK-031/source.
+- Local branch: gzh/task-031-wwdebug-compatibility.
+- EA base: 0a05454d8574207440a5fb15241b98ad0b435590.
+- Local CP002 HEAD: 3693718242a26afde0af02c7e6265e6d3d896ff9.
+- Parent: ec3af9b0d8d288a9672cac59f62dbb504cf8995a.
+- Tree: dd59ecf8e32dbf515c4a043cf20860e7b25dd00f.
+- Six local engineering commits, 61 cumulative modified paths.
+- Local engine working tree clean per captured operator evidence.
+- No engine upstream push.
+
+Completed:
+
+- Independent WW3D2 compatibility and clean build, 109/109.
+- Controlled Miles static dependency integration.
+- Dual-baseline source recovery and identical Git tree.
+- Fresh recovered build: seven static libraries, 242 units,
+  zero compiler errors, 396 warnings.
+- Verified local CP002 source commit.
+- Shallow-aware incremental Git bundle import.
+- Final recovery archive creation and independent integrity audit.
+- Nine archived static libraries, all 352 object headers x86.
+- Final, nested candidate and CP001 manifests verified.
+- Selected Miles source and license provenance verified.
+
+Final local recovery archive:
+
+- E:/GZH-BuildLab/TASK-031/checkpoints/GZH-TASK031-CP002.zip
+- 5981642 bytes.
+- SHA256:
+  38c7a2fcc5bc20f840b0d07829c60d30eb07d7aa5f9f68af7f7c426d8d5c4bd5.
+
+Current Westwood inventory coverage:
+241/287 (83.97%), 6/9 libraries, plus Miles Loader.
+
+Remaining:
+WWShade 23, WWAudio 19, WWDownload 4.
+
+Detailed build, binary, recovery, provenance and blocker
+evidence: GZH-ENG-001.md, CP002 section.
+
+Open obligations:
+warning remediation, ABI, audio lifecycle, trusted DLL
+resolution, executable linkage, original gameplay,
+graphics/audio, offline/LAN, synchronization and regression.
+Off-host recovery and binary reproducibility not established.
+No distribution or production authorization.
+
+Migration 009 remains the last evidenced database baseline.
+No new VM, database, service or infrastructure changes.
+GZH-DEV-01 last evidenced OFF; no fresh health probe.
+TASK 029 Increment 02 remains deferred; Ranked remains locked.
+
+Documentation branch: docs/task-031-cp002-acceptance.
+Commit, push, PR review, separate merge approval and
+remote main verification required.
+
+Next exact step after documentation merge verification:
+TASK 031.06 WWShade official EA Release DSP and dependency
+review; independent static target. Preserve CP002 evidence.
+
+Earlier pending CP002 and R5.3A implementation statements
+are historical and superseded by this checkpoint.
