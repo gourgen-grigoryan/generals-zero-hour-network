@@ -1,6 +1,6 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.10.0 | Date: 2026-12-01 | TASK 030–031
+Version: 1.11.0 | Date: 2026-12-01 | TASK 030–031
 
 Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 CP003 complete Westwood local static build and recovery accepted under DEC-0094/0095; executable linkage, runtime and release acceptance pending.
 
@@ -585,3 +585,23 @@ Warning inventory: C4996=396, C4005=72, C4838=20, C4731=20, C4477=4, C4018=3, C4
 - Next after CP003 documentation PR approval, merge and remote verification: TASK 031.09, proposed read-only inventory of remaining official EA GameEngine/RTS project dependencies and build order. Review actual Release DSP/linker configuration and unresolved dependencies before selecting the next target. Do not repeat accepted Westwood builds without a technical reason.
 
 CP002 and intermediate pending WWShade/WWAudio/WWDownload statements are historical and superseded for local static build/recovery status only. Existing authority, legal and runtime gates remain unchanged.
+
+## TASK 031.09–11F — Dependency audit and Benchmark architecture
+
+Date: 2026-12-01. Authority: DEC-0094/0095/0096/0097 (0096/0097 approved in conversation; canonical registration in this review).
+
+CP003 documentation PR #22 merged at f2a7625f9f9f170853c97e615d1732ddced76b26; local and remote main matched in operator preflight. Earlier CP003 pending merge statements are historical.
+
+TASK 031.09B: 758 Release source entries inventoried, 730 present, 28 missing/generated at audit time. GameEngine 578, GameEngineDevice 102, RTS 1. Evidence SHA256 b526cbd22fba4363fc4709ed77fe558d6366d2267d747be2963333614e4f4db5. Remaining dependencies include Benchmark, Compression, GameSpy, Bink, Granny and version generation; full dependency closure pending.
+
+TASK 031.10F: local EABrowserDispatch static candidate built from original EA IDL with Windows SDK MIDL; one x86 C object, GUID consumer compile/link passed, consumer not executed. Archive GZH-TASK031-BROWSERDISPATCH-10F.zip SHA256 54891fe59de035b64e368b53d3bef4a279681ed41527b3e2e1c5f0cd4568b591. Promoted CMake SHA256 fcb8f2796da1a9fcfb6a50ba24be70c7f37f0ca269960a5dd26ddefcd5c34c9c; staged IDL SHA256 04569670ee1885638cb9cc5407c17c5b1aa022f1e09705daee5443e947eae2f6. Engine HEAD unchanged. Aggregate accepted static target inventory: 11 libraries, 289 units, not a new full-chain integrated build. COM runtime, RTS linkage and combined recovery pending.
+
+TASK 031.11A–C: original Benchmark header exposes int RunBenchmark(int argc, char *argv[], float *floatResult, float *intResult, float *memResult) with C linkage. Five original C units and seven headers missing. Historical local repositories and seven archives audited; six identical EA archives, no missing implementation recovered. SuperHackers constant-score replacement rejected; NBench exact provenance and license compatibility unestablished. Evidence: benchmark-11a-evidence.zip SHA256 14bef19b9881d47120d77f66934d944560e9c39e1bf6cf2723bdfb0be154a0fd; benchmark-11c-provenance.json SHA256 ade67fd0b279e1addb6181b81b7b9646ae424ec93833fe149db579815a197d20.
+
+TASK 031.11D: Product Owner approved independent measurement engine, EA ABI and mandatory calibration. Develop bounded, repeatable integer, floating-point and memory workloads, monotonic timing, statistical processing, error handling and optimizer-resistant results. No fixed scores; no unvalidated legacy normalization. Proposed targets (3 seconds, 32 MiB, 5 percent variability) remain feasibility candidates, not accepted results. Preserve argument and output ordering, original GameLOD and forceBenchmark behavior subject to tests. Caller error handling needs review.
+
+TASK 031.11E: operator host i7-10750H, 6 cores/12 threads, 16 GiB RAM configured 2933 MT/s, Silent power plan. Installed binary provenance unverified. Non-elevated launcher probe yielded zero fresh Benchmark.txt files; binary hashes and Options.ini unchanged per operator. Read-only follow-up found Benchmark.txt and BenchProfile markers in game.dat but not forceBenchmark in either main binary; this does not establish code removal. Calibration blocked; no dataset or coefficients accepted. No repeated launch without new evidence. Measurement engine can be developed in isolation; legacy integration remains gated. Independent Compression work may proceed under existing authority after dependency and license review.
+
+No engine modifications, compilation, runtime acceptance, service or infrastructure changes in this documentation checkpoint. Preserve all prior runtime, legal, recovery and regression gates. DEC-0097 permits batched scripts and independent work, not skipped reviews or merge approval.
+
+Hybrid execution under DEC-0097: Codex is optional and limited to bounded, independently testable tasks; first task only after this documentation checkpoint is merged and verified. ChatGPT coordinates architecture and independent review; the Product Owner retains material decisions and merge authority. Use disjoint branches/worktrees and explicit baseline/path/validation gates. Persist source changes, task state and logs incrementally; if interrupted, inspect actual Git status, diff and artifacts and resume manually or through ChatGPT without waiting for quota reset. Incomplete work is not accepted. No automatic merge, unauthorized publishing of engine source/binaries or new external dependencies. Benchmark raw measurement engine and Compression provenance review may run independently; uncalibrated scores must not be integrated as legacy results.
