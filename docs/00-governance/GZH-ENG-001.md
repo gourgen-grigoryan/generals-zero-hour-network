@@ -1,6 +1,6 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.11.0 | Date: 2026-12-01 | TASK 030–031
+Version: 1.12.0 | Date: 2026-12-01 | TASK 030–031
 
 Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 CP003 complete Westwood local static build and recovery accepted under DEC-0094/0095; executable linkage, runtime and release acceptance pending.
 
@@ -605,3 +605,72 @@ TASK 031.11E: operator host i7-10750H, 6 cores/12 threads, 16 GiB RAM configured
 No engine modifications, compilation, runtime acceptance, service or infrastructure changes in this documentation checkpoint. Preserve all prior runtime, legal, recovery and regression gates. DEC-0097 permits batched scripts and independent work, not skipped reviews or merge approval.
 
 Hybrid execution under DEC-0097: Codex is optional and limited to bounded, independently testable tasks; first task only after this documentation checkpoint is merged and verified. ChatGPT coordinates architecture and independent review; the Product Owner retains material decisions and merge authority. Use disjoint branches/worktrees and explicit baseline/path/validation gates. Persist source changes, task state and logs incrementally; if interrupted, inspect actual Git status, diff and artifacts and resume manually or through ChatGPT without waiting for quota reset. Incomplete work is not accepted. No automatic merge, unauthorized publishing of engine source/binaries or new external dependencies. Benchmark raw measurement engine and Compression provenance review may run independently; uncalibrated scores must not be integrated as legacy results.
+
+## TASK 031.12 - Parallel Candidate Validation
+
+Authority: DEC-0094/0095/0096/0097.
+Date: 2026-12-01 (Asia/Yerevan).
+
+PR #24 merged at 7e511a1f3368fd944bc633d65bb886f0c7c50ff5.
+DEC-0097 responsibility clarification is active.
+
+### Independent Benchmark
+
+Codex candidate commit:
+fa79bc8837d93c4621038c28126a45ada0f5c3ff
+
+Engine base:
+9f2fa28bce5cab9317172137e9c740647cc259d9
+
+Eleven new files under GZH/Benchmark.
+Independent source review and Linux Clang tests passed.
+Independent Windows x86 Release build and 12/12 tests passed.
+Original and independent artifact inventories: 10/10 each.
+Five static library members verified for each build.
+All ten corresponding binary hashes differ; bitwise
+reproducibility is not established.
+
+Candidate archive SHA256:
+15b486753ff7a4478acb45a57af20056828d2580b1b253e27b1f8df9a808ff42
+
+Independent R2 archive SHA256:
+732696c4e6447d87334100d9702a1d07c2be79d6c59375a0af0bcb103df0863d
+
+Accepted as an isolated raw measurement candidate only.
+Memory variability 15.41 percent exceeds the proposed
+5 percent feasibility target.
+Legacy calibration remains blocked.
+No RunBenchmark integration or legacy score publication.
+
+### Compression
+
+EAC static candidate: nine original EA units, x86.
+Zero compiler errors; nine C4996 warnings.
+
+EAC verified archive SHA256:
+805c09b648c7502d0aafb248912fcd224cd0067743a4e84a7b5a9c4860e70e2e
+
+Product Owner approved official ZLib 1.4 as a controlled
+static dependency candidate on 2026-12-01.
+Preserve Z_PREFIX, formats, licensing and compatibility gates.
+
+Official source ZIP SHA256:
+38bc7ed1c8ac3c870a159623deacf74a46c393ae1ad23f1dca1ed8e272deb058
+
+ZLib candidate archive SHA256:
+fe266a4e4ec4e6529562a8c5be4388d448255e8bd5bed334114acb6c2fb5662a
+
+Fifteen x86 C units, zero compiler warnings/errors.
+Prefixed symbols verified.
+Operator API round-trip and short-buffer smoke tests passed.
+Independent Linux/GCC historical interoperability:
+162/162 tests passed between ZLib 1.1.4 and 1.4.
+Windows x86 interoperability remains pending.
+Historical 1.1.4 is research-only.
+
+Aggregate inventory: 14 isolated static candidates,
+318 library compilation units. Not a combined engine build.
+
+No final CompressionManager integration, LZHL adoption,
+legacy Benchmark calibration, game runtime acceptance,
+production release or unauthorized engine publishing.
