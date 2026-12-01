@@ -457,3 +457,34 @@ review; independent static target. Preserve CP002 evidence.
 
 Earlier pending CP002 and R5.3A implementation statements
 are historical and superseded by this checkpoint.
+
+## TASK 031 CP003 - Current Continuation Checkpoint
+
+Date: 2026-12-01. Authority: DEC-0094/0095.
+
+- Canonical main before this documentation update: dbbc7410a8b57ea949bdc48ef4d8f25797f50248 (CP002 PR #21 merge; local and remote main verified by operator).
+- Local engine workspace: E:/GZH-BuildLab/TASK-031/source.
+- Branch: gzh/task-031-wwdebug-compatibility.
+- EA base: 0a05454d8574207440a5fb15241b98ad0b435590.
+- Engine HEAD: 9f2fa28bce5cab9317172137e9c740647cc259d9.
+- Tree: 71cb6183a295571f72dc401ff3dadc438fbca5f4.
+- Nine local compatibility commits, 71 cumulative modified source paths; live baseline unchanged during recovery per operator evidence.
+- CMake SHA256: 39e0570efa57e824bbc1673377119323161c38bc46498cc1e856a61908072cd2.
+- Shader helper SHA256: a70660125c0e7c9443c8bd43ba81812df319f965b67b6d97150bd28dd714fac9.
+
+Completed: WWShade 23/23, WWAudio 19/19 static candidate, WWDownload 4/4. All four incremental Git bundles imported from exact EA baseline in isolated local recovery. 71 source postimages, 46 staged shader inputs and 14 shader outputs verified. Fresh integrated static build: 287/287 Westwood units (9/9 libraries), plus one Miles Loader unit; 288/288 x86 objects, 10/10 libraries, 0 errors, 518 warnings. Independent archive and artifact verification passed. This is Westwood static completion, not whole-engine or executable completion.
+
+Final recovery archive:
+
+- E:/GZH-BuildLab/TASK-031/checkpoints/GZH-TASK031-CP003.zip.
+- 14663007 bytes; 66 entries; manifest 65/65 verified.
+- SHA256: ea7586f42fe4297a93a01ede6bf5b751958d1ba397a206c5891e7e17910c02a4.
+- Parent checkpoints: CP002, WWShade 06F, WWAudio 07F, WWDownload 08F. Preserve all evidence. See GZH-ENG-001.md v1.10.0 for full hashes, diagnostic inventory and implementation history.
+
+Open gates: warning remediation, final executable and Miles linkage, trusted DLL resolution, mandatory exports, ABI/callbacks, stream capacity/filter routing/device reopen/failure-retry, registry behavior, DirectX/licensing, graphics/audio/video and full original gameplay/offline/LAN/save/replay/synchronization regression. Off-host recovery and bit-for-bit reproducibility not established. No distribution or production authorization. Do not publish engine source, binaries, SDK, proprietary DLLs or recovery archives in canonical documentation PR.
+
+Migration 009 remains the last evidenced database baseline. GZH-DEV-01 last evidenced OFF; no fresh health probe or VM/database/service/infrastructure changes. TASK 029 Increment 02 deferred; Ranked remains locked.
+
+Documentation branch: docs/task-031-cp003-acceptance. Commit, push, PR review, separate Product Owner merge approval and remote main verification pending. No new governance decision or AGENTS.md modification required for this evidence update.
+
+Next exact step after documentation merge verification: proposed TASK 031.09 read-only audit of official EA GameEngine/RTS Release DSP and linker dependency inventory, remaining libraries and build order. Select the next independent target only after review. Do not repeat accepted Westwood builds without cause. Earlier CP002 and intermediate pending statements are historical; all runtime and release gates remain open.

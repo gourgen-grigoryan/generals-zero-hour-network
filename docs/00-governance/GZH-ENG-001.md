@@ -1,8 +1,8 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.9.0 | Date: 2026-12-01 | TASK 030–031
+Version: 1.10.0 | Date: 2026-12-01 | TASK 030–031
 
-Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 CP002 local static build and recovery accepted under DEC-0094/0095; runtime and release acceptance pending.
+Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 CP003 complete Westwood local static build and recovery accepted under DEC-0094/0095; executable linkage, runtime and release acceptance pending.
 
 ## Scope and authority
 
@@ -506,3 +506,82 @@ WWShade 23, WWAudio 19, WWDownload 4.
 
 Earlier pending TASK 031.05F statements are historical
 and superseded by this CP002 checkpoint.
+
+## TASK 031 CP003 - Complete Westwood static recovery acceptance
+
+Date: 2026-12-01. Authority: DEC-0094 and DEC-0095.
+Scope: local recovered static build only; no new architecture decision.
+Canonical main before this documentation update: dbbc7410a8b57ea949bdc48ef4d8f25797f50248 (CP002 PR #21 merge, operator verified local/remote).
+
+### Source and configuration baseline
+
+- Official EA baseline: 0a05454d8574207440a5fb15241b98ad0b435590.
+- Engine branch: gzh/task-031-wwdebug-compatibility.
+- Engine HEAD: 9f2fa28bce5cab9317172137e9c740647cc259d9.
+- Engine tree: 71cb6183a295571f72dc401ff3dadc438fbca5f4.
+- Nine local compatibility commits; 71 cumulative modified source paths.
+- CMake SHA256: 39e0570efa57e824bbc1673377119323161c38bc46498cc1e856a61908072cd2.
+- GenerateWWShade.cmake SHA256: a70660125c0e7c9443c8bd43ba81812df319f965b67b6d97150bd28dd714fac9.
+- Live engine source and configuration unchanged during full-chain recovery, per operator report.
+
+### Incremental implementation history
+
+- WWShade (TASK 031.06): 23 units, 52 warnings. Two files changed for string-literal const correctness and standard loop scope. The original EA shdpp executable was used locally; 46 pinned staged inputs (including the executable), 14 generated headers, repeated output hash equality. No shader placeholders. Initial whitespace gate and incomplete shader staging failures were corrected; failed evidence retained. Legacy executable safety is not independently established.
+- WWAudio (TASK 031.07): 19 units, 33 warnings. Eight files changed for C++ compatibility, Miles sample/stream volume-pan adaptation, callback signatures, and stream allocation candidate. Pooled reservation retained with separate stream allocation; static build only, runtime acceptance pending. DEC-0095 remains narrowly scoped; no new third-party implementation adopted.
+- WWDownload (TASK 031.08): four units, 37 warnings. One source file changed to pass mutable registry class strings to the Windows API. Original DSP SUBTRACT CPP /Fr reviewed; initial configuration gate and two C2664 errors resolved. Registry/network runtime not tested.
+
+### Full-chain local recovery
+
+The isolated operator recovery started with the exact EA baseline and verified all later commits absent. Four incremental bundles imported sequentially. All 71 source postimages and 46 shader inputs matched; all 14 generated shader output hashes matched the accepted WWShade evidence. CMake configured successfully and Ninja completed 436/436 actions; 288 unique compile commands. Ten static libraries built in one recovered configuration, MSVC 19.44.35228.0, Windows x86 Release, C++20, /MD.
+
+| Recovery stage | Commit | Cumulative commits since EA | Archive SHA256 |
+|---|---|---:|---|
+| GZH-TASK031-CP002.zip | 3693718242a26afde0af02c7e6265e6d3d896ff9 | 6 | 38c7a2fcc5bc20f840b0d07829c60d30eb07d7aa5f9f68af7f7c426d8d5c4bd5 |
+| GZH-TASK031-WWSHADE-06F.zip | 9a784fe336eed8ccf8fa5e7240bce690c91e3778 | 7 | 210871f542d057f8ee893569b6be0bdedc5b67b9f0c433e20806bb9f7a2dc304 |
+| GZH-TASK031-WWAUDIO-07F.zip | 2cb4870fe16ee440b897ec22f92856529c8bb6b2 | 8 | 82cf299ca76b347f08dce50ab24c64cd5f5df6c99596caf1a2922469d509a224 |
+| GZH-TASK031-WWDOWNLOAD-08F.zip | 9f2fa28bce5cab9317172137e9c740647cc259d9 | 9 | a94411a3db50fb9cbd5062032e3362006a1347b9949ef11c53cefed1aabb046d |
+
+Bundle SHA256 values (in the same order):
+
+- bfe5edfedbd0d1ab9df8e9c16044f02282605fb11d479e9548d41b263ccdbd1a
+- adb9007df8589f7db7bf94ef60c77aa35a90544f530d09d6029b90648e582d57
+- f9b818ab538e4bfce83ddb892125e38a87cbcba2e26c2e31bd3a5c1ab5a0bd00
+- 42355962cf67408f680cf2e2568400248ae8f29125dd12912012377f39daff36
+
+### Recovered static artifact inventory
+
+| Artifact | Objects | Bytes | SHA256 |
+|---|---:|---:|---|
+| GZH_MilesLoader.lib | 1 | 73448 | 24f8c8918280b33a17a20a2073117f2e14aa476de17dd4919454f90d44ea38fa |
+| WW3D2.lib | 109 | 8914012 | 7a6e2077952f9ba98083d9f7ef006e739d1b3366ed895923e6e853601ec4d53b |
+| WWAudio.lib | 19 | 957782 | ab4aa0190d31607ab28cfab6bf6e192d7b976b703e88a74c485d86dc4a3d0d1a |
+| WWDebug.lib | 3 | 176700 | 60dea470010e867aba3bf6ea9b0f94dfc4b1908cfa9c8ab79ee30fe5c6438896 |
+| WWDownload.lib | 4 | 145736 | bce04e50e93fc36e769da9e11179ad18148dba511c7b810b2cb2cfa12ba0f2a9 |
+| WWLib.lib | 80 | 1312706 | 7db995c9f652dca3c038d13c5faa1aa4932fbe0d91bd5d10826ca1062b3dd54a |
+| WWMath.lib | 35 | 1142344 | f88ba5d64728d0c1f7f5160694be63f7b76a62ac548c930f351bebdf17bce776 |
+| WWSaveLoad.lib | 12 | 595738 | 09a7e3357c7b1032b9d821caff0c90277fc510073841a3a890f2b56b175711cb |
+| WWShade.lib | 23 | 1235300 | bd5d5648ffaea8529480cf93e27010923be251526d553e456a94347c584b248f |
+| WWUtil.lib | 2 | 21246 | c6ee784a250cc8f9886cc34267326cdaaa223cff5b718a8e1ac78e573bf772c4 |
+
+Total: 10 libraries, 288 x86 COFF objects, 14575012 bytes. Westwood coverage is 287/287 units (100%), 9/9 libraries; the additional Miles Loader is outside the Westwood denominator. Zero compiler errors; 518 warnings. All recovered library hashes and member inventories independently checked. All ten recovered archive hashes differ from their prior individual builds; bit-for-bit binary reproducibility is not established.
+
+Warning inventory: C4996=396, C4005=72, C4838=20, C4731=20, C4477=4, C4018=3, C4474=1, C5033=1, C4244=1. Review frame-pointer/register warnings, format mismatches, narrowing, macro redefinitions and other diagnostics before runtime acceptance. Warning count matches the earlier cumulative static builds; this alone is not proof of semantic equivalence.
+
+### Recovery package and independent evidence
+
+- Local archive: E:/GZH-BuildLab/TASK-031/checkpoints/GZH-TASK031-CP003.zip.
+- Size: 14663007 bytes; SHA256: ea7586f42fe4297a93a01ede6bf5b751958d1ba397a206c5891e7e17910c02a4.
+- 66 ZIP entries, CRC pass; 65/65 manifest hashes verified independently.
+- Four parent checkpoint archives byte-identical to prior evidence. Their manifests, bundle headers and pack checksums verified; the exact source postimage inventory, seven configuration files, shader output hashes and 288 recovered COFF object headers checked against the archived evidence.
+- Full-chain import, source recovery and fresh compilation are operator-executed on the same Windows host. No independent off-host import or compilation performed.
+- Recovery requires exact EA baseline and reachable objects, approved local DX8 SDK and compatible toolchain. Archive is not authorized for public distribution.
+
+### Outstanding gates and next engineering step
+
+- No final executable linkage, Miles linkage, runtime, registry API execution, off-host recovery, or original gameplay regression acceptance.
+- WWAudio risks: extra physical sample capacity, streamed filter routing, device close/reopen, loader lifecycle and ABI, stream open failure/retry. Trusted DLL path, mandatory export checks, callbacks and actual audio regression remain open. No silent missing-audio fallback counts as acceptance.
+- DirectX final linkage, licensing, original graphics/audio/video, offline modes, save/replay, LAN, synchronization and gameplay regression remain open. No distribution or production authorization.
+- Canonical documentation only; no engine source, binaries, proprietary DLLs, SDK or archives uploaded. No new VM, database, service or infrastructure changes.
+- Next after CP003 documentation PR approval, merge and remote verification: TASK 031.09, proposed read-only inventory of remaining official EA GameEngine/RTS project dependencies and build order. Review actual Release DSP/linker configuration and unresolved dependencies before selecting the next target. Do not repeat accepted Westwood builds without a technical reason.
+
+CP002 and intermediate pending WWShade/WWAudio/WWDownload statements are historical and superseded for local static build/recovery status only. Existing authority, legal and runtime gates remain unchanged.
