@@ -1,6 +1,6 @@
 # GZH Project Handover
 
-- Checkpoint date: 2026-12-02
+- Checkpoint date: 2026-12-03
 - Last evidenced implementation integration: `60ffff397d56da826f0b1621381503be6aa549cc` (TASK 029 Increment 01, PR #10, Migration 009); this update is documentation-only.
 - Repository: `https://github.com/gourgen-grigoryan/generals-zero-hour-network`
 - Windows workspace: `C:\Users\gourg\Documents\Generals Zero Hour Network`
@@ -8,6 +8,8 @@
 - Canonical charter, decision register and reconciliation ledger remain authoritative. This checkpoint supplements them; it does not replace their history. Read current HEAD and the canonical documents at the beginning of each new chat. Update this handover at substantive checkpoints and commit/push it. Do not assume chat memory is complete.
 
 ## Approved direction and scope
+
+Current controlling continuation: see TASK 031.16 below and GZH-ONLINE-SDK-001. The pre-DEC-0094 suspension and earlier next-step statements in historical sections do not prohibit the approved independent TASK 031 build; original behavioral and legal restrictions remain.
 
 Current scope clarification: DEC-0094 establishes the independent official EA source foundation. DEC-0092/0093 are retained as historical TASK 030 POC authority. Approved native gameplay, regression, security and licensing requirements remain applicable. See the latest TASK 031 transition below.
 
@@ -813,3 +815,14 @@ Current continuation:
 - GZH-DEV-01 last evidenced OFF; no fresh health check.
 - TASK 029 Increment 02 deferred; Ranked remains locked.
 - No infrastructure, production or distribution changes.
+
+## TASK 031.16 — Current continuation checkpoint (2026-12-03, Asia/Yerevan)
+
+- Last operator-verified canonical main: `cfb03c02cb3c65d55268466f4973a1620366ea89`, PR #27 merged, clean local/main and live remote matched, no open PRs at preflight. Documentation review branch proposed: `docs/task-031-16-independent-online-checkpoint`. Commit/push/PR/merge not performed at preparation; separate Product Owner merge authorization required.
+- Accepted local engine baseline: `2fd4e60180fad4203246d36e8842ea7aaeddea4a`, tree `dc2fef9a0558f2032f85e048b5ccda849527b0b4`, branch `gzh/task-031-16-integrated`. Local lab `E:/GZH-BuildLab/TASK-031`; evidence `evidence/task16`; verify exact worktree path via git worktree list before any write. Protected CP003 checkout and prior accepted worktrees retained; no canonical engine upload.
+- TASK 031.13A P1C: 544/578 Engine units; 34 GameSpy first missing-header blockers. TASK 031.13B and 031.14 A: research only; no SDK adoption. B R04 95/102 superseded by 031.15 Device/media 102/102 slots (103 objects). C-P2 LZHL scoped local link/test acceptance; 031.16 integrated EAH/NOX fixes tested. D resource/debug/profile/version helpers retained, version inputs open. Raw Benchmark 12/12 reported tests, no calibrated legacy adapter. Detailed pins, hashes, acceptance boundaries and residual obligations: GZH-ENG-001 v1.15.0.
+- Integrated archive `GZH-TASK031-16-INTEGRATED-CANDIDATE.zip`, SHA-256 `060a5dca2f28bf24ce706765dd95d2b876533cb5a381455de4f0f7f1f1a2c363`; prior manifest 145/145 verification. Integrated library counts 544 Engine, 103 Device, 14 Compression, five raw Benchmark. Tracked compilation inventory 964/998 = 96.59%, not total project completion. No final RTS.exe; diagnostic link LNK1120, 256 unique unresolved / 705 occurrences. WinMain missing SafeDisc header; preserve protection and lawful launch path. DirectX final-use inputs, CameraShaker allocator, RunBenchmark calibration, version metadata, historical EA NOX interoperability and actual game regression open.
+- Product Owner approved independent EA engine -> independent interfaces -> GZH Online SDK -> GZH Backend. Historical SDK search stopped; no community code adoption outside existing narrow Miles exception. Full original startup (splash, EA animation, complete cinematic with synchronized audio, original skip behavior, loading, animated menu/music and clean exit) mandatory, subject to existing rights constraints. No launcher GUI. Preserve original Single Player, Skirmish, LAN, replay/save, balance and native Online requirements. Original user video is a visual reference, not authenticated build identity or runtime evidence for this candidate.
+- DEC-0097 remains authoritative: ChatGPT prepares specifications, independently authored candidates and review; Operator executes local scripts/canonical Git; optional Codex owns disjoint bounded work only after checkpoint closure. Do not wait for quota reset. No concurrent edits to shared checkout/paths; exact baseline and reviewed diff required. No Codex task started in this preparation. Future repository separation is conditional only; no new repo created or source uploaded. Existing private-repository requirement retained; visibility must be verified before sensitive content publishing.
+- Changed canonical documentation paths in candidate: GZH-ENG-001.md, GZH-PROJECT-HANDOVER.md, Decision Register, new GZH-ONLINE-SDK-001.md. No SQL, service, game source, SDK, binary, archive or infrastructure changes. Last evidenced DB migration 009; GZH-DEV-01 OFF at last host check; PostgreSQL/Identity/Lobby last active at TASK029 acceptance; no fresh probe. Full backup restore open; TASK029 increment 02 deferred, Ranked locked, no trusted gameplay evidence or official MMR writer.
+- Next exact step: review documentation-only patch and verify actual baseline, commit/push/PR using GitHub CLI, obtain separate merge approval, merge with reviewed head and verify local/remote main. Then begin proposed TASK-031.17 first core-separation slice in an isolated worktree pinned to 031.16. Inspect actual PeerDefs.h, BuddyThread.h, Recorder.cpp, UserPreferences.cpp, GameLogic.cpp, CommandXlat.cpp and declaration/definition consumers; implement only evidence-backed provider-neutral extraction, compile affected originals and reverse include closure. See GZH-ONLINE-SDK-001 for scope and stop conditions. Independent remaining link issues can proceed with disjoint ownership and authorization. Do not re-run completed audits or invent recovered unit counts. No runtime launch before approved lawful build/test gate.
