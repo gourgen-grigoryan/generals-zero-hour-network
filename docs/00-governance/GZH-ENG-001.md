@@ -1,8 +1,8 @@
 # GZH-ENG-001 — Controlled GameEngine Feasibility Assessment
 
-Version: 1.14.0 | Date: 2026-12-02 | TASK 030–031
+Version: 1.15.0 | Date: 2026-12-03 | TASK 030–031
 
-Status: TASK 030 historical POC build and startup/menu PASS within limited scope; full regression and release not accepted. TASK 031 CP003 complete Westwood local static build and recovery accepted under DEC-0094/0095; executable linkage, runtime and release acceptance pending.
+Status: TASK 030 historical POC only. TASK 031.16 integrated partial x86 build and link diagnostics accepted locally; 964/998 tracked units, full RTS.exe link and runtime pending. Current continuation is the final section.
 
 ## Scope and authority
 
@@ -858,3 +858,63 @@ GameEngine static library creation or executable linkage.
 
 Aggregate accepted foundation inventory remains:
 14 isolated static candidates, 318 library units.
+
+## TASK 031.13–031.16 — Consolidated local engineering acceptance (2026-12-03)
+
+Authority: DEC-0090/0091/0094–0099 and the subsequent controlled decisions recorded in this documentation candidate. Canonical pre-update baseline `cfb03c02cb3c65d55268466f4973a1620366ea89` (PR #27, operator verified local/remote, clean; no open PRs at preflight). Historical pending steps above are superseded for current continuation only. Local candidate acceptance is not canonical merge, final executable linkage, game runtime, legal clearance or production release.
+
+### Accepted and historical candidates
+
+| Stage | Local commit | Scope and outcome |
+|---|---|---|
+| 031.13A R3/P1A/P1B | `d688f04c495af3d121c25f5f3819e6b1b1b46505` (R3); `efdecfa1ffbbe8db3ae0d20d4e76c9385a9dea36` (P1B) | Legacy hash compatibility and incremental compile-only recovery; P1B 543/578. Earlier intermediate diagnostics retained. |
+| 031.13A P1C | `d34cedd91d94fa8ea9f161d55040f3977f1157ed` | 544/578 compile-only; 34 first missing-header failures; genuine GUIUtil starting-cash fallback correction. Focused hash/allocator/GUI/RNG evidence reviewed; no full-game regression. |
+| 031.13B P0 / 031.14 A-P1/R1 | Research only | Historical GameSpy graph and API/provenance review; 34 blocked units, 13 include sites, 4 first missing headers. SDK API/ABI differences and file-level rights gaps remain; no SDK adoption. |
+| 031.14 B R04 | `d69160bd5522bdcb76b9b634fad7c54ba29ae8fc` | 95/102 Device slots compile-only; seven dependency-first failures. Superseded by media candidate. |
+| 031.14 C-P2 | `4e5ce2467b0bde9928a35de19219797df25b5439` | Author LZHL adaptation and genuine EA wrapper linked in isolated fixtures; three byte-identical author payload vectors. Historical EA NOX golden interoperability open. |
+| 031.14 D | `eeb6e64f8467c21b09f3f7b87d54f1cb196f648c`; `b2e51688d6e425f439e7a038568a4a54357d6a11` | Original resource, debug/profile archives and two version helpers; version helpers not executed; WinMain remains blocked. |
+| 031.15 | `171dd0b3861b83085264aefc5c5e1bda9c89c93e` | 102/102 Device slots, 103 physical library members including media decoder; separate WindowVideoManager object. Isolated media playback/decoding evidence accepted, not in-game runtime. |
+| 031.16 | `2fd4e60180fad4203246d36e8842ea7aaeddea4a` | ACCEPTED FOR INTEGRATED PARTIAL BUILD AND LINK DIAGNOSTICS SCOPE. |
+
+P1C tree `ebe6e31420570a96ece049990f93a5b48a3c4aed`; C-P2 tree `d7e3538ea7e0031c82f514dffe307c6cb824e540`; media tree `e992d3cc8846fad03ef688db12faa65705a48e41`; integrated tree `dc2fef9a0558f2032f85e048b5ccda849527b0b4`, branch `gzh/task-031-16-integrated`. Protected source checkout remains at CP003 `9f2fa28bce5cab9317172137e9c740647cc259d9` per local evidence. No engine source commits are published to canonical GitHub.
+
+### GameSpy research disposition
+
+The original EA workspace references five GameSpy projects but lacks the SDK payload. P1C first errors: Peer 24, GP 6, GHTTP 3, GPersist 1. Historical GP subset: 15 GP + 19 support C units, 40 headers, three included Win32 C fragments, one root notice; 78 selected entries. Rights review: 48 attribution-signaled entries, 26 root-only, two RSA, one mixed-origin and one root notice. Root BSD-3-Clause notice alone does not settle every exact-file rights question. GP API arity and callback/lifecycle mismatches, Peer socket/callback ownership, GHTTP length ABI, stats time/ownership and the unverified historical SDK provenance remain recorded. No historical SDK production or local adoption accepted. TheAssemblyArmada and TheSuperHackers SDKs remain research references only; no new SDK search or implementation import. Supersede the conditional historical SDK recovery direction for future implementation, not the research evidence or original behavioral requirements.
+
+### Compression and media
+
+LZHL: author October 1998 CUJ archive, nested `ignatch.zip` SHA-256 `1b8d69e0709e5ad294ab610f9c2bea5ba5c6d36d365569b832d9e5e851a546f9`; seven core files carry explicit grant, four directly included tables have no individual grant. Controlled local evaluation approved on the same-archive inclusion basis; exclude TCP demo/sample; retain notices and mark modifications. No distribution clearance. No historical EA NOX vector found in bounded scan (32 BIG archives, 26,260 member prefixes). The C-P2 author reference comparison is not proof of historical EA interoperability.
+
+Bink P3 found the local retail runtime but no matching approved SDK header/import library; historical blocker retained. TASK-031.15 independently authored FFmpeg integration replaced the SDK-specific player, not the original video content. FFmpeg 9.1 configured shared, GPL/nonfree/version3 disabled, Bink video and DCT/RDFT audio decoding enabled, network disabled. Source archive SHA-256 `1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433`; supplied signature verified against supplied key in prior review; trust/redistribution obligations remain separate. Five x86 FFmpeg DLLs/import libraries; no Bink SDK import in inspected media artifacts. Isolated witnesses reported 2,170 decoded frames across three original BIK fixtures, first-frame/full PCM fingerprint checks against reference CLI, four pixel formats, seek/loop and invalid input handling. Actual fixture assets were not supplied for independent replay. RDFT runtime, full game A/V sync, focus/pause, device/provider lifecycle and original startup remain unverified. Do not infer complete media runtime from isolated witnesses.
+
+### Integrated candidate results
+
+MSVC 14.44.35207, Windows SDK 10.0.26100.0, x86 Release C++20 /MD. GameEngine available archive 544 members (including media WindowVideoManager replacement), Device 103 members (102 slots + helper). Compression.lib 14 physical members (three LZHL, three newly compiled, eight unchanged EAC); raw Benchmark library five members. EAH capacity/expansion and NOX bounded block output/completion handling corrected; targeted logs report 4,096-byte EAH payload from 4,131-byte frame, guards, metadata, 13 tags and byte-identical author multiblock NOX payload. Do not treat targeted tests as exhaustive malformed-data safety or historical compatibility. Benchmark 12/12 reported pass; raw medians 526.99 M integer iterations/s, 257.77 M floating-point iterations/s, 15.10 logical GB/s; memory within-run CV 12.47%; legacy RunBenchmark calibration remains open. Rebuilt original resource, debug/profile and version helpers retained; version generation not executed.
+
+Tracked compilation accounting: 318 foundation units + 544/578 Engine slots + 102/102 Device slots = 964/998 (96.59%). This is the established scoped accounting, not total project percentage or a single fresh integrated build of 964 units; extra helpers and other auxiliary units not added to the denominator.
+
+Actual combined diagnostic DLL link (normal MSVC CRT, explicit available Engine archive replacing obsolete autolink name only for this diagnostic) ended LNK1120: 256 unique unresolved symbols, 705 LNK2001/LNK2019 occurrences. No usable DLL or RTS.exe. GameSpy-dependent omitted original units account for many downstream core, replay, preferences and menu symbols; exact provider attribution for every name is not established. WinMain.cpp C1083 on Common/SafeDisc/CdaPfn.h. Other blockers: exact authorized d3d8/d3dx8 final-link inputs, CameraShaker static allocator, calibrated RunBenchmark, reviewed version metadata. Preserve authorized edition-specific launch/protection requirements. No protection bypass, fabricated SDK, fake scores, missing-feature stubs or omitted required units to force a link. Historical EA NOX compatibility and final game runtime also remain open.
+
+### Recovery and review references
+
+The following local archive SHA-256 values were recomputed during documentation preparation; ZIP CRC checks passed. Prior independent artifact/manifest reviews retain their original scope. No fresh Windows build, full Git-tree reconstruction or game execution in this documentation preparation. Local evidence and archives must not be published to canonical GitHub.
+
+| Archive | SHA-256 |
+|---|---|
+| `GZH-TASK031-13A-R4-P1C-VALIDATION.zip` | `259a440b390d6f3f0373d0261005af9f35fae2d84beac672530ed981ddacadb3` |
+| `GZH-TASK031-13A-R4-P1C-OBJECTS.zip` | `f6971edf7b32cc1612047cce7daa98a8860ffe55399a2dc442c297e91f2f2ff4` |
+| `GZH-TASK031-13A-R4-P1C-REGRESSION-BINARIES.zip` | `c8793b3553337dac328e0e3e6654e602581f61f344cdc5f9546880fbacffef4b` |
+| `GZH-TASK031-13B-P0-GAMESPY-AUDIT.zip` | `d65550084c5e4ff2101cdbc7e03d91125dc04bdf43a318bd63735faee7f673eb` |
+| `GZH-TASK031-14-INDEPENDENT-BUILD-SAFE-CHECKPOINT.zip` | `35c692fbc725ed30d9b7b8dc3f2a331634c1cb840ba726c9d00513608cdcf012` |
+| `GZH-TASK031-14-INDEPENDENT-BUILD-SAFE-CHECKPOINT-BINARIES.zip` | `138f5bbdf94a45f751f4b086cdb1b0b55c50d25b95439c238f151ca54fbc7ebd` |
+| `GZH-TASK031-14-B-R04-DEVICE-CANDIDATE.zip` | `c157c4dbf5065d4d1d9aea84315ce798243b9bfbf442dea71894eee8091df2a6` |
+| `GZH-TASK031-14-C-P2-LZHL-CANDIDATE.zip` | `3135a81f7707a628411b96630eee95c1d8222d315b9e8a07d8716e32b4e3837b` |
+| `GZH-TASK031-15-MEDIA-CANDIDATE.zip` | `239d0b959de8bee3e8543608a40b95f3f9cb3a5236ea2acc06896786075fb3b9` |
+| `GZH-TASK031-16-INTEGRATED-CANDIDATE.zip` | `060a5dca2f28bf24ce706765dd95d2b876533cb5a381455de4f0f7f1f1a2c363` |
+
+Integrated manifest 145/145 previously independently matched; report, patch, handover, symbol JSON and manifest matched archived counterparts. Patch SHA-256 `f154f0c234f26434cf06fe6453e902b303f065056223eac30c34cac3a079e782`; unresolved inventory SHA-256 `9473eaa026d874c76aebb43a4ee44672fc0794b7d66a18228b1bc12c8aa602cd`. Local evidence directory `E:/GZH-BuildLab/TASK-031/evidence/task16`. No new database, VM, service or infrastructure work. Last evidenced Migration 009; GZH-DEV-01 last evidenced OFF; services last active at TASK029 validation; no fresh probe. Increment 02 deferred, Ranked locked, full restore open.
+
+### Current engineering direction
+
+First independent executable and original startup remain the primary milestone. Follow [GZH-ONLINE-SDK-001](GZH-ONLINE-SDK-001.md): independent provider-neutral interfaces, project-owned native Online SDK and first-party backend. No dependency on GameSpy in final architecture. First slice is focused core separation at the integrated pin; verify actual source/consumer types and include closure, preserve behavior and only replace genuine provider operations with real implementation. No requirement to finish unrelated future competitive features before startup unless necessary for a genuine dependency. ChatGPT/Operator and bounded Codex work may proceed in separate worktrees with non-overlapping ownership under DEC-0097. Keep all existing review, evidence, license and runtime gates. Next exact action after documentation PR merge verification: inspect the integrated source declarations and uses listed in GZH-ONLINE-SDK-001, prepare the smallest justified source change, and compile its affected genuine x86 units. Do not repeat completed SDK research or accepted builds without technical cause.

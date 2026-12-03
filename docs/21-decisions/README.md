@@ -2,7 +2,7 @@
 
 Document ID: GZH-DEC-REGISTER
 
-Version: 1.14.0
+Version: 1.15.1
 
 ## Purpose
 
@@ -364,6 +364,40 @@ release acceptance.
 
 DEC-0090, DEC-0091, DEC-0094 and DEC-0097 remain mandatory.
 
+## Post-0099 engineering decisions (2026-12-03)
+
+The following IDs are assigned in this documentation candidate to preserve the conversation decisions and their history. Approval of direction is not implementation, legal, runtime or release acceptance. DEC-0090/0091/0094–0099 remain authoritative.
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0100 | Future repository separation | APPROVED | Direction only: separate private engine and build-system repositories when lawful and ready; canonical backend/governance remains separate. No repository creation, source upload or visibility change authorized by this record. |
+| GZH-DEC-0101 | Conditional independent historical GameSpy SDK adaptation | SUPERSEDED | Earlier recovery direction subject to source rights and API/ABI gates; superseded for future implementation by DEC-0106. Research evidence preserved; no adoption accepted. |
+| GZH-DEC-0102 | Synchronized ChatGPT/Operator and Codex continuation | APPROVED | Operational clarification of DEC-0097; no new governance waiver. Disjoint worktrees, shared pinned baseline, incremental evidence and separate review/merge; continue without waiting for Codex quota. |
+| GZH-DEC-0103 | Controlled author LZHL core evaluation | APPROVED | Local evaluation only, October 1998 author archive; seven granted core files and four included tables on reviewed same-archive basis. Exclude demos, retain notices and mark changes; distribution rights and historical EA NOX golden compatibility open. |
+| GZH-DEC-0104 | Independent FFmpeg media integration | APPROVED | Independently authored player/decoder integration with official FFmpeg, no Bink SDK or community implementation adoption; original media behavior and all rights/regression gates retained. |
+| GZH-DEC-0105 | Complete original startup sequence preservation | APPROVED | Full original splash, EA animation, intro cinematic, audio/video sync, original user skip behavior, loading and animated menu/music; no deliberate shortening or standalone launcher. Subject to lawful asset use and release rights. |
+| GZH-DEC-0106 | Independent GZH Online SDK architecture | APPROVED | EA GameEngine -> provider-neutral interfaces -> project-owned native GZH Online SDK -> GZH Backend. Final GameSpy dependency removal; no new SDK searches/adoption; preserve original game behavior. |
+
+DEC-0106 clarifies DEC-0065/0068: preserve verified original behavior and data contracts, not the historical vendor API where an approved independent interface is required. DEC-0094 already authorizes independent engine development; older full-rebuild suspension language is historical for the approved TASK 031 scope. DEC-0069 and the narrow DEC-0095 exception remain in force. No fake providers, forced feature removal, unauthorized protection changes, external credential redirection, unapproved dependency adoption, paid infrastructure or production authorization. Transport/library choices beyond existing approved contracts remain design candidates. See [GZH-ONLINE-SDK-001](../00-governance/GZH-ONLINE-SDK-001.md) and [GZH-ENG-001](../00-governance/GZH-ENG-001.md) for evidence and gates. DEC-0102 records the approved operational direction without changing AGENTS.md or DEC-0097 responsibility and quality gates.
+
+## Temporary Public Repository Visibility
+
+| ID | Decision | Status | Qualification |
+|---|---|---|---|
+| GZH-DEC-0107 | Temporary Public Repository Visibility | APPROVED | Temporary exception to DEC-0009; final private repository requirement retained. |
+
+Product Owner explicitly approved temporary PUBLIC visibility
+on 2026-12-03 (Asia/Yerevan), with later restoration to PRIVATE.
+No restoration date has been established.
+
+This exception permits the reviewed documentation-only checkpoint
+to proceed. It does not authorize publication of secrets, player
+data, proprietary SDKs, binaries, isolated engine source or
+recovery archives. Review future publication scope separately.
+
+DEC-0009 remains the final visibility requirement. Changing
+visibility later cannot guarantee removal of third-party copies.
+
 ## Status History
 
 - Version 0.1.0: initial decisions 0001–0009; 0008 and 0009 originally PROPOSED. Original record remains in Git history.
@@ -401,6 +435,10 @@ DEC-0090, DEC-0091, DEC-0094 and DEC-0097 remain mandatory.
 - Version 1.13.0: added approved DEC-0098; final integration pending.
 
 - Version 1.14.0: added approved DEC-0099; controlled adapter implementation and compatibility validation pending.
+
+- Version 1.15.0 (2026-12-03): records DEC-0100–0106, scoped local engineering decisions and superseded historical SDK direction; no final executable, runtime or release acceptance.
+
+- Version 1.15.1 (2026-12-03): records DEC-0107, temporary PUBLIC visibility exception; final PRIVATE requirement retained.
 
 ## Next Step
 
