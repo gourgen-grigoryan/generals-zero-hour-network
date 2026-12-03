@@ -826,3 +826,14 @@ Current continuation:
 - DEC-0097 remains authoritative: ChatGPT prepares specifications, independently authored candidates and review; Operator executes local scripts/canonical Git; optional Codex owns disjoint bounded work only after checkpoint closure. Do not wait for quota reset. No concurrent edits to shared checkout/paths; exact baseline and reviewed diff required. No Codex task started in this preparation. Future repository separation is conditional only; no new repo created or source uploaded. Existing private-repository requirement retained; visibility must be verified before sensitive content publishing.
 - Changed canonical documentation paths in candidate: GZH-ENG-001.md, GZH-PROJECT-HANDOVER.md, Decision Register, new GZH-ONLINE-SDK-001.md. No SQL, service, game source, SDK, binary, archive or infrastructure changes. Last evidenced DB migration 009; GZH-DEV-01 OFF at last host check; PostgreSQL/Identity/Lobby last active at TASK029 acceptance; no fresh probe. Full backup restore open; TASK029 increment 02 deferred, Ranked locked, no trusted gameplay evidence or official MMR writer.
 - Next exact step: review documentation-only patch and verify actual baseline, commit/push/PR using GitHub CLI, obtain separate merge approval, merge with reviewed head and verify local/remote main. Then begin proposed TASK-031.17 first core-separation slice in an isolated worktree pinned to 031.16. Inspect actual PeerDefs.h, BuddyThread.h, Recorder.cpp, UserPreferences.cpp, GameLogic.cpp, CommandXlat.cpp and declaration/definition consumers; implement only evidence-backed provider-neutral extraction, compile affected originals and reverse include closure. See GZH-ONLINE-SDK-001 for scope and stop conditions. Independent remaining link issues can proceed with disjoint ownership and authorization. Do not re-run completed audits or invent recovered unit counts. No runtime launch before approved lawful build/test gate.
+
+### Repository visibility clarification
+
+- DEC-0107 approved by Product Owner on 2026-12-03.
+- Canonical repository PUBLIC; temporary exception to DEC-0009.
+- Final PRIVATE requirement retained; restoration date pending.
+- Reviewed documentation-only publication authorized.
+- No engine source, binaries, SDKs, recovery archives,
+  secrets or private player data publication authorized.
+- Visibility was not changed during this checkpoint.
+- Documentation merge and remote verification remain pending.
