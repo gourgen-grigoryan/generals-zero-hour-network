@@ -1567,3 +1567,233 @@ primary engineering milestone.
 This section records pre-commit documentation state.
 Canonical commit, push, PR and merge verification
 must be completed separately.
+
+---
+
+## TASK-031.17P - Native Lobby and Membership Checkpoint
+
+Date: 2026-12-04.
+
+Canonical pre-update main:
+9efc044a317c33c050f8f39b1e5ce6d390924c42
+
+PR #30 merged and independently verified.
+TASK-031.17O canonical checkpoint is closed.
+
+### Accepted local Engine checkpoints
+
+17P.02-R1 - Bidirectional native session handover.
+
+Commit:
+7237c21ea8a72ad85a59ae30d2567dc74dece18a
+
+Tree:
+c7355bf89eef8db80fcb1bdc55a911921142592e
+
+Parent:
+cdf2ae8eb42b869187180e14330a9b69b2518bf2
+
+Branch:
+gzh/task17p-lobby-handover-r1-local
+
+Linux functional fixture: 57/57 PASS.
+Windows x86 functional fixture: 57/57 PASS.
+Production library link and idle probe: PASS.
+Four fixture sessions revoked once each.
+
+Two lifecycle source files modified.
+60 insertions, three deletions.
+
+Evidence SHA256:
+3baaf72e92187e7c6f4c1ccf164629ac8f3533d9b4aff7e7829bced0a67e7f0e
+
+Independent evidence hashes: 18/18 MATCH.
+
+Accepted lifecycle library SHA256:
+7b1187db5b65c9a850a07416c515267baedec622445219cda29f9aa1538594ee
+
+17P.03-R1 - Native Lobby Discovery UI.
+
+Commit:
+ec81fe5cfffc07ba68887acc742b6d6e13b180eb
+
+Tree:
+eee25d59fe8db812aef961df20e1309b83fbc4b2
+
+Parent:
+7237c21ea8a72ad85a59ae30d2567dc74dece18a
+
+Branch:
+gzh/task17p-lobby-render-r1-local
+
+Accepted local worktree:
+E:/GZH-BuildLab/TASK-031/worktrees/task17p-lobby-render-r1-local
+
+Three original source files modified:
+WOLWelcomeMenu.cpp, WOLLobbyMenu.cpp and Shell.cpp.
+
+258 insertions, 1817 deletions.
+Windows x86 Release compilation: 3/3 PASS.
+Welcome and Lobby callback symbols: 18/18 verified.
+Zero compiler errors; four warnings.
+
+Evidence SHA256:
+b729bf87451280391ab5e58e6c9e562c04cd24689b4063185de022f281d3152d
+
+Independent evidence hashes: 19/19 MATCH.
+
+Operator local HEAD, tree, parent, source blobs
+and exact change scope verified.
+Accepted worktree clean.
+
+Implementation includes native Custom Match navigation,
+player and room discovery rendering, asynchronous
+Refresh, Back/Escape and bounded session ownership
+transfer to and from Welcome.
+
+Host and Join remain temporarily disabled.
+No actual game UI runtime acceptance.
+
+Known deferred linker dependency:
+TheLobbyQueuedUTMs and its legacy PeerResponse
+consumer in WOLGameSetupMenu.cpp.
+
+No fabricated legacy events or SDK types.
+
+### Approved membership architecture
+
+Product Owner approved Variant C on 2026-12-04:
+Authenticated Room Membership Query.
+
+TASK-031.17P.04A.01 specifies:
+GET /v1/rooms/membership
+
+Use the existing Identity bearer token.
+Return HTTP 200 with room_id null or the actual
+room UUID for the authenticated player.
+
+Errors never establish absence of membership.
+
+The operation reuses the existing transaction,
+advisory lock and presence maintenance.
+Maintenance may update presence, reap expired
+membership, reconcile rooms and emit events.
+
+No direct create, join or leave operation is
+performed by the new endpoint.
+
+No new database migration is required by
+the reviewed implementation.
+
+The response is a point-in-time observation,
+not proof of a specific mutation outcome.
+No automatic retry of an ambiguous mutation.
+No automatic leave for initial reconciliation.
+
+### TASK-031.17P.04A.02 - Backend candidate
+
+Review branch:
+feat/task-031-17p04a-room-membership
+
+Production file:
+src/server/lobby_service/service.py
+
+Original Git blob:
+b85b8d8427643beb3466344fcb0db32f53cadff5
+
+Reviewed candidate Git blob:
+bf271be0e7e2b6c12c6a1fa3c43a415953d8477c
+
+Production change: two insertions, zero deletions.
+
+Add automated isolated contract tests and
+MEMBERSHIP-CONTRACT.md alongside the service.
+
+Candidate archive SHA256:
+df65b0ac05c3a961d7dda1ae6f33456b2839e4e0ce8dd963da425a4312ed1050
+
+Windows evidence archive SHA256:
+0f55ea067b632a5f61828d9683c432bc40512e5edba8d386c0ac823524cd2678
+
+Independent candidate manifest: 5/5 MATCH.
+Independent evidence manifest: 3/3 MATCH.
+Linux isolated contract tests: 14/14 PASS.
+Windows isolated contract tests: 14/14 PASS.
+
+Production handler, actor, dispatch and membership
+query exercised with mocked external dependencies.
+
+Actual PostgreSQL transaction, advisory lock,
+expiry maintenance and live Identity integration
+are not established by this isolated suite.
+
+No live deployment, service restart, migration
+or new real backend account creation performed.
+
+Status:
+ACCEPTED FOR ISOLATED CONTRACT VALIDATION ONLY.
+
+### Cumulative engineering coverage
+
+Foundation: 318/318.
+GameEngine: 564/578.
+GameEngineDevice: 102/102.
+Combined: 984/998 tracked units (98.60%).
+
+Recovered original GameEngine units: 20/34.
+Remaining original units: 14.
+
+WOLLobbyMenu.cpp is the newly recovered original unit.
+Previously accepted recompiled units are not counted twice.
+
+Historical unresolved linker symbols: 256.
+Fresh consolidated link measurement required.
+
+Independent RTS.exe and actual original startup
+remain pending. Compilation coverage is not
+total project completion.
+
+### Governance and continuation
+
+Canonical repository remains temporarily PUBLIC.
+Engine source, binaries and local evidence archives
+must not be published.
+
+Only reviewed first-party backend implementation,
+contract tests and documentation belong in this PR.
+
+Migration 009 remains the last evidenced baseline.
+Current backend uptime not independently established.
+Ranked remains locked.
+Codex usage: zero.
+
+Complete this checkpoint review, commit, push,
+PR, separate Product Owner merge authorization
+and canonical verification.
+
+Then perform separately authorized integrated
+development validation for the new membership
+endpoint without modifying production infrastructure.
+
+Next engineering increments:
+
+17P.04A.03 - Native SDK membership query.
+17P.04A.04 - Native Room Membership Controller.
+17P.04B - Original Host/Join UI integration.
+17P.05 - Native Game Setup integration.
+
+Continue from the accepted 17P.03 Engine baseline.
+
+Keep mutation controls disabled until real membership
+state is established. Unknown or ambiguous results
+must not enable duplicate mutations.
+
+Do not repeat accepted fixtures or previous backend
+tests without an explicit regression requirement.
+
+Actual WND runtime, Engine linkage, lawful startup,
+offline/LAN regression and multiplayer gameplay
+remain mandatory.
+
+This entry records pre-commit review state.
+Canonical commit, PR and merge verification pending.
