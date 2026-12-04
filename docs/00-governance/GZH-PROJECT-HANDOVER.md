@@ -837,3 +837,370 @@ Current continuation:
   secrets or private player data publication authorized.
 - Visibility was not changed during this checkpoint.
 - Documentation merge and remote verification remain pending.
+
+
+---
+
+## 2026-12-04 - TASK-031.17A through 17N continuation
+
+### Checkpoint authority
+
+This section supersedes older immediate-next-step statements
+where they conflict with the current TASK-031 implementation.
+Historical requirements and decisions remain preserved.
+
+Canonical pre-update main:
+427e239dab7092f77342d9c7b5720159452974cd
+
+This is a documentation-only checkpoint. Engine implementation
+and build evidence remain in the isolated local BuildLab.
+Do not infer that local engine commits exist on canonical GitHub.
+
+Evidence status is based on operator logs and previously reviewed
+local candidate/evidence packages. Full independent RTS linking
+and native game runtime have not been demonstrated.
+
+### Engineering coverage
+
+- Foundation: 318/318 tracked units.
+- GameEngine: 563/578 tracked original units.
+- GameEngineDevice: 102/102 tracked units.
+- Combined: 983/998 tracked units (98.50%).
+- Recovered original GameEngine units: 19/34.
+- Remaining original GameEngine units: 15.
+- Last measured unique linker blockers: 256.
+- Coverage is cumulative compilation evidence, not game readiness.
+- A fresh consolidated link measurement is required.
+- Independent RTS.exe: not produced.
+- Original startup sequence: not yet demonstrated.
+- Codex usage for this continuation: zero.
+
+### Accepted local implementation stages
+
+17A:
+Core Online boundary; Recorder, UserPreferences,
+GameLogic and CommandXlat compilation.
+
+17B:
+LAN/UI dependency separation; NetworkDirectConnect,
+Diplomacy and LadderDefs compilation.
+
+17C:
+Menu boundary; Shell, GameSpyOverlay and
+PopupLadderSelect compilation.
+
+17D:
+Lobby UI boundary; WOLMapSelectMenu and
+PopupJoinGame compilation.
+
+17E:
+Host/loading boundary; LoadScreen and
+PopupHostGame compilation.
+
+17F:
+Locale boundary; WOLLocaleSelectPopup compilation.
+
+17G:
+Independent asynchronous WinHTTP transport.
+Direct loopback HTTP contract: 13/13 PASS.
+Product Owner approved Direct HTTP First,
+Explicit Proxy Deferred.
+External HTTPS and production transport remain open.
+Previous explicit proxy failures remain historical evidence.
+
+17H:
+Native menu HTTP bridge: 12/12 PASS.
+MainMenu, OptionsMenu and MainMenuUtils compilation.
+Owner-thread result processing and bounded response handling.
+
+17I:
+Independent Identity Worker.
+Linux fixture: 14/14 PASS.
+Windows x86 fixture: 14/14 PASS.
+Real development Identity API: 12/12 PASS.
+PostgreSQL correlation: 6/6 PASS.
+Registration, Argon2id format, authentication,
+native profile mapping, presence and logout verified.
+Test session revoked; no remaining active test session.
+
+17J-R2A:
+Native Login UI boundary separation.
+WOLLoginMenu compilation: PASS.
+Earlier R1 compilation failure and R2 branch
+configuration failure preserved.
+Accepted local commit:
+f9390ff3a2d511506dd83cdf1d6c7da034cfaa51
+Tree:
+0b347ae674a2f37ed746a78fdade6640d0398a98
+
+17K:
+Authenticated Identity and Lobby Worker.
+Linux Identity/Lobby fixtures: 14/14 and 16/16.
+Windows x86 Identity/Lobby fixtures: 14/14 and 16/16.
+Real two-player development Lobby API: 14/14 PASS.
+PostgreSQL correlation: 10/10 PASS.
+Two independent identities, presence, discovery,
+room creation, guest join, host transfer, room closure
+and both logouts verified.
+Two test sessions revoked; zero active test sessions.
+Closed test room has zero remaining members.
+These tests do not establish multiplayer gameplay.
+
+17L:
+NativeOnlineSession controller.
+Linux functional runtime: 14/14 PASS.
+Windows x86 compile/link/idle runtime: PASS.
+Accepted local commit:
+79d16518754c0e0b98f3a7c32d399672f5422f1c
+Tree:
+2603a592ae799cbdab2949afca1bef2e43e52a8f
+
+17M-R1:
+NativeOnlineLifecycle bridge.
+GameEngine and Win32GameEngine compilation: PASS.
+Lifecycle probe: Linux 10/10 and Windows 10/10 PASS.
+RTS CMake configuration: PASS with empty integration manifest.
+Normal and minimized-window update hooks added.
+Lazy initialization preserves offline admission behavior
+at the isolated bridge level.
+Full game offline/LAN regression remains pending.
+Accepted local commit:
+906876c67ed24ec54e27667bd4da4e7dd2206e8a
+Tree:
+491b576486471330fb8a722ac60ae2fe0469e8d7
+Branch:
+gzh/task-031-17m-engine-lifecycle-r1-local
+Evidence archive:
+GZH-TASK031-17M-R1-LOCAL-EVIDENCE.zip
+SHA256:
+4e936ec09b34c9f18adabd095924be384f4961c283098838dada8d187a989ad5
+
+### Current continuation - 17N-R1
+
+STATUS: CANDIDATE PREPARED; WINDOWS VALIDATION PENDING.
+
+Do not mark 17N accepted before reviewing Windows evidence.
+
+Candidate:
+GZH-TASK031-17N-R1-LOCAL-CANDIDATE.zip
+SHA256:
+e102e8cbe8cf87c7516a9c9300fb3edb89b6b88e82bea744836b2cabd3224a48
+
+Candidate branch:
+gzh/task-031-17n-native-login-r1-local
+
+Changed source files:
+- WOLLoginMenu.cpp
+- MainMenuUtils.cpp
+- NativeOnlineLifecycle.h
+- NativeOnlineLifecycle.cpp
+
+Candidate scope:
+- Connect original registration/login callbacks to the
+  first-party NativeOnlineSession.
+- Remove legacy provider initialization from the profile
+  menu entry path.
+- Stop reading and writing the legacy GameSpyLogin.ini
+  credential cache from the modified Login UI.
+- Preserve registration as distinct from authentication.
+- Require confirmed profile, presence and lobby snapshot.
+- Suppress abandoned login results and revoke sessions.
+- Do not manufacture legacy Peer login success.
+
+Previously reported Linux adapter checks: 19/19 PASS.
+Additional Linux idle checks: 3/3 PASS.
+These results do not establish Windows UI compilation
+or whole-game runtime.
+
+Known candidate limitations:
+- Existing EA patch-check condition remains.
+- Temporary development confirmation dialog instead
+  of the unintegrated Welcome Menu.
+- Remember Password disabled pending secure storage.
+- Anonymous login not implemented in this flow.
+- Windows compilation and UI runtime remain pending.
+
+### Exact next operator action
+
+1. Retrieve the existing 17N candidate ZIP.
+2. Verify SHA256 against the value above.
+3. Extract into a new directory.
+4. Run Run-Task17N.ps1 with -ApproveLocalOnly.
+5. Preserve and upload:
+   GZH-TASK031-17N-R1-LOCAL-EVIDENCE.zip
+6. Independently review evidence before acceptance.
+7. Continue Native Welcome and Lobby UI integration,
+   then remaining original compilation and linker blockers.
+8. Consolidate build artifacts and produce a legitimate
+   independently linked RTS.exe.
+9. Validate original startup and offline/LAN behavior,
+   then actual native Online authentication and gameplay.
+
+Do not regenerate successful 17I or 17K test accounts.
+Do not repeat accepted isolated fixture suites merely
+to re-establish context.
+
+### Backend and development state
+
+- Last evidenced migration baseline: 001-009.
+- No new deployment or migration in TASK-031.17.
+- Development Identity and Lobby APIs were available
+  during the latest real backend witness.
+- PostgreSQL 16.15 database correlation passed.
+- Synthetic accounts and historical audit records remain.
+- Current service uptime must not be inferred.
+- Local SSH forwarding may remain open.
+- No production deployment or paid infrastructure approved.
+
+### Remaining architectural gates
+
+Native Welcome/Lobby UI still requires real group-room,
+chat, statistics and compatible session data.
+Do not substitute fabricated legacy events.
+
+Complete actual Engine linking, original startup,
+offline/Skirmish/LAN regressions, authenticated Online
+UI and gameplay, P2P/relay transport, matchmaking,
+trusted lifecycle/replay capture, anti-cheat and rating.
+
+Preserve original presentation and gameplay behavior.
+No unauthorized protection bypass or third-party
+credential redirection.
+No copying third-party community implementations.
+Ranked remains locked until approved eligibility,
+trusted result and rating gates are implemented.
+
+### Continuity and repository governance
+
+Read AGENTS.md, the canonical decision register,
+GZH-ENG-001, GZH-ONLINE-SDK-001 and this latest handover
+section before resuming in a new conversation.
+
+Do not restart earlier audits, infrastructure setup,
+database migrations or accepted compilation stages.
+
+Keep engine sources, binaries, local recovery archives,
+credentials and private data out of the public canonical repo.
+
+Canonical GitHub read access was verified at this checkpoint.
+Connector branch creation returned HTTP 403.
+Use the approved local Git and GitHub CLI workflow.
+
+This documentation records pre-commit state.
+Verify the actual resulting commit, remote branch and PR.
+Product Owner merge approval remains separate.
+
+---
+
+## TASK-031.17N-R1-LOCAL - Accepted Windows Validation
+
+Date: 2026-12-04.
+
+This section supersedes the earlier pending 17N Windows
+validation status and immediate execution instructions.
+
+STATUS: ACCEPTED FOR NATIVE LOGIN UI SOURCE COMPILATION,
+BRIDGE LINK AND ISOLATED WINDOWS IDLE RUNTIME VALIDATION.
+
+Accepted local commit:
+60c32f9db6530323ffd02fcaf88a8ea49a3110f1
+
+Tree:
+060a83edefe2d56d876e9144e4e33c7ccf5de4aa
+
+Parent:
+906876c67ed24ec54e27667bd4da4e7dd2206e8a
+
+Branch:
+gzh/task-031-17n-native-login-r1-local
+
+Evidence:
+GZH-TASK031-17N-R1-LOCAL-EVIDENCE.zip
+
+Archive bytes: 199295.
+
+SHA256:
+1ea14efaa8d51f6e6c07815f92c86f2cf785b3b16dfb9f07647d38cb5af42fb3
+
+Independent evidence review:
+- ZIP CRC PASS.
+- Evidence hashes 13/13 MATCH.
+- Build artifact hashes and sizes 4/4 MATCH.
+- Original unit object and log hashes 4/4 MATCH.
+- Candidate patch SHA256 MATCH.
+- Three COFF x86 objects verified.
+- Two PE32 x86 executables verified.
+- Static library contains the archived lifecycle object.
+
+Windows MSVC x86 Release C++20 validation:
+- Configure PASS.
+- Bridge build and link PASS.
+- WOLLoginMenu compilation PASS.
+- MainMenuUtils compilation PASS.
+- Zero compiler errors; five warnings.
+- NativeLoginProbe idle checks 3/3 PASS.
+- No GP/Peer/GHTTP/GStats SDK headers observed
+  in the two original unit compilation logs.
+
+Previously reported Linux functional checks:
+19/19 PASS; additional idle checks 3/3 PASS.
+No repeat Linux or backend validation performed.
+
+Prior archive and accepted dependency verification
+is recorded by the Windows runner; the prior archive
+contents were not independently revalidated here.
+
+Full Windows authentication, actual game UI runtime,
+full Engine linking and original startup remain open.
+LifecycleProbe.exe was linked, not executed in this run.
+
+Known limitations retained:
+- Existing EA patch-check condition.
+- Temporary development confirmation dialog.
+- Secure credential persistence not implemented.
+- Anonymous login not integrated.
+- Final RTS integration manifest and link pending.
+
+Coverage remains 983/998 tracked units:
+Foundation 318/318, Engine 563/578, Device 102/102.
+No duplicate counting of recompiled original units.
+
+Last historical linker inventory: 256 unique symbols.
+Fresh consolidated link measurement remains required.
+
+Backend:
+No new backend requests reported by the runner.
+No new migrations or deployment.
+Migration 009 remains the last evidenced baseline.
+Current service uptime not independently established.
+Ranked remains locked.
+
+No Codex use, engine publishing or production changes.
+
+Next proposed engineering slice:
+TASK-031.17O - Native Welcome UI integration.
+
+After canonical documentation merge and verification,
+inspect the accepted 17N source and actual Welcome UI
+callbacks, lifecycle transition and NativeOnlineSession
+snapshot contracts in read-only scope.
+
+Preserve authenticated session ownership during transition.
+Do not fabricate legacy provider readiness or events.
+Determine actual required backend capabilities and
+separate unsupported chat, group-room and statistics
+operations from verified session functionality.
+
+Do not repeat accepted 17I/17K backend validation.
+No implementation before the affected source contracts
+and exact integration scope are reviewed.
+
+Subsequent gates:
+Native Lobby UI, remaining 15 original Engine units,
+consolidated linkage, independently linked RTS.exe,
+original startup, offline/LAN regression and actual
+Native Online gameplay.
+
+Engine sources, binaries and recovery archives remain
+local under DEC-0107. Canonical publication is
+documentation-only, with separate PR merge approval.
