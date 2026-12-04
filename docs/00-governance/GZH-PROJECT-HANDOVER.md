@@ -2041,3 +2041,147 @@ Resolve the deferred WOLGameSetupMenu legacy dependency within
 its reviewed scope. Do not repeat accepted test suites without a
 specific regression need. Preserve DEC-0094, DEC-0097, DEC-0104,
 DEC-0105, DEC-0106 and DEC-0107 and all licensing/runtime gates.
+
+---
+
+## TASK-031.17P.04B.04D - Native Host Foundation Checkpoint R1
+
+### Scope and authority
+
+Records the accepted local engineering checkpoints following merged PR #32.
+Canonical base: `62329a147b247041a955a86dd9e73077207d88ca`.
+The Native Host / Join Architecture R1 (17P.04B.02) was explicitly approved:
+original EA UI, temporary eight-player capacity default, authoritative UUID
+join, disabled unsupported settings, mandatory lifecycle return admission,
+no automatic mutation retry and no automatic room leave.
+This entry does not authorize runtime activation, deployment or distribution.
+Publication and merge require separate Product Owner approval under DEC-0107.
+
+### Local Engine checkpoints
+
+These are local Git identities reported by the operator and supported by
+reviewed evidence files; the private Git objects are not remotely verified.
+All three commits are on the isolated build laboratory branches, not the
+canonical GitHub repository. Operator reports confirm clean working trees,
+exact parent and source scope, unchanged protected baselines and no push.
+
+| Checkpoint | Local commit | Tree | Scope |
+|---|---|---|---|
+| 17P.04B.03C | `8ad0cb70a88b05deaf4f288ff6a643f8dd6e00bb` | `03583bcfb61dcf8b73e119d73f70eb25bea6e156` | 5 files, +53/-9 |
+| 17P.04B.04B.02C | `6f8155e72ea66ed3ab6225d662607de4728e3992` | `31b5858e7c44127840d5e57e18e56eabf17b684b` | 5 files, +307/-0 |
+| 17P.04B.04CC | `03fbc7edd81ad21fc44a35547487291305af090a` | `9b7bf074dbfa5bbba1d0c450da8063c82ef72ac5` | 1 file, +104/-0 |
+
+First parent: `9d93d71a8112d8f1e537fd0b09bc25dddf9d7be3`.
+Subsequent parents follow the table order. Resume the final local commit on
+branch `gzh/task17p04b04c-host-operation-r1-local`.
+New coordinator source blob: `c13ccc99616e372aaf788a8d5d244949b43ae03c`.
+
+### Return admission (17P.04B.03)
+
+The Session requires current Lobby snapshot, fresh authoritative NotInRoom,
+empty room UUID, no unread result and no outstanding external operation.
+Only an internal Presence heartbeat may coexist with the return gate.
+Lifecycle admission is checked at begin, release, claim and pending transfer
+ticks. Rejected begin retains Lobby ownership. Invalid in-flight transfer
+uses existing fail-closed session retirement and logout, not a Leave API call.
+Revocation can indirectly affect server-side room state.
+Lobby Back/Escape drains outstanding refresh and requests membership before
+attempting return. No automatic mutation retry or automatic room leave.
+Windows Lobby and Welcome translation units compiled with current headers.
+Linux 12/12 and Windows 12/12 targeted tests passed, including real membership
+freshness expiry and exact HTTP fixture sequence. The specific concurrent
+internal-heartbeat return timing case and WND runtime remain unverified.
+
+### Host draft and original popup (17P.04B.04A/B)
+
+Host draft validates UTF-16, Unicode scalar count (1-64), UTF-8 bytes (up to
+256), whitespace trimming, forbidden controls and malformed surrogates.
+No silent truncation or fallback room name. Capacity is temporarily eight.
+Linux and Windows each passed 22/22 standalone Host Draft checks.
+Actual original text-entry rendering/input limits remain unverified.
+
+Original modal and window ownership contracts were reviewed. The dormant
+Native Host Popup adapter preserves original callback and ladder helper
+symbols. Required root/control ownership and modal stack inspection are
+checked; cleanup must succeed before a draft can be consumed exactly once.
+Two nonvirtual modal inspection methods do not change the class layout.
+Unsupported settings remain disabled. No original layout replacement.
+Linux and Windows each passed 15/15 portable popup state checks. The actual
+PopupHostGame translation unit compiled on MSVC x86. Initial symbol inspection
+failed with WinError 2 (tool executable discovery), exit 1. Recovery used an
+absolute dumpbin path, exit 0; 13/13 section-defined external symbols were
+verified, without repeating compilation or tests. The compiled popup object
+hash matched the initial build. Witness hashes were first recorded during
+recovery, not compared to earlier unavailable hashes. A legacy BitTest macro
+redefinition warning remains nonblocking for the compiled translation unit.
+Actual WND loading, partial parser failure, nested modal and external window
+destruction behavior remain runtime gates. Loose resource path inventory
+is not proof of absence from the original game archives.
+
+### Host operation coordinator (17P.04B.04C)
+
+Dormant provider-neutral header; original Lobby controls are still disabled.
+Admission requires exclusive Lobby ownership, fresh NotInRoom and current
+snapshot. A single validated draft submits one Create mutation. A successful
+Create response records an expected UUID but is not authoritative membership.
+Explicit snapshot refresh and membership query must reconcile the same UUID
+before confirmation. Failure, owner loss, absence or mismatch blocks the
+operation; no automatic mutation retry, Leave or Game Setup navigation.
+Confirmation is a point-in-time observation, not a reservation or proof of
+host role. Trusted popup draft is a prerequisite; arbitrary forged UTF-8
+drafts are not independently fully validated by the coordinator.
+Production-configured Windows witness linked the four accepted SDK/controller
+libraries and passed idle probe. Linux and Windows each passed 16/16 fixture
+checks; each run observed five Creates (one rejection), five revocations and
+no Join/Leave. These are scripted loopback fixtures, not real PostgreSQL or
+live development backend integration. No new backend or SDK implementation.
+
+### Evidence identifiers (local custody, no raw archive publication)
+
+| Evidence | SHA-256 |
+|---|---|
+| 17P.04B.01 source review archive | `fa4bab78f7896e3366d0929ff79cc5d9782c1e89614934e69a7765a0bcd328d6` |
+| Return Gate candidate | `86c7711c4c451bb9534dc67d5d9ceb08bee59db6280243938fde49d9ab764277` |
+| Return Gate Windows evidence | `8d3cdc71535cf59a4daf72a44c454ad22c967152657658a9076ba735ad562334` |
+| Return Gate commit report | `eece15f3acc6584e810fb300c7c4e6b6d088016b9825ebd9e6c58fa3ca6109c4` |
+| Host Draft candidate | `a7f375b0577e864eb0b0055cf87e43abad9edd57530a435b1752fdabb7310322` |
+| Host Draft Windows evidence | `9e40fa2fef1c89d5332902955038dd1132fdc40b6076bfb9d35c1034cd2397be` |
+| Popup contract review archive | `6ffcba88ad4366d3be302255835d5783539388309c12c5128cb4019d3ccfd7ba` |
+| Popup candidate | `009c73eb81aca1f3a4ff9533327b697f3ae50011ead94d87cdf890c06dd466d1` |
+| Popup partial Windows evidence | `54def458ea67e496de5731ced7de41a750cf70e6e50d9f318785024b6a3f8db4` |
+| Popup symbol recovery evidence | `8bc05f99fc7bee963c0393cc2453f7be26f3a8e20b08522d04a2bfc976257390` |
+| Popup commit report | `c57a563c889cae5045a52dcbacfe1d04ed9fc15158bebc28ecd7c3bde6a5301d` |
+| Host operation candidate | `7c359189b2531cd6bce2d53b4db1f79273f91095bbcdc16c256b536a5ee9a435` |
+| Host operation Windows evidence | `e01bb7ce177f73c5f3186f41d4a3b204d5d75c64a24f3bf6dc1c462d8c05f83f` |
+| Host operation commit report | `b95f804ca2c2506a5b15331c3e5799eb4816c911c9c8eff86445dfd2082267f9` |
+
+### Cumulative acceptance and exact continuation
+
+318 accepted test executions: previous 188 + Return Gate 24 + Host Draft 44
++ Popup State 30 + Host Operation 32. Cross-platform runs count separately;
+13 symbol checks, idle probes and tooling recovery are not added to the count.
+Original compilation coverage remains 984/998 (98.60%), Foundation 318/318,
+GameEngine 564/578, Device 102/102. Remaining original units 14; recovered
+20/34. Historical unresolved linker symbols 256; fresh consolidated link
+required. This is compilation inventory, not product completion percentage.
+
+Next: integrate the dormant Host components into the original Lobby callbacks
+under a bounded local candidate. Bind coordinator lifetime to the exclusive
+Lobby ownership generation (including same-account new sessions), establish
+one external result consumer, reconcile heartbeat submission contention,
+prevent unsafe modal/navigation transitions, and keep activation disabled
+until explicit room exit, Join UUID selection, Game Setup and runtime gates
+are accepted. No automatic mutation retry or automatic leave. Do not treat
+room-list data as membership evidence. Rebuild all affected ABI consumers.
+No repeat of accepted suites absent a specific regression need.
+
+Original WND runtime, full ABI closure, consolidated Engine link, independent
+RTS.exe, original cinematic/audio/menu startup, offline and LAN regression,
+save/replay and actual Native Online gameplay remain unverified. Ranked locked.
+Membership API deployment remains pending; no live backend change in this
+checkpoint. No Codex, production deployment or release authorization.
+Preserve DEC-0094, DEC-0097, DEC-0104, DEC-0105, DEC-0106, DEC-0107 and all
+licensing/runtime gates. Only the canonical handover document is proposed for
+publication; no Engine/SDK source, binary, raw evidence, credential, private
+player data or local machine paths. Merge requires separate explicit approval
+of the exact reviewed PR head. This entry is a proposed pre-publication state.
