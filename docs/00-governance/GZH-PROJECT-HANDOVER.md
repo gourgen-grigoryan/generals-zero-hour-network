@@ -1797,3 +1797,247 @@ remain mandatory.
 
 This entry records pre-commit review state.
 Canonical commit, PR and merge verification pending.
+
+---
+
+## TASK-031.17P.04A - Validated Native Room Membership Integration
+
+Date: 2026-12-04 (Asia/Yerevan).
+
+This append-only checkpoint supersedes the earlier membership
+validation status and immediate next step. Earlier evidence and
+approved decisions remain authoritative within their scope.
+
+Canonical pre-update main:
+52836783285dded0f53077c19b64cb420dddb83a
+
+PR #31 was merged and verified at this revision. Its reviewed
+head was 6b3eeb7993af246e79bc568ffa8df7050d6b5877.
+The first-party backend membership implementation is merged,
+not deployed to the running development services.
+
+### 17P.04A.02C - Real backend integration
+
+Accepted: 20/20 isolated real PostgreSQL and HTTP checks.
+Prior isolated backend contract suite: 14/14 Linux, 14/14 Windows.
+No new migration required. Migration ledger remains 001-009.
+The scratch instance used a schema-only copy, synthetic accounts,
+separate roles, loopback HTTP services and a private Unix socket.
+Actor isolation, expiry reconciliation, host transfer, closure,
+revocation and failure behavior were verified. Scratch cleanup
+and the measured live baseline comparison passed.
+
+Backend integration evidence SHA256:
+c65ad535b3d1208314711569b7270cc9e6c085d78c002b5d27939ccfae234973
+
+### 17P.04A.03 - Native SDK R1
+
+Recovered accepted 17K source and build provenance locally.
+The recovered headers matched the accepted integration baseline;
+source-to-binary provenance is supported by operator records,
+not a reproducible binary build proof.
+
+Recovery archive SHA256:
+19147261217c308f9b9b2f653d3216b1e62d9a16a5f2e3cf0c572ac6612ff9ce
+
+The project-owned identity client and asynchronous worker expose
+explicit authenticated GET /v1/rooms/membership. The result is
+Unknown, NotInRoom or InRoom with a canonical room UUID.
+Strict bounded JSON validation rejects missing, extra, duplicate,
+malformed and noncanonical data. HTTP and transport errors are
+never evidence of absence. No implicit mutation or retry.
+
+Linux functional fixture: 25/25 PASS.
+Windows x86 Release functional fixture: 25/25 PASS.
+Production-configured Windows compilation and linking: PASS.
+The fixture build changes endpoint literals only for isolation;
+its artifacts must not be substituted for production artifacts.
+The original PowerShell wrapper had a parsing error; the corrected
+wrapper ran successfully without a source change.
+
+SDK R1 candidate SHA256:
+04f3e2c0e27ab12476a014b76f36aa6ca06341d2fc420540b9b74f5e3d5e91fd
+
+Windows evidence SHA256:
+153a53e1458ae2ba93c06ab8ab2dc6e0cde2ff23d9184023f0a7e1b4705ee54f
+
+### 17P.04A.04 and 04R - Membership Controller and regression
+
+Explicit membership refresh is required. Login and mutation
+responses do not imply a current authoritative observation.
+Create and Join require a current lobby snapshot and NotInRoom;
+Leave requires a current snapshot and InRoom. Mutation submission,
+query failure, degradation, logout and shutdown invalidate the
+observation. No blind mutation retry or automatic leave.
+A failed query degrades the session; a fresh authenticated session
+is the recovery path for the tested ambiguous-mutation case.
+The conservative 30-second local observation freshness bound is an
+engineering parameter, not a server-side reservation or a final
+Product requirement. The server remains authoritative.
+
+Functional fixture: 25/25 Linux and 25/25 Windows x86 PASS.
+Production-configured idle and Windows static linkage probes: PASS.
+Targeted lifecycle regression: 13/13 Linux and 13/13 Windows PASS.
+Real monotonic-clock expiry, heartbeat, bounded ownership handover,
+late membership result during logout, exactly-once result handling
+and revocation were tested. The eight implementation sources were
+unchanged between controller and regression packages.
+
+Controller R1 candidate SHA256:
+ba4fcc5e0a794f6f9f5804ce25620cefd48150a911e875f45a3a828e808d4678
+
+Controller Windows evidence SHA256:
+06721dc451d1a64cf259a4c4fe113dda0184719cd9400ecfaacf3958738e75bb
+
+Regression R1 candidate SHA256:
+66b25a07e2f2d32ad469ec907f6f822b2351ca31b5a14dcba045070a4f8c7bae
+
+Regression Windows evidence SHA256:
+d9d0b1d7e6e04dafa4e4e52c423205d3285e989618d7aaf43c4b969d8ec5b8a1
+
+Accepted production Windows x86 Release library hashes
+(operator build and local commit verification; binary bytes
+not independently inspected):
+
+- gzh_identity_client.lib: 441163be870e519b44d55008d98dbad27fa57351b5adca19cf8e23ecc069c00a
+- gzh_identity_worker.lib: 99bf68f98afaddcd3be1e54c27a06567704b0156688c61dd14ac928349f10587
+- gzh_native_online_session.lib: 97f2cd8f0131fabad30ba92adc750664ceda39302e85188ec4d588256d66b1ad
+- gzh_native_online_lifecycle.lib: 978e5d8ea44144a3f22b375e2aa3778da3be6afb81c0e022f2b1fb318d0d3a49
+
+IdentityResult and dependent object layouts have changed.
+Rebuild all affected consumers against matching new headers and
+libraries before consolidated linkage. Do not mix prior SDK,
+session or lifecycle binary generations with this baseline.
+
+### 17P.04A.05 - Accepted local Engine commit
+
+Commit: 9d93d71a8112d8f1e537fd0b09bc25dddf9d7be3
+Tree: 916b721fece8ff361865a8e130d00cd8dc96e53f
+Parent: ec81fe5cfffc07ba68887acc742b6d6e13b180eb
+Branch: gzh/task17p04a-membership-controller-r1-local
+Local worktree:
+E:/GZH-BuildLab/TASK-031/worktrees/task17p04a-membership-controller-r1-local
+
+Commit message:
+feat(online): enforce authoritative room membership admission
+
+Only NativeOnlineSession.h and NativeOnlineSession.cpp changed.
+Two files, 49 insertions and six deletions.
+Header blob: 1c573bab4c848446242bd8d790fdc3ed0d0fa4d0
+Source blob: 794248a291de139fabdd93239954d829154753da
+Lifecycle sources unchanged. Operator verified exact parent,
+postimage blobs, clean worktree and four production library hashes.
+Previous Engine and canonical baselines remained unchanged.
+No Engine push or deployment.
+
+Local commit evidence SHA256:
+66eb827180790f0259943d7dd40b4f4060d51dc173ece9fda64e81285d12ce2f
+
+### 17P.04A.06R/R2 - Development toolchain recovery
+
+Initial real controller integration stopped before scratch setup:
+C++ compiler and required development libraries were absent.
+Dependency audit and APT simulation identified 41 new packages,
+zero upgrades and zero removals. Product Owner explicitly approved
+Variant A on 2026-12-04: exact reviewed development toolchain only,
+no existing package upgrades/removals, service restarts, database
+changes or production changes.
+
+Fresh and final APT plans, pre-install package metadata and actual
+installed package versions matched the approved 41-package plan.
+Existing package state comparison reported no changes. Automatic
+needrestart processing was suspended for this transaction only.
+C++20 compile/link/run smoke test passed. GCC/G++ 13.3.0,
+libcurl 8.5.0, JSON-C 0.17 and pkg-config 1.8.1 available.
+APT reported 226 MB additional installed disk space.
+Measured live service, health, migration and source snapshots
+matched before and after installation. No new paid infrastructure.
+This is a development-only toolchain, not a Production build policy.
+
+Dependency audit evidence SHA256:
+5fa94c17c055d1da3e74644943b568343f3a302b32003eed794f63a6cfc375c8
+
+Toolchain installation evidence SHA256:
+830b28bdfcf43a566ed1ff3eb6e567d9407d1f503a3f5ffd992916e3f00806e2
+
+### 17P.04A.06 - Real SDK / Controller integration
+
+ACCEPTED FOR ISOLATED REAL LINUX C++ / BACKEND INTEGRATION.
+
+The R1 integration package used eight accepted client sources,
+a new witness and five pinned canonical backend source files.
+The runtime test copy changed only endpoint literals in client
+production sources. Actual Linux C++20 compilation and linkage
+passed on the development server. The Windows production libraries
+were not replaced by the Linux test artifacts.
+
+Twelve C++ end-to-end checks passed: two independent registrations,
+authentication, initial absence, create, join, actor isolation,
+shared room identity/count, host transfer, last-member closure,
+rejected join, fresh-session reconciliation and logout/shutdown.
+SQL consistency and cleanup added two checks: 14/14 PASS total.
+Final scratch state: two accounts, one closed room, zero remaining
+memberships and zero active sessions. Scratch PostgreSQL stopped;
+scratch and privileged staging directories removed. Exit code 0.
+
+Candidate archive SHA256:
+48a4bcb22cf0c4a3bd04996210d3c2e33193fc9f3113b05734df6f748f412efd
+
+Integration evidence SHA256:
+5b63c24c03f956eb110c6f36293cd255bbc5b57d02c6337e9e8e887da30ecd2b
+
+Measured live baseline/final JSON objects matched exactly.
+Five deployed source hashes, nine migration checksums, service
+states/timestamps, PostgreSQL start time and both health endpoints
+were unchanged. This does not establish a complete filesystem or
+application-data audit. No new Membership API deployment occurred.
+
+### Cumulative validation and remaining engineering gates
+
+188/188 accepted membership test executions:
+28 backend contract, 20 real backend, 50 SDK functional,
+50 controller functional, 26 targeted lifecycle regression,
+14 real C++/backend integration. Cross-platform executions are
+counted separately, not as unique scenarios. No repeated counts
+for recovery reruns; installation checks excluded.
+
+Original compilation inventory remains 984/998 (98.60%):
+Foundation 318/318, GameEngine 564/578, Device 102/102.
+Recovered original units 20/34; remaining 14.
+Historical linker inventory: 256 unresolved symbols; a fresh
+consolidated link is required. This is not overall product progress.
+
+Original game UI runtime, independent RTS.exe, complete original
+cinematic startup, Single Player, Skirmish, LAN, save/load, replay
+and actual multiplayer gameplay remain unverified. Ranked locked.
+Codex usage: zero. No production release or distribution approval.
+
+### Governance and exact continuation
+
+Product Owner authorized TASK-031.17P.04A.07 documentation-only
+preparation, review, commit, push and PR creation on 2026-12-04.
+Only docs/00-governance/GZH-PROJECT-HANDOVER.md may change.
+Canonical repository is temporarily PUBLIC under DEC-0107.
+No Engine source, SDK, binary, raw evidence archive, credential
+or private player data publication. Merge requires separate
+Product Owner approval of the reviewed PR head.
+
+This entry records pre-commit state. Canonical commit/push/PR and
+merge verification remain separate gates; do not claim closure
+until the merged canonical revision is verified.
+
+Next: TASK-031.17P.04B - Original Host/Join UI source review.
+After canonical merge verification, resume the exact accepted local
+Engine HEAD 9d93d71a8112d8f1e537fd0b09bc25dddf9d7be3.
+Review real WOLLobbyMenu, original Host/Join popups and WND/Shell
+contracts before implementing a bounded local candidate. Identify
+all consumers of changed SDK/session layouts and rebuild affected
+objects using the matching libraries. Preserve original UI design,
+exclusive session ownership, authoritative admission, bounded
+freshness and safe reconciliation; never infer membership from
+room-list data or a failed response. No fake provider events.
+Do not enable unsupported controls, Quick Match or Ranked early.
+Resolve the deferred WOLGameSetupMenu legacy dependency within
+its reviewed scope. Do not repeat accepted test suites without a
+specific regression need. Preserve DEC-0094, DEC-0097, DEC-0104,
+DEC-0105, DEC-0106 and DEC-0107 and all licensing/runtime gates.
