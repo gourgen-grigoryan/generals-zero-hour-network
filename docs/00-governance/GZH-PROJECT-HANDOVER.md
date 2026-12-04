@@ -1204,3 +1204,366 @@ Native Online gameplay.
 Engine sources, binaries and recovery archives remain
 local under DEC-0107. Canonical publication is
 documentation-only, with separate PR merge approval.
+
+---
+
+## TASK-031.17O - Accepted Native Welcome Checkpoint
+
+Date: 2026-12-04.
+
+This section supersedes the previous immediate-next-step
+instructions where they conflict with TASK-031.17O progress.
+
+Canonical pre-update main:
+22071e9c0d03dca6376cb6e23eb455ef387addc2
+
+PR #29 was merged and independently verified.
+The previous 17A-N canonical checkpoint is closed.
+
+### Acceptance scope
+
+TASK-031.17O.03A:
+ACCEPTED FOR SESSION HANDOVER BRIDGE FUNCTIONAL
+VALIDATION AND WINDOWS PRODUCTION LINK/IDLE PROBE.
+
+TASK-031.17O.03B-R2:
+ACCEPTED FOR ORIGINAL WELCOME UI SOURCE COMPILATION
+AND CALLBACK SYMBOL VERIFICATION ONLY.
+
+Actual game UI runtime, full Engine linking and
+independent RTS.exe remain pending.
+
+Do not interpret source compilation acceptance as
+successful in-game authentication or navigation.
+
+### TASK-031.17O.03A - Native Welcome Session Handover
+
+Accepted local commit:
+0a10dc568b7a540891036ceecfd19f8c11d0f018
+
+Tree:
+07a7239225e7eb70979662baaf04e12ed4fda14b
+
+Parent:
+60c32f9db6530323ffd02fcaf88a8ea49a3110f1
+
+Branch:
+gzh/task17o-welcome-handover-r1-local
+
+Worktree:
+E:/GZH-BuildLab/TASK-031/worktrees/task17o-welcome-handover-r1-local
+
+Commit scope:
+NativeOnlineLifecycle.h and NativeOnlineLifecycle.cpp.
+Two files, 66 insertions and one deletion.
+
+Implementation:
+- Explicit bounded login-to-welcome ownership transfer.
+- Ordered begin, release and claim operations.
+- Duplicate and premature transfer rejection.
+- Existing authenticated session preservation.
+- Cancellation, logout and readiness-loss handling.
+- Unclaimed handover expiration and session cleanup.
+- Preliminary handover timeout: 10 seconds.
+- NativeOnlineSession implementation unchanged.
+
+The timeout is an engineering parameter, not an
+approved final Product requirement.
+
+Linux C++20 functional fixture: 38/38 PASS.
+Windows x86 Release functional fixture: 38/38 PASS.
+Production static library linkage and idle probe: PASS.
+Two PE32 x86 executable headers independently verified.
+
+The functional fixtures use a test-only worker.
+They do not constitute real backend revalidation
+or original game UI runtime acceptance.
+
+Accepted lifecycle library:
+gzh_native_online_lifecycle.lib
+
+Bytes: 93478.
+
+SHA256:
+1fc360e6adc580db9ec3540e54f9ed3111b5df2b05b6c051dd1a8eb91bd2d687
+
+Original candidate:
+GZH-TASK031-17O-03A-LOCAL-CANDIDATE.zip
+
+SHA256:
+1203e925a72d3f78516eb8c69e1d9e50d895d330e8c01b3d233ec6a615baf340
+
+Original failed Windows evidence:
+GZH-TASK031-17O-03A-LOCAL-EVIDENCE-20261204-163607-883451.zip
+
+SHA256:
+db630a62bb84f49c9de50b0af3943295b1de403fce6be36541e7bb07bb358150
+
+Failure cause:
+Raw postimage SHA256 mismatch caused by LF/CRLF
+checkout representation.
+
+Recovery preserved the original C++ patch and
+continued from the existing isolated worktree.
+Canonical, normalized and filtered blob verification
+passed without changing Git configuration.
+
+Accepted recovery evidence:
+GZH-TASK031-17O-03A-RECOVERY-EVIDENCE-20261204-164103-112223.zip
+
+Bytes: 68389.
+
+SHA256:
+927428c17f7fe64883ef91fc01fc34e343d89d15c4db1078311bc6b8eba04807
+
+Independent evidence integrity: 16/16 MATCH.
+
+### TASK-031.17O.03B-R2 - Original Welcome UI
+
+Accepted local commit:
+cdf2ae8eb42b869187180e14330a9b69b2518bf2
+
+Tree:
+1da9c63ae7fc78a5c0d08adb94b5ab37c8f842ad
+
+Parent:
+0a10dc568b7a540891036ceecfd19f8c11d0f018
+
+Branch:
+gzh/task17o-welcome-ui-r1-local
+
+Worktree:
+E:/GZH-BuildLab/TASK-031/worktrees/task17o-welcome-ui-r1-local
+
+Commit scope:
+- WOLLoginMenu.cpp
+- WOLWelcomeMenu.cpp
+- Shell.cpp
+
+Three files, 259 insertions and 863 deletions.
+
+Source changes:
+- Connect Login callbacks to the accepted handover API.
+- Replace the temporary successful-login dialog
+  with an original Welcome screen transition path.
+- Retain original WND and Shell navigation design.
+- Introduce native session claim and identity display.
+- Introduce Back/Escape and session cleanup paths.
+- Add targeted Welcome layout-load failure handling.
+- Disable unsupported controls temporarily.
+- Do not fabricate legacy statistics or readiness.
+- Preserve externally required callback signatures.
+
+NativeOnlineLifecycle and NativeOnlineSession
+source files remain unchanged from 03A.
+
+Original R1 candidate:
+GZH-TASK031-17O-03B-R1-LOCAL-CANDIDATE.zip
+
+SHA256:
+244105697fafca2e91de83e89b26592d8c0295842e9d1aed471f42979783ee48
+
+Original R1 failure evidence:
+GZH-TASK031-17O-03B-LOCAL-EVIDENCE-20261204-170307-082671.zip
+
+SHA256:
+e1556cbcf5d127551d2964f18f8db4e0c14d514f91ed1333fc203d9eb4b79b85
+
+R1 Login compilation passed.
+Welcome compilation failed with MSVC C2440:
+cannot convert from Int to NameKeyType.
+
+R2 corrected buttonBackID to Int.
+The successful Login object and compiler log were
+reused and independently verified byte-for-byte.
+
+R2 recovery candidate:
+GZH-TASK031-17O-03B-R2-RECOVERY.zip
+
+SHA256:
+819dcf62000dfd505cbc56886af81c92a06224f987cd0d0d7fa6d9acbfcc0ef6
+
+Accepted R2 recovery evidence:
+GZH-TASK031-17O-03B-RECOVERY-EVIDENCE-20261204-170623-859990.zip
+
+Bytes: 136083.
+
+SHA256:
+71bd3df074fa82a04a64da109efe5ed840417053baa51fcd65ad7016246720a7
+
+Independent evidence integrity: 19/19 MATCH.
+Three source postimage Git blobs verified.
+Three source postimage SHA256 hashes verified.
+Forward and reverse patch applicability verified.
+
+Windows MSVC x86 Release C++20:
+- WOLLoginMenu.cpp: PASS; reused R1 object.
+- WOLWelcomeMenu.cpp: PASS.
+- Shell.cpp: PASS.
+- Three x86 COFF objects independently verified.
+- Zero errors and four compiler warnings.
+- No legacy SDK include hits in these compiler logs.
+- Nine required Welcome callback definitions verified.
+
+Object inventory:
+
+WOLLoginMenu.obj
+Bytes: 174447.
+SHA256:
+d0124c9d2ba6fac5cd33c6a6c3c157e420846202a4e5f11f4b16f65aef16b978
+
+WOLWelcomeMenu.obj
+Bytes: 63158.
+SHA256:
+e502c1b5de39a738fd654292a9f945728155b153ab3cddfb2aabf3ee6558cc73
+
+Shell.obj
+Bytes: 67753.
+SHA256:
+ba39c6efe828118d03028f26bf2e21d5d674ed84068d699dbaabfd6c83bec837
+
+Accepted source Git blobs:
+
+WOLLoginMenu.cpp:
+7fc0e6c49111af33dd6413363e8d8b055e26509e
+
+WOLWelcomeMenu.cpp:
+725c5c9e720f2f946b4a3911177bd38321e58c79
+
+Shell.cpp:
+4f470bdfcf7bac0d91e5185aaa76160432144b26
+
+Operator checkpoint preflight:
+- Accepted HEAD and tree PASS.
+- Parent relationship PASS.
+- Three source blobs MATCH.
+- Exact three-file commit scope PASS.
+- Git diff whitespace PASS.
+- Clean local Engine worktree.
+- Canonical local and live remote HEAD matched.
+- Canonical repository PUBLIC.
+- Zero open Pull Requests.
+
+The canonical PR count check initially failed due
+to PowerShell empty-array handling.
+Direct GitHub API count confirmed zero open PRs.
+The corrected operator preflight passed.
+
+### Outstanding Welcome runtime obligations
+
+The original WND resource has not been demonstrated
+in the independent executable runtime.
+
+Engine filesystem contracts support loose files
+and archive filesystem resources.
+
+Verify actual WND resource resolution, layout parsing,
+callback bindings, animation timing and Shell stack
+behavior during subsequent lawful runtime validation.
+
+The targeted NULL-layout recovery path does not
+establish complete parser-level failure safety.
+
+Actual authenticated Login-to-Welcome navigation,
+Back/Escape, readiness loss and session revocation
+must be demonstrated in the original game UI.
+
+Unsupported Custom Match, Quick Match, Friends,
+My Info, Ladder, MOTD and statistics are not
+accepted as complete product features.
+
+Temporary control disablement is not a final
+Product scope reduction.
+
+### Cumulative engineering coverage
+
+Foundation: 318/318.
+GameEngine: 563/578.
+GameEngineDevice: 102/102.
+Combined: 983/998 tracked units (98.50%).
+
+Remaining original GameEngine units: 15.
+Recovered original units: 19/34.
+
+No duplicate counting of recompiled original units.
+
+The last historical linker inventory remains
+256 unique unresolved symbols.
+A fresh consolidated link measurement is required.
+
+Compilation coverage is not total project completion.
+
+Independent RTS.exe has not been produced.
+Original startup and gameplay are not demonstrated.
+
+### Backend and governance status
+
+No new real backend validation in TASK-031.17O.
+No database migrations or deployment performed.
+Migration 009 remains the last evidenced baseline.
+Current backend uptime is not independently established.
+
+Ranked remains locked.
+
+No Codex use.
+No engine source or binary publication.
+No paid infrastructure or production changes.
+No new architecture decision approved.
+
+DEC-0094, DEC-0097, DEC-0104, DEC-0105,
+DEC-0106 and DEC-0107 remain authoritative.
+
+The canonical repository is temporarily PUBLIC.
+Publish reviewed documentation only.
+Keep local Engine sources, binaries, recovery
+archives, credentials and private data out of GitHub.
+
+### Next proposed engineering increment
+
+TASK-031.17P - Native Lobby UI integration.
+
+Begin only after this documentation checkpoint
+is reviewed, committed, pushed, merged with separate
+Product Owner authorization and remotely verified.
+
+Use the accepted 17O.03B-R2 local Engine commit:
+cdf2ae8eb42b869187180e14330a9b69b2518bf2
+
+Verify its exact tree and clean worktree before
+creating a new isolated engineering branch.
+
+First review actual original Custom Match Lobby
+source contracts, Welcome navigation and existing
+NativeOnlineSession and Lobby Worker capabilities.
+
+Preserve authenticated session ownership during
+Welcome-to-Lobby transition.
+
+Use verified player and room snapshot data.
+Use actual create, join and leave room operations.
+Do not fabricate group rooms, chats or statistics.
+
+Do not enable Quick Match or Ranked prematurely.
+Do not repeat accepted 17I/17K backend validation
+or accepted 17O functional fixtures without a
+specific regression requirement.
+
+Review exact affected source contracts and scope
+before implementing the next candidate.
+
+Subsequent mandatory gates:
+- Remaining original compilation units.
+- Consolidated artifact and link integration.
+- Fresh unresolved-symbol inventory.
+- Legitimate independent RTS.exe.
+- Complete original cinematic startup.
+- Single Player, Skirmish and LAN regressions.
+- Save/load and replay regression.
+- Actual Native Online UI and multiplayer gameplay.
+
+The first independent executable remains the
+primary engineering milestone.
+
+This section records pre-commit documentation state.
+Canonical commit, push, PR and merge verification
+must be completed separately.
