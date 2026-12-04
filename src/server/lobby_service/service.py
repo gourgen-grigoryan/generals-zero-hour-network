@@ -109,6 +109,8 @@ def dispatch(method,path,pid,data):
         if (method,path)==('GET','/v1/players'):
             cur.execute('SELECT p.player_id::text,p.nickname FROM lobby.presence l JOIN identity.players p USING(player_id) WHERE l.expires_at>now() ORDER BY p.nickname,p.player_id LIMIT 1000')
             return 200,{'players':[{'player_id':r[0],'nickname':r[1]} for r in cur.fetchall()]}
+        if (method,path)==('GET','/v1/rooms/membership'):
+            return 200,{'room_id':membership(cur,pid)}
         if (method,path)==('GET','/v1/rooms'):
             cur.execute('SELECT r.room_id::text,r.name,r.capacity,r.host_player_id::text,count(m.player_id) FROM lobby.rooms r LEFT JOIN lobby.room_members m USING(room_id) WHERE r.closed_at IS NULL GROUP BY r.room_id ORDER BY r.created_at,r.room_id LIMIT 1000')
             return 200,{'rooms':[dict(zip(('room_id','name','capacity','host_player_id','member_count'),r)) for r in cur.fetchall()]}
